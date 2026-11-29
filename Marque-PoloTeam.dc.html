@@ -706,7 +706,7 @@ class Component extends DCLogic {
       nlForm: !this.state.nlDone, nlDone: !!this.state.nlDone, nlHint: this.state.nlErr ? T('Adresse e-mail invalide.') : T('Réservé aux professionnels · Désinscription en un clic.'),
       nlSubmit: (e) => { let v = ''; try { v = e.currentTarget.parentNode.querySelector('input').value.trim(); } catch (x) {} if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) this.setState({ nlDone: true, nlErr: false }); else this.setState({ nlErr: true }); },
       menuMarques: menu === 'marques', marquesPos: 'display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: max-content; margin-left: ' + ((this.state.mx || 480) + 10) + 'px', menuCollections: menu === 'collections', menuVetements: menu === 'vetements',
-      typeChips, colourChips, cards,
+      seasonChips, typeChips, colourChips, cards,
       hasColourFilter: !!fcol,
       resetColour: () => this.setState({ fcol: null }),
       countLabel: shown.length + (en ? (shown.length > 1 ? ' styles' : ' style') : (shown.length > 1 ? ' modèles' : ' modèle')),
