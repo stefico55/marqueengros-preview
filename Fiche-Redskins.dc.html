@@ -472,6 +472,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
 
         <div style="border: 1px solid #D9DCE0; border-radius: 2px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
           <div style="display: flex; align-items: center; gap: 10px; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; line-height: 1.1"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M12 2.5l8.5 4.5v10L12 21.5 3.5 17V7z"></path><path d="M3.5 7L12 11.5 20.5 7"></path><path d="M12 11.5v10"></path><path d="M7.8 4.8l8.4 4.4"></path></svg>{{packTitle}}</div>
+          <div style="{{packKindStyle}}">{{packKind}}</div>
           <div style="display: flex; justify-content: flex-start; gap: 16px; padding-top: 10px; border-top: 1px solid #ECEDEF; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #545B66">
             <sc-for list="{{sizes}}" as="z" hint-placeholder-count="6">
               <span style="white-space: nowrap">{{z.size}} <b style="font-family: Inter, sans-serif; font-size: 12px; color: #0E1116">{{z.qty}}</b></span>
@@ -706,6 +707,8 @@ class Component extends DCLogic {
       menuMarques: menu === 'marques', marquesPos: 'display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: max-content; margin-left: ' + ((this.state.mx || 480) + 10) + 'px', menuCollections: menu === 'collections', menuVetements: menu === 'vetements',
       famGo: () => { try { localStorage.setItem('meg-go-type', JSON.stringify({ t: m.type, s: m.season || '', ts: Date.now() })); } catch (e) {} },
       name: m.name, fam: T(({'Polo':'Polos','T-shirt':'T-shirts','Jean':'Jeans','Pantalon':'Pantalons','Bermuda':'Bermudas','Ensemble':'Ensembles','Pull':'Pulls','Gilet':'Gilets','Veste':'Vestes','Blouson':'Blousons','Sweat':'Sweats','Jogging':'Joggings','Polaire':'Polaires','Doudoune':'Doudounes'})[m.type] || m.type), type: T(m.type), sub: m.sub, desc: T('Description détaillée à compléter avec la fiche Redskins.'), comp: m.type === 'T-shirt' ? T('100% coton') : T('À renseigner'),
+      packKind: /(1 coloris|par coloris)/.test(c.box || '') ? (en ? 'Single-colour pack · one colour per pack' : 'Pack à la couleur · un seul coloris par pack') : (en ? 'Assorted-colour pack · colours mixed in the pack' : 'Pack assorti en couleurs · coloris mélangés dans le pack'),
+      packKindStyle: "display: inline-block; align-self: flex-start; width: fit-content; padding: 5px 10px; border-radius: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; background: " + (/(1 coloris|par coloris)/.test(c.box || '') ? '#0E1116' : '#B4531C'),
       packTitle: (en ? 'Pack of ' + c.pcs + ' pieces' : 'Pack de ' + c.pcs + ' pièces'), boxText: c.box + (en ? ' · sizes S to XXL' : ' · tailles S à XXL'),
       colName: cv.n, code: c.code, ean: T('À renseigner'),
       swatches, side, sizes, others,
