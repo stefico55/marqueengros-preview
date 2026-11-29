@@ -680,7 +680,7 @@ class Component extends DCLogic {
         else if (g('siret').replace(/\s/g, '').length !== 14 || /\D/.test(g('siret').replace(/\s/g, ''))) err = en ? 'The SIRET number must have 14 digits.' : 'Le numéro SIRET doit comporter 14 chiffres.';
         else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) err = en ? 'Invalid email address.' : 'Adresse e-mail invalide.';
         else if (pwd.length < 8) err = en ? 'The password must have at least 8 characters.' : 'Le mot de passe doit comporter au moins 8 caractères.';
-        else if (!sel['c:pro'] || !sel['c:cgv'] || !sel['c:rgpd']) err = en ? 'Please tick the three required confirmations.' : 'Merci de cocher les trois confirmations obligatoires.';
+        else if (!sel['c:pro'] || !sel['c:cgv']) err = en ? 'Please tick both required confirmations.' : 'Merci de cocher les deux confirmations obligatoires.';
         if (err) { this.setState({ signErr: err }); return; }
         const fields = {};
         try { const fm = document.getElementById('cp-s1').closest('form'); fm.querySelectorAll('input[type=text],input[type=tel],select,textarea').forEach((el, i) => { if (el.value && !el.getAttribute('data-f')) fields[el.name || ('champ' + i)] = el.value; }); } catch (x) {}
