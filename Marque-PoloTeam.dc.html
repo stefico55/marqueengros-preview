@@ -572,6 +572,7 @@ class Component extends DCLogic {
     super(props);
     this.state = { lang: 'fr', picked: [], menu: null, ftype: 'Tous', fcol: null, hov: {}, cur: {} };
     try { if (localStorage.getItem('meg-lang') === 'en') this.state.lang = 'en'; } catch (e) {}
+    try { const g = JSON.parse(localStorage.getItem('meg-go-type') || 'null'); if (g && Date.now() - g.ts < 60000) { if (g.t) this.state.ftype = g.t; if (g.s === 'ete' || g.s === 'hiver') { if (this.state.season !== undefined) this.state.season = g.s; localStorage.setItem('meg-season', g.s); } } localStorage.removeItem('meg-go-type'); } catch (e) {}
     try { window.addEventListener('storage', (e) => { if (e.key === 'meg-lang') this.setState({ lang: e.newValue === 'en' ? 'en' : 'fr' }); }); } catch (e) {}
   }
   renderVals() {

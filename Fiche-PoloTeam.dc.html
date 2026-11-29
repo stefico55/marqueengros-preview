@@ -433,7 +433,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
   </div>
 
   <div class="m-bc meg-wrap" style="padding-top: 14px; padding-bottom: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #8A9099; display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
-    <a class="meg-link" href="Main.dc.html" style="color: #8A9099; text-decoration: none">{{tx.k15}}</a><span>/</span><a class="meg-link" href="#" style="color: #8A9099; text-decoration: none">{{tx.k16}}</a><span>/</span><a class="meg-link" href="Marque-PoloTeam.dc.html" style="color: #8A9099; text-decoration: none">{{tx.kb}}</a><span>/</span><a class="meg-link" href="Marque-PoloTeam.dc.html" style="color: #8A9099; text-decoration: none">{{fam}}</a><span>/</span><span style="color: #545B66">{{name}} · {{colName}}</span>
+    <a class="meg-link" href="Main.dc.html" style="color: #8A9099; text-decoration: none">{{tx.k15}}</a><span>/</span><a class="meg-link" href="Main.dc.html#t-marques" style="color: #8A9099; text-decoration: none">{{tx.k16}}</a><span>/</span><a class="meg-link" href="Marque-PoloTeam.dc.html" style="color: #8A9099; text-decoration: none">{{tx.kb}}</a><span>/</span><a class="meg-link" onClick="{{famGo}}" href="Marque-PoloTeam.dc.html" style="color: #8A9099; text-decoration: none">{{fam}}</a><span>/</span><span style="color: #545B66">{{name}} · {{colName}}</span>
   </div>
 
   <section aria-label="{{tx.k63}}" style="padding: 8px 0 88px">
@@ -704,6 +704,7 @@ class Component extends DCLogic {
       nlForm: !this.state.nlDone, nlDone: !!this.state.nlDone, nlHint: this.state.nlErr ? T('Adresse e-mail invalide.') : T('Réservé aux professionnels · Désinscription en un clic.'),
       nlSubmit: (e) => { let v = ''; try { v = e.currentTarget.parentNode.querySelector('input').value.trim(); } catch (x) {} if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) this.setState({ nlDone: true, nlErr: false }); else this.setState({ nlErr: true }); },
       menuMarques: menu === 'marques', marquesPos: 'display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: max-content; margin-left: ' + ((this.state.mx || 480) + 10) + 'px', menuCollections: menu === 'collections', menuVetements: menu === 'vetements',
+      famGo: () => { try { localStorage.setItem('meg-go-type', JSON.stringify({ t: m.type, s: m.season || '', ts: Date.now() })); } catch (e) {} },
       name: m.name, fam: T(({'Polo':'Polos','T-shirt':'T-shirts','Jean':'Jeans','Pantalon':'Pantalons','Bermuda':'Bermudas','Ensemble':'Ensembles','Pull':'Pulls','Gilet':'Gilets','Veste':'Vestes','Blouson':'Blousons','Sweat':'Sweats','Jogging':'Joggings','Polaire':'Polaires','Doudoune':'Doudounes'})[m.type] || m.type), type: T(m.type), sub: m.sub, desc: T('Description détaillée à compléter avec la fiche Polo Team.'), comp: m.type === 'T-shirt' ? T('100% coton') : T('À renseigner'),
       packTitle: (en ? 'Pack of ' + c.pcs + ' pieces' : 'Pack de ' + c.pcs + ' pièces'), boxText: c.box + (en ? ' · sizes S to XXL' : ' · tailles S à XXL'),
       colName: cv.n, code: c.code, ean: T('À renseigner'),
