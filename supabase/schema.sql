@@ -53,5 +53,4 @@ insert into public.prices (model, wholesale, retail) values
   ('PAWEL TEAM',9.9,39.9),('PRESTON TEAM',9.9,39.9),
   ('MALED',6.9,19.99),('MERLED',7.9,24.99),('MILBED',4.9,29.9),('MILED',6.9,19.99),('MEJED',7.9,24.99),
   ('AIPTER HOOD',25,109),('AVALANCHE HOOD',23,99),('BRIWOOD',42,209),
-  ('COPAIN HOOD',25,109),('UMMOS',26,119),('VAIPTER HOOD',20,89),
-  ('TAMAR',21.9,119.9);
+  ('COPAIN HOOD',25,109),('UMMOS',26,119),('VAIPTER HOOD',20,89);
