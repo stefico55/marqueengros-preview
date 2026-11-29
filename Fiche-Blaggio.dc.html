@@ -473,6 +473,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
 
         <div style="border: 1px solid #D9DCE0; border-radius: 2px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
           <div style="display: flex; align-items: center; gap: 10px; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.02em; line-height: 1.1"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" style="flex: none"><path d="M12 2.5l8.5 4.5v10L12 21.5 3.5 17V7z"></path><path d="M3.5 7L12 11.5 20.5 7"></path><path d="M12 11.5v10"></path><path d="M7.8 4.8l8.4 4.4"></path></svg>{{packTitle}}</div>
+          <div style="{{packKindStyle}}">{{packKind}}</div>
           <div style="{{sizesStyle}}">
             <sc-for list="{{sizes}}" as="z" hint-placeholder-count="6">
               <span style="white-space: nowrap">{{z.size}} <b style="font-family: Inter, sans-serif; font-size: 12px; color: #0E1116">{{z.qty}}</b></span>
@@ -683,7 +684,7 @@ class Component extends DCLogic {
       const nmS = m.name, subS = m.sub, nC = m.cols.length, pc = c.pk !== undefined ? m.cols.length * (c.ppc || 0) : c.pcs;
       const szT = c.szl ? c.szl.join('-') : 'S-XXL';
       const ttl = en ? (subS + ' ' + nmS + ' Maison Blaggio wholesale, pack of ' + pc + ' | Marque en Gros') : (subS + ' ' + nmS + ' Maison Blaggio homme en gros, pack de ' + pc + ' | Marque en Gros');
-      const dsc = en ? ('Wholesale ' + subS + ' ' + nmS + ' by Maison Blaggio: ' + nC + ' colour' + (nC > 1 ? 's' : '') + ', pack of ' + pc + ' pieces, sizes ' + szT + '. Trade only, wholesale prices after pro login.') : ('Grossiste ' + subS + ' ' + nmS + ' Maison Blaggio homme : ' + nC + ' coloris, pack de ' + pc + ' pièces, tailles ' + szT + '. Réservé aux pros, prix grossiste après connexion.');
+      const dsc = en ? ('Wholesale ' + subS + ' ' + nmS + ' by Maison Blaggio: ' + nC + ' colour' + (nC > 1 ? 's' : '') + (c.pk !== undefined ? ', assorted-colour pack of ' : ', single-colour pack of ') + pc + ' pieces, sizes ' + szT + '. Trade only, wholesale prices after pro login.') : ('Grossiste ' + subS + ' ' + nmS + ' Maison Blaggio homme : ' + nC + ' coloris, ' + (c.pk !== undefined ? 'pack assorti en couleurs de ' : 'pack à la couleur de ') + pc + ' pièces, tailles ' + szT + '. Réservé aux pros, prix grossiste après connexion.');
       document.title = ttl;
       const setM = (sel, v) => { const e = document.querySelector(sel); if (e) e.setAttribute('content', v); };
       setM('meta[name="description"]', dsc); setM('meta[property="og:title"]', ttl); setM('meta[property="og:description"]', dsc); setM('meta[name="twitter:title"]', ttl); setM('meta[name="twitter:description"]', dsc);
@@ -735,6 +736,8 @@ class Component extends DCLogic {
       famGo: () => { try { localStorage.setItem('meg-go-type', JSON.stringify({ t: m.type, s: m.season || '', ts: Date.now() })); } catch (e) {} },
       name: m.name, fam: T(({'Polo':'Polos','T-shirt':'T-shirts','Jean':'Jeans','Pantalon':'Pantalons','Bermuda':'Bermudas','Ensemble':'Ensembles','Pull':'Pulls','Gilet':'Gilets','Veste':'Vestes','Blouson':'Blousons','Sweat':'Sweats','Jogging':'Joggings','Polaire':'Polaires','Doudoune':'Doudounes'})[m.type] || m.type), type: T(m.type), sub: m.sub, desc: T('Description détaillée à compléter avec la fiche Maison Blaggio.'), comp: T('À renseigner'),
       avail: m.season === 'ete' ? T('Disponible à partir du 1er mars 2027') : T('Disponible en stock'), availStyle: "font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; font-weight: 600; color: " + (m.season === 'ete' ? '#B45309' : '#15803D'),
+      packKind: c.pk !== undefined ? (en ? 'Assorted-colour pack · ' + packCols.length + ' colours mixed in the pack' : 'Pack assorti en couleurs · ' + packCols.length + ' coloris mélangés dans le pack') : (en ? 'Single-colour pack · one colour per pack' : 'Pack à la couleur · un seul coloris par pack'),
+      packKindStyle: "display: inline-block; align-self: flex-start; width: fit-content; padding: 5px 10px; border-radius: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; background: " + (c.pk !== undefined ? '#B4531C' : '#0E1116'),
       packTitle: (en ? 'Pack of ' + c.pcs + ' pieces' : 'Pack de ' + c.pcs + ' pièces'), boxText: c.pk !== undefined ? '' : c.box + (c.szl ? (en ? ' · sizes ' : ' · tailles ') + c.szl.join('-') : (en ? ' · sizes S to XXL' : ' · tailles S à XXL')),
       sizesStyle: c.pk !== undefined ? 'display: none' : "display: flex; justify-content: flex-start; gap: 16px; padding-top: 10px; border-top: 1px solid #ECEDEF; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #545B66",
       boxStyle: c.pk !== undefined ? 'display: none' : "font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #6B727C",
