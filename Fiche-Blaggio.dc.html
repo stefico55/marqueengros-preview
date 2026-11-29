@@ -6,6 +6,7 @@
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
+<script src="./assets/meg-auth.js"></script>
 <script src="./assets/search.js" defer></script>
 </head>
 <body>
@@ -645,12 +646,16 @@ class Component extends DCLogic {
   }
   renderVals() {
     const en = this.state.lang === 'en';
-    const PRICES = {"TAMAR": [21.9, 119.9]};
-    const isPro = () => { try { const q = new URLSearchParams(location.search).get('pro'); if (q === '1') localStorage.setItem('meg-pro', '1'); if (q === '0') localStorage.removeItem('meg-pro'); return localStorage.getItem('meg-pro') === '1'; } catch (e) { return false; } };
+    const M = window.MEG;
+    if (M && M.hasSession() && M.status() === 'loading' && !this._pl && (this._pn || 0) < 2) { this._pl = 1; this._pn = (this._pn || 0) + 1; M.loadPrices().then(() => { this._pl = 0; this.setState({ px: Date.now() }); }); }
+    const PRICES = M ? M.priceMap() : {};
     const priceFields = (name, pcs, en, dflt) => {
       const hide = 'display: none';
       const none = { priceBoxStyle: hide, priceHeroLabel: '', priceHero: '', priceHeroSub: '', priceMain: '', priceUnit: '', priceRrp: '', priceMargin: '' };
-      if (!isPro()) return { ...none, packLine: dflt };
+      const st = M ? M.status() : 'off';
+      if (st === 'off') return { ...none, packLine: dflt };
+      if (st === 'loading') return { ...none, packLine: en ? 'Loading prices…' : 'Chargement des prix…' };
+      if (st === 'pending') return { ...none, packLine: en ? 'Your account is being reviewed. Prices appear once it is activated.' : 'Votre compte est en cours de validation. Les prix s’affichent dès son activation.' };
       const p = PRICES[String(name).toUpperCase()];
       if (!p) return { ...none, packLine: en ? 'Price on request' : 'Prix sur demande' };
       const f = (n) => (en ? '€' + n.toFixed(2) : n.toFixed(2).replace('.', ',') + ' €');
