@@ -709,7 +709,7 @@ class Component extends DCLogic {
     const selPieces = selRows.reduce((t, r) => t + r.n * r.pcs, 0);
     const selLabel = selCount ? selCount + ' pack' + (selCount > 1 ? 's' : '') + (selPieces ? ' · ' + selPieces + (en ? ' pieces' : ' pièces') : '') : '0 pack';
     return {
-      tx, packLine: priceLine(m.name, c.pcs, en, T('Prix visibles après connexion pro')), goFR: () => setLang('fr'), goEN: () => setLang('en'), frStyle: tgl(!en), enStyle: tgl(en),
+      tx, packLine: priceLine(m.name, (/(\d+) pièces/.exec(c.box || '') || [0, c.pcs])[1] * 1, en, T('Prix visibles après connexion pro')), goFR: () => setLang('fr'), goEN: () => setLang('en'), frStyle: tgl(!en), enStyle: tgl(en),
       selOpen: () => this.setState({ menu: menu === 'selection' ? null : 'selection' }), selExpanded: String(menu === 'selection'), menuSelection: menu === 'selection', selItems, selCount, selLabel, selHeartFill: selCount > 0 ? '#FFFFFF' : 'rgba(255,255,255,0.5)', selHeartStroke: selCount > 0 ? '#FFFFFF' : '#8A9099', selBadgeStyle: 'position: absolute; top: 0; right: -2px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; background: #D3201B', hasSel: selCount > 0, noSel: selCount === 0,
       accent, packs: total, nav, brands: logos.map((l) => ({ ...l, mlogo: ({'REDSKINS':'./assets/m-redskins.svg','Maison Blaggio':'./assets/m-blaggio.svg','Paragoose':'./assets/m-paragoose.svg'})[l.name] || l.logo })), types,
       closeMenu: () => this.setState({ menu: null }),
