@@ -705,7 +705,7 @@ class Component extends DCLogic {
     const sizes = (c.szl || ['S', 'M', 'L', 'XL', 'XXL']).map((z, n) => ({ size: z, qty: c.sz ? c.sz[n] : '', style: 'display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0 16px;' + (n ? ' border-left: 1px solid #ECEDEF' : '') }));
     const defK = (x) => x.cols[(MODELS.indexOf(x) * 2 + 1) % x.cols.length].k;
     const dc = (x) => x.cols.find((cc) => cc.k === defK(x)) || x.cols[0];
-    const others = MODELS.filter((x) => x.key !== m.key && x.season === m.season).slice(0, 4).map((x) => ({
+    const others = (() => { const pool = MODELS.filter((x) => x.key !== m.key && x.season === m.season); const same = pool.filter((x) => x.type === m.type); const diff = same.filter((x) => x.sub !== m.sub), eq = same.filter((x) => x.sub === m.sub); return diff.slice(0, 2).concat(eq).concat(diff.slice(2)).concat(pool.filter((x) => x.type !== m.type)).slice(0, 4); })().map((x) => ({
       name: x.name, sub: x.sub, colCount: colN(x.cols.length), img: dc(x).img,
       go: () => { this.setState({ mk: x.key, ck: dc(x).k, view: 0 }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); document.scrollingElement && (document.scrollingElement.scrollTop = 0); } catch (e) {} }
     }));
