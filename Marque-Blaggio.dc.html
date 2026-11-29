@@ -664,8 +664,24 @@ class Component extends DCLogic {
     const shown = MODELS.filter((m) => (ftype === 'Tous' || m.type === ftype) && (!fcol || m.cols.some((c) => c.k === fcol)));
     const btnBase = 'width: 100%; min-height: 38px; border-radius: 2px; cursor: pointer; font-family: Inter, sans-serif; font-weight: 600; font-size: 12.5px; ';
     const defK = (x) => x.cols[(MODELS.indexOf(x) * 2 + 1) % x.cols.length].k;
-    const cards = shown.map((m) => {
-      const ck = fcol && m.cols.some((c) => c.k === fcol) ? fcol : (cur[m.key] && m.cols.some((c) => c.k === cur[m.key]) ? cur[m.key] : defK(m));
+    const autoCk = {};
+    let ordered = shown;
+    if (season === 'ete') {
+      const W = 4, rest = shown.slice(), outL = [];
+      while (rest.length) { const rc = outL.slice(-(W - 1)); let ix = rest.findIndex((x) => !rc.some((r) => r.name === x.name)); if (ix < 0) ix = 0; outL.push(rest.splice(ix, 1)[0]); }
+      ordered = outL;
+      const used = [];
+      ordered.forEach((mm) => {
+        if (fcol && mm.cols.some((c) => c.k === fcol)) { autoCk[mm.key] = fcol; used.push(fcol); return; }
+        const rc = used.slice(-(W - 1)), cnt = {};
+        used.forEach((k) => { cnt[k] = (cnt[k] || 0) + 1; });
+        const all = mm.cols.map((x) => x.k), cand = all.filter((k) => rc.indexOf(k) < 0), pool = (cand.length ? cand : all).slice();
+        pool.sort((a, b) => (cnt[a] || 0) - (cnt[b] || 0));
+        autoCk[mm.key] = pool[0]; used.push(pool[0]);
+      });
+    }
+    const cards = ordered.map((m) => {
+      const ck = fcol && m.cols.some((c) => c.k === fcol) ? fcol : (cur[m.key] && m.cols.some((c) => c.k === cur[m.key]) ? cur[m.key] : (autoCk[m.key] || defK(m)));
       const c = m.cols.find((x) => x.k === ck);
       const cs = m.cols.find((x) => x.k === hov[m.key]) || c;
       const isPk = c.pk !== undefined, pkN = isPk ? m.cols.filter((x) => x.pk === c.pk).length : 0;
