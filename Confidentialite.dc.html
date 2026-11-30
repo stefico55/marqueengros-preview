@@ -161,6 +161,8 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .m-only{display:block}
 .m-menu{position:fixed;inset:0;z-index:80;background:#0E1116;color:#fff;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .m-menu a{color:#fff!important;text-decoration:none}
+.m-menu .m-brand,.m-menu .m-type{display:flex!important;align-items:center;min-height:48px;padding:12px 16px!important;height:auto!important;aspect-ratio:auto!important;font:700 15px/1.2 'Inter Tight',sans-serif!important;text-transform:uppercase;letter-spacing:.02em;background:transparent!important;border-bottom:1px solid #2A2F36}
+.m-menu .m-brands,.m-menu .m-types{display:block!important}
 .m-menu,.m-menu a,.m-menu button,.m-menu summary,.m-menu span,.m-menu li{font-weight:700!important}
 .m-menu-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 8px 0 16px;background:#0E1116;border-bottom:1px solid #2A2F36}
 .m-menu-t{font:900 20px/1 'Inter Tight',sans-serif;letter-spacing:-.03em;text-transform:uppercase}
@@ -526,13 +528,13 @@ aside[style*="position: sticky"]>div{padding:14px!important}
       <div class="m-sec">{{tx.mbB}}</div>
       <div class="m-brands">
         <sc-for list="{{brands}}" as="b" hint-placeholder-count="6">
-          <a class="m-brand" href="{{b.href}}" aria-label="{{b.name}}"><img src="{{b.mlogo}}" alt="{{b.name}}"></a>
+          <a class="m-brand" href="{{b.href}}" aria-label="{{b.name}}">{{b.name}}</a>
         </sc-for>
       </div>
       <div class="m-sec">{{tx.mbV}}</div>
       <div class="m-types">
         <sc-for list="{{types}}" as="t" hint-placeholder-count="8">
-          <a class="m-type" href="{{t.href}}" onclick="{{t.go}}"><img src="{{t.img}}" alt="" loading="lazy">{{t.label}}</a>
+          <a class="m-type" href="{{t.href}}" onclick="{{t.go}}">{{t.label}}</a>
         </sc-for>
       </div>
       <div class="m-links">
