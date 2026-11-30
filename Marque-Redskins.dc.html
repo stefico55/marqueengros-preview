@@ -657,7 +657,7 @@ class Component extends DCLogic {
     const typeNames = ['Tous', 'T-shirt', 'Veste', 'Ensemble'];
     const typeLabels = { Tous: T('Tous'), 'T-shirt': T('T-shirts'), Veste: T('Vestes'), Ensemble: T('Ensembles') };
     const typeChips = typeNames.map((t) => {
-      const n = t === 'Tous' ? MODELS.length : MODELS.filter((m) => m.type === t).length;
+      const n = MODELS.filter((m) => t === 'Tous' || m.type === t).reduce((a, m) => a + m.cols.length, 0);
       const on = ftype === t;
       return {
         label: typeLabels[t] + ' (' + n + ')',
@@ -692,14 +692,14 @@ class Component extends DCLogic {
       const n = Number(pcs) > 0 ? Number(pcs) : 0;
       return { priceStyle: 'display: flex; flex-direction: column; gap: 3px; margin-top: 8px', priceLine: f(p[0]) + (en ? ' excl. VAT / ' : ' HT / ') + u, priceSub: n ? ((en ? 'Pack of ' : 'Pack de ') + n + ' · ' + f(p[0] * n)) : '' };
     };
-    const cards = shown.map((m) => {
-      const ck = fcol && m.cols.some((c) => c.k === fcol) ? fcol : (cur[m.key] && m.cols.some((c) => c.k === cur[m.key]) ? cur[m.key] : defK(m));
+    const cards = shown.flatMap((m) => m.cols.filter((cc) => !fcol || cc.k === fcol).map((cc) => ({ m, cc }))).map(({ m, cc }) => {
+      const ck = cc.k;
       const c = m.cols.find((x) => x.k === ck);
-      const cs = m.cols.find((x) => x.k === hov[m.key]) || c;
+      const cs = c;
       const ref = m.key + '-' + ck;
       const on = picked.includes(ref);
       return {
-        name: m.name, ...cardPrice(m.name, c.pcs, 'pièce'), go: () => { try { localStorage.setItem('meg-go-redskins', JSON.stringify({ mk: m.key, ck: ck, t: Date.now() })); } catch (e) {} }, type: T(m.type), sub: m.sub,
+        name: m.name, ...cardPrice(m.name, c.pcs, 'pièce'), go: () => { try { localStorage.setItem('meg-go-redskins', JSON.stringify({ mk: m.key, ck: ck, t: Date.now() })); } catch (e) {} }, type: T(m.type) + ' · ' + c.n, sub: m.sub,
         colCount: colN(m.cols.length),
         img: cs.img, colName: c.n, code: c.code,
         on: String(on), heartFill: on ? '#0E1116' : 'rgba(255,255,255,0.5)', heartStroke: on ? '#0E1116' : '#8A9099', heartLabel: on ? T('Retirer de ma sélection') : T('Ajouter à ma sélection'),
@@ -708,7 +708,7 @@ class Component extends DCLogic {
         favOn: (FV && FV.has('Redskins' + '|' + ref)), favFill: (FV && FV.has('Redskins' + '|' + ref)) ? '#0E1116' : 'rgba(255,255,255,0.5)', favStroke: (FV && FV.has('Redskins' + '|' + ref)) ? '#0E1116' : '#8A9099', favCardLabel: (FV && FV.has('Redskins' + '|' + ref)) ? T('Retirer des favoris') : T('Ajouter aux favoris'),
         favToggle: () => { if (FV) { FV.toggle({ ref: 'Redskins' + '|' + ref, name: m.name, brand: 'Redskins', colour: c.n, img: c.img, href: 'Marque-Redskins.dc.html', st: 'meg-go-redskins', mk: m.key, ck: ck }); this.setState({ favTick: Date.now() }); } },
         toggle: () => this.setState({ picked: on ? picked.filter((x) => x !== ref) : picked.concat(ref) }),
-        swatches: m.cols.map((x) => ({
+        swatches: [].map((x) => ({
           label: x.n, pressed: String(x.k === ck),
           style: swStyle(x.hex, x.k === ck, true),
           pick: () => this.setState({ cur: { ...cur, [m.key]: x.k } }),
