@@ -2,33 +2,33 @@
  "Main": {
   "url_fr": "/",
   "url_en": "/en/",
-  "title_fr": "Grossiste textile homme B2B, marques en gros | Marque en Gros",
+  "title_fr": "Grossiste streetwear et sportswear homme B2B | Marque en Gros",
   "title_en": "Men’s Branded Clothing Wholesaler | Marque en Gros",
-  "desc_fr": "Grossiste textile B2B pour boutiques et revendeurs : Kaporal, Redskins, Ellesse, Maison Blaggio, Polo Team en packs. Livraison France et Europe.",
+  "desc_fr": "Grossiste B2B streetwear, sportswear et urbanwear homme : doudounes, parkas, vestes, sneakers en packs. Kaporal, Redskins, Ellesse, Polo Team. France, Europe.",
   "desc_en": "Wholesale men’s clothing: Kaporal, Redskins, Ellesse, Maison Blaggio. Sportswear, jeanswear, streetwear and puffer jackets by the pack. Trade only."
  },
  "Marque-Kaporal": {
   "url_fr": "/marques/kaporal",
   "url_en": "/en/brands/kaporal",
-  "title_fr": "Grossiste Kaporal homme : doudounes en gros B2B | Marque en Gros",
+  "title_fr": "Grossiste Kaporal : doudounes, down jackets B2B | Marque en Gros",
   "title_en": "Kaporal Wholesale for Men: Puffers | Marque en Gros",
-  "desc_fr": "Kaporal en gros pour revendeurs : doudounes, blousons, gilets, polaires et t-shirts homme en packs. Fournisseur B2B, compte pro gratuit, livraison Europe.",
+  "desc_fr": "Kaporal en gros : doudounes, down jackets, blousons, gilets et polaires homme, urbanwear en packs. Fournisseur B2B pour revendeurs, livraison Europe.",
   "desc_en": "Buy Kaporal wholesale: men’s puffer jackets, jackets, gilets, fleeces and T-shirts sold by the pack. Free trade account, prices after login."
  },
  "Marque-Redskins": {
   "url_fr": "/marques/redskins",
   "url_en": "/en/brands/redskins",
-  "title_fr": "Grossiste Redskins homme : vestes, parkas B2B | Marque en Gros",
+  "title_fr": "Grossiste Redskins : vestes, parkas, jackets B2B | Marque en Gros",
   "title_en": "Redskins Wholesale for Men: Jackets & Parkas | Marque en Gros",
-  "desc_fr": "Redskins en gros pour revendeurs : vestes, parkas, doudounes et sportswear homme en packs. Fournisseur B2B, livraison France et Europe, compte pro gratuit.",
+  "desc_fr": "Redskins en gros : vestes, parkas, jackets, doudounes et streetwear homme en packs. Fournisseur B2B pour boutiques, livraison France et Europe.",
   "desc_en": "Redskins wholesale for retailers: men’s jackets, parkas, puffers and sportswear by the pack. Delivery in France and export, free trade account."
  },
  "Marque-Blaggio": {
   "url_fr": "/marques/maison-blaggio",
   "url_en": "/en/brands/maison-blaggio",
-  "title_fr": "Grossiste Maison Blaggio homme : sportswear B2B | Marque en Gros",
+  "title_fr": "Grossiste Maison Blaggio : sportswear B2B | Marque en Gros",
   "title_en": "Maison Blaggio Wholesale for Men: Sportswear | Marque en Gros",
-  "desc_fr": "Maison Blaggio en gros pour revendeurs : sportswear homme, polos, jeans, bermudas, ensembles et blousons en packs. Fournisseur B2B, livraison France et Europe.",
+  "desc_fr": "Maison Blaggio en gros : sportswear, urbanwear, jeanswear, polos, ensembles et blousons homme en packs. Fournisseur B2B, livraison France et Europe.",
   "desc_en": "Maison Blaggio wholesale: men’s sportswear, polos, T-shirts, jeans, trousers, bermuda shorts, sets and jackets sold by the pack to trade customers. Delivery in France and export."
  },
  "Fiche-Produit": {

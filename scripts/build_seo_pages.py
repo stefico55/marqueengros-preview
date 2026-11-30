@@ -406,6 +406,26 @@ def build_product(m, lang):
     return head(lang, title, desc, canon, fr, en, abs_img(c0['img']), ld(pg)) + body
 
 
+# Champ sémantique par famille (uniquement des termes réellement couverts par le catalogue)
+CAT_SEM = {  # type: (titre FR, titre EN, termes FR, termes EN)
+    'Blouson': ('Doudounes et blousons', 'Down jackets and blousons', 'doudounes, down jackets, puffer jackets, blousons et jackets urbains', 'down jackets, puffer jackets, blouson jackets and urban outerwear'),
+    'Veste': ('Vestes et parkas', 'Jackets and parkas', 'vestes, parkas, jackets et outerwear streetwear', 'jackets, parkas and streetwear outerwear'),
+    'Gilet': ('Gilets et doudounes sans manches', 'Gilets and puffer vests', 'gilets, doudounes sans manches, bodywarmers et puffer vests', 'gilets, sleeveless puffer jackets, bodywarmers and puffer vests'),
+    'Sweat': ('Sweats et hoodies', 'Sweatshirts and hoodies', 'sweats, hoodies, sweats à capuche et sweatshirts sportswear', 'sweatshirts, hoodies and sportswear tops'),
+    'Pull': ('Pulls et mailles', 'Jumpers and knitwear', 'pulls, mailles et knitwear homme', 'jumpers, sweaters and menswear knitwear'),
+    'Polo': ('Polos', 'Polo shirts', 'polos, polos manches courtes et manches longues', 'polo shirts, short and long sleeve'),
+    'T-shirt': ('T-shirts et tees', 'T-shirts and tees', 't-shirts, tee-shirts, tees streetwear et basiques de marque', 'T-shirts, tees, streetwear tees and branded basics'),
+    'Jogging': ('Joggings et pantalons de survêtement', 'Joggers and tracksuit bottoms', 'joggings, joggers, bas de survêtement et pantalons sportswear', 'joggers, tracksuit bottoms and sportswear trousers'),
+    'Basket': ('Sneakers et baskets', 'Sneakers and trainers', 'sneakers, baskets, chaussures de sport et trainers lifestyle', 'sneakers, trainers and lifestyle sports shoes'),
+    'Pantalon': ('Pantalons et chinos', 'Trousers and chinos', 'pantalons, chinos et pantalons casual', 'trousers, chinos and casual pants'),
+    'Jean': ('Jeans et denim', 'Jeans and denim', 'jeans, denim, jeanswear et pantalons en jean', 'jeans, denim and jeanswear'),
+    'Bermuda': ('Bermudas et shorts', 'Bermuda shorts', 'bermudas, shorts, bermudas en jean, chino et jogg', 'bermuda shorts, shorts, denim, chino and jogger shorts'),
+    'Chemise': ('Chemises', 'Shirts', 'chemises homme, chemises casual et chemises manches longues', 'men’s shirts, casual and long-sleeve shirts'),
+    'Ensemble': ('Ensembles et survêtements', 'Sets and tracksuits', 'ensembles, survêtements, tracksuits et coordonnés sportswear', 'matching sets, tracksuits and sportswear co-ords'),
+    'Polaire': ('Polaires', 'Fleeces', 'polaires, vestes polaires, fleeces et mid-layers outdoor', 'fleeces, fleece jackets and outdoor mid-layers'),
+}
+
+
 def cat_intro(t, lst, lang):
     n = len(lst); bs = OrderedDict()
     for x in lst: bs[x['b']] = bs.get(x['b'], 0) + 1
@@ -414,18 +434,20 @@ def cat_intro(t, lst, lang):
     if lang == 'fr':
         return (f"{TY[t][1]} homme de marque en gros : {n} modèle{'s' if n>1 else ''} et {ncol} coloris {('chez ' + str(len(bs)) + ' marques (' + bl + ')') if len(bs)>1 else ('chez ' + bl)}. "
                 "Chaque référence est vendue par packs complets, multi-coloris, aux professionnels : boutiques, e-commerçants, centrales d’achat et revendeurs. "
-                "Les prix grossiste sont visibles après connexion avec un compte pro validé. Livraison en France et à l’export.")
+                f"Streetwear, urbanwear et sportswear : {CAT_SEM[t][2]}. "
+                "Les prix grossiste sont visibles après connexion avec un compte pro validé. Livraison en France et en Europe.")
     return (f"Branded men’s {TY[t][4].lower()} wholesale: {n} style{'s' if n>1 else ''} and {ncol} colours {('from ' + str(len(bs)) + ' brands (' + bl + ')') if len(bs)>1 else ('from ' + bl)}. "
             "Every reference is sold by full multi-colour packs to trade professionals: shops, e-tailers, buying groups and resellers. "
-            "Wholesale prices are visible after logging in with a validated trade account. Delivery in France and worldwide.")
+            f"Streetwear, urbanwear and sportswear: {CAT_SEM[t][3]}. "
+            "Wholesale prices are visible after logging in with a validated trade account. Delivery in France and across Europe.")
 
 
 def build_cat(t, lang):
     u = UI[lang]; p = PATH[lang]; lst = BYTYPE[t]
     canon = url_cat(t, lang); fr = url_cat(t, 'fr'); en = url_cat(t, 'en')
     pl = TY[t][1 if lang == 'fr' else 4]
-    title = short(f'{pl} homme en gros, toutes marques | Marque en Gros' if lang == 'fr' else f'Men’s {pl.lower()} wholesale, all brands | Marque en Gros', 68)
-    desc = short(cat_intro(t, lst, lang), 158)
+    title = short(f'Grossiste {CAT_SEM[t][0].lower()} homme B2B | Marque en Gros' if lang == 'fr' else f'Men’s {CAT_SEM[t][1].lower()} wholesale B2B | Marque en Gros', 68)
+    desc = short(f"{TY[t][1] if lang=='fr' else TY[t][4]} homme en gros : {CAT_SEM[t][2]}. Packs pour revendeurs, livraison France et Europe." if lang == 'fr' else f"Men’s {TY[t][4].lower()} wholesale: {CAT_SEM[t][3]}. Packs for resellers, delivery across Europe.", 158)
     bc = [(u['home'], p['home']), (u['catalog'], p['cat']), (pl, None)]
     groups = OrderedDict()
     for x in sorted(lst, key=lambda x: (list(BR).index(x['b']), x['name'])): groups.setdefault(x['b'], []).append(x)
