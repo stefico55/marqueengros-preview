@@ -4,6 +4,8 @@
 
 Wholesaler of branded men's clothing for trade customers only. No online payment: build a selection, a sales rep calls back to finalise. Prices visible after trade login.
 
+Statuts : Marque en Gros est distributeur licencié Kaporal et Ellesse ; Polo Team et Maison Blaggio sont des marques de Maison des Marques.
+
 ## Pages
 - [Accueil](https://marqueengros.com/): marques, arrivages, vente par packs
 - [Kaporal en gros](https://marqueengros.com/marques/kaporal): doudounes, blousons, gilets, polaires, t-shirts

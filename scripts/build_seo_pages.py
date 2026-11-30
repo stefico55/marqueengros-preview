@@ -29,6 +29,9 @@ BR = {  # code: nom, slug, fiche, clé localStorage
     'KP': ('Kaporal', 'kaporal', 'Fiche-Produit.dc.html', 'kaporal'),
     'EL': ('Ellesse', 'ellesse', 'Fiche-Ellesse.dc.html', 'ellesse'),
 }
+# Statut de Maison des Marques par marque (fourni par le client le 30/11/2026). Redskins : non précisé -> aucune mention.
+STATUS = {'KP': ('Distributeur licencié Kaporal', 'Licensed Kaporal distributor'), 'EL': ('Distributeur licencié Ellesse', 'Licensed Ellesse distributor'),
+          'MB': ('Marque Maison des Marques', 'A Maison des Marques brand'), 'PT': ('Marque Maison des Marques', 'A Maison des Marques brand')}
 # type: (slug FR, pluriel FR, singulier FR, slug EN, pluriel EN, singulier EN, genre)
 TY = OrderedDict([
     ('Blouson', ('blousons', 'Blousons', 'blouson', 'blouson-jackets', 'Blouson jackets', 'blouson jacket')),
@@ -362,6 +365,7 @@ def build_product(m, lang):
                   f'{"<span>" + u["ref"] + " " + e(c["code"]) + "</span>" if c.get("code") else ""}</figcaption></figure>' for c in m['cols'])
     specs = [(u['brand'], f'<a href="{L(url_brand(m["b"], lang).replace(SITE, ""))}">{e(bn)}</a>'),
              (u['fam'], f'<a href="{url_cat(t, lang).replace(SITE, "")}">{e(TY[t][1 if lang=="fr" else 4])}</a>'),
+             ('Statut' if lang == 'fr' else 'Status', e(STATUS[m['b']][0 if lang == 'fr' else 1])) if m['b'] in STATUS else None,
              (u['refs'], e(', '.join(refs[:8]) + ('…' if len(refs) > 8 else ''))) if refs else None,
              (u['cols'], e(', '.join(col_name(c['n'], lang) for c in m['cols']))),
              (u['size'], e(sizes(m))), (u['packing'], e(pack(m, lang))), (u['coll'], e(season(m, lang))),
@@ -506,7 +510,7 @@ print('sitemap :', len(pairs) * 2, 'URL')
 
 # ---------- llms-full.txt ----------
 L = ['# Marque en Gros — catalogue complet', '',
-     '> Grossiste de vêtements et sneakers homme de marque, vente par packs réservée aux professionnels (France et export). Prix grossiste visibles après connexion pro. Showroom : 13 rue Spontini, 75116 Paris.', '']
+     '> Grossiste de vêtements et sneakers homme de marque, vente par packs réservée aux professionnels (France et export). Prix grossiste visibles après connexion pro. Showroom : 13 rue Spontini, 75116 Paris.', '', 'Statuts : distributeur licencié Kaporal et Ellesse ; Polo Team et Maison Blaggio sont des marques de Maison des Marques.', '']
 for c in BR:
     L += [f'## {BR[c][0]}', f'- [Page marque]({url_brand(c, "fr")})']
     for t in TY:

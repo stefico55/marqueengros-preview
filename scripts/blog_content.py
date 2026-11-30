@@ -297,7 +297,7 @@ Pour les achats entre professionnels de l’Union européenne, le régime de TVA
 
 ## Les 7 questions à poser à un grossiste
 1. Les produits sont-ils **neufs** et de la collection en cours ?
-2. Les marques sont-elles **officielles** (licence, distribution autorisée) ?
+2. Les marques sont-elles **officielles** (licence, distribution autorisée) ? Chez Marque en Gros : distributeur licencié Kaporal et Ellesse, et marques propres Polo Team et Maison Blaggio.
 3. Comment sont composés les **packs** (tailles, coloris) ?
 4. Y a-t-il un **minimum de commande** ou un franco de port ?
 5. Quels sont les **délais** de livraison, et vers quels pays ?
@@ -328,7 +328,7 @@ For purchases between EU businesses, VAT treatment depends on your situation and
 
 ## The 7 questions to ask a wholesaler
 1. Are the products **new** and from the current collection?
-2. Are the brands **official** (licence, authorised distribution)?
+2. Are the brands **official** (licence, authorised distribution)? At Marque en Gros: licensed distributor of Kaporal and Ellesse, and own brands Polo Team and Maison Blaggio.
 3. How are the **packs** made up (sizes, colours)?
 4. Is there a **minimum order** or a carriage-paid threshold?
 5. What are the **delivery times**, and to which countries?
