@@ -6,3 +6,7 @@
   a[href="Compte-Pro.dc.html"],a[href^="tel:"],a[href^="mailto:"]{display:inline-block;padding-block:5px}
   .kp-sw{position:relative}.kp-sw::after{content:"";position:absolute;inset:-7px}
 }
+
+/* Cartes : arrondi très léger */
+.meg-card,.kp-card>a{border-radius:6px!important}
+.meg-card .meg-ph,.kp-card .kp-ph{border-radius:inherit}
