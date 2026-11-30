@@ -95,7 +95,7 @@ Veste courte, coupée à la taille ou aux hanches, avec bord-côte ou ceinture �
 Version sans manches de la doudoune, utile en superposition. Voir nos [gilets en gros](/vetements/gilets).
 
 ### Polaire / fleece
-Pièce intermédiaire chaude et légère, portée seule ou sous une veste. Voir les [polaires](/vetements/polaires).
+Pièce intermédiaire chaude et légère, portée seule ou sous une veste.
 
 ### Doudoune hybride
 Combinaison de matières, par exemple matelassage sur le buste et maille ou polaire sur les manches. Elle offre plus de liberté de mouvement.
@@ -109,7 +109,7 @@ Le duvet isole très bien pour un poids léger, mais craint l’humidité. Le ga
 - Mettez en avant la composition et la coupe : capuche, col montant, longueur.
 
 ## Acheter vos doudounes en gros
-Marque en Gros propose des doudounes, blousons, gilets et polaires homme **vendus par packs multi-coloris** aux professionnels. Ouvrez un [compte pro](/compte-pro) gratuit pour voir les prix grossiste, ou consultez la page [Kaporal en gros](/marques/kaporal).''',
+Marque en Gros propose des doudounes, blousons et gilets homme **vendus par packs multi-coloris** aux professionnels. Ouvrez un [compte pro](/compte-pro) gratuit pour voir les prix grossiste, ou consultez la page [Kaporal en gros](/marques/kaporal).''',
               '''## Why vocabulary matters
 In France people say **doudoune**; in English it is a **down jacket** or **puffer jacket**; and from one shop to the next the same garment can carry three different names. For a reseller, naming lines clearly helps customers find them, in store and in online search.
 
@@ -127,7 +127,7 @@ A short jacket cut at the waist or hips, with a rib or elastic hem. The blouson 
 The sleeveless version of the down jacket, handy for layering. See our [gilets wholesale](/en/clothing/gilets).
 
 ### Fleece
-A warm, light mid-layer, worn alone or under a jacket. See the [fleeces](/en/clothing/fleeces).
+A warm, light mid-layer, worn alone or under a jacket.
 
 ### Hybrid down jacket
 A mix of materials, for example quilting on the torso and knit or fleece on the sleeves. It gives more freedom of movement.
@@ -141,7 +141,7 @@ Down insulates extremely well for its weight but dislikes moisture. Synthetic fi
 - Highlight composition and cut: hood, stand collar, length.
 
 ## Buying your down jackets wholesale
-Marque en Gros offers men’s down jackets, blousons, gilets and fleeces **sold in multi-colour packs** to trade customers. Open a free [pro account](/en/trade-account) to see wholesale prices, or visit the [Kaporal wholesale](/en/brands/kaporal) page.'''),
+Marque en Gros offers men’s down jackets, blousons and gilets **sold in multi-colour packs** to trade customers. Open a free [pro account](/en/trade-account) to see wholesale prices, or visit the [Kaporal wholesale](/en/brands/kaporal) page.'''),
     ),
     # ------------------------------------------------------------------ 3. Redskins
     dict(
@@ -352,7 +352,7 @@ Browse the [catalogue](/en/collections), filter by brand or season, then [open y
 Qui entre dans votre boutique : des jeunes qui cherchent des sneakers et des sweats, ou un public plus large qui veut du jean et de l’outerwear ? Votre réponse décide de la part de **streetwear**, d’**urbanwear** et de **sportswear** dans la commande.
 
 ## 2. Penser en saison
-Les collections s’achètent à l’avance. Côté **hiver** : doudounes, parkas, vestes, gilets, polaires, sweats. Côté **été** : t-shirts, polos, bermudas, jeans légers, ensembles. Chez Marque en Gros, vous pouvez filtrer le [catalogue](/collections) par saison. Les bermudas Maison Blaggio de l’été 2027 sont, par exemple, annoncés à partir du 1er mars 2027.
+Les collections s’achètent à l’avance. Côté **hiver** : doudounes, parkas, vestes, gilets, sweats. Côté **été** : t-shirts, polos, bermudas, jeans légers, ensembles. Chez Marque en Gros, vous pouvez filtrer le [catalogue](/collections) par saison. Les bermudas Maison Blaggio de l’été 2027 sont, par exemple, annoncés à partir du 1er mars 2027.
 
 ## 3. Construire un socle de basiques
 Commencez par ce qui se vend toute l’année : t-shirts, polos, sweats, joggings. Ce sont les pièces à fort réassort, avec peu de risque. Voir les familles [t-shirts](/vetements/t-shirts), [polos](/vetements/polos) et [joggings](/vetements/joggings).
@@ -376,7 +376,7 @@ Ouvrez un [compte pro](/compte-pro), composez votre sélection dans le catalogue
 Who walks into your shop: young people looking for sneakers and sweatshirts, or a wider audience that wants denim and outerwear? Your answer decides the share of **streetwear**, **urbanwear** and **sportswear** in the order.
 
 ## 2. Think in seasons
-Collections are bought in advance. For **winter**: down jackets, parkas, jackets, gilets, fleeces, sweatshirts. For **summer**: T-shirts, polos, shorts, light jeans, sets. At Marque en Gros you can filter the [catalogue](/en/collections) by season. Maison Blaggio’s summer 2027 shorts, for example, are announced from 1 March 2027.
+Collections are bought in advance. For **winter**: down jackets, parkas, jackets, gilets, sweatshirts. For **summer**: T-shirts, polos, shorts, light jeans, sets. At Marque en Gros you can filter the [catalogue](/en/collections) by season. Maison Blaggio’s summer 2027 shorts, for example, are announced from 1 March 2027.
 
 ## 3. Build a base of basics
 Start with what sells all year: T-shirts, polos, sweatshirts, joggers. These are high-replenishment pieces with little risk. See the [T-shirts](/en/clothing/t-shirts), [polo shirts](/en/clothing/polo-shirts) and [joggers](/en/clothing/joggers) categories.

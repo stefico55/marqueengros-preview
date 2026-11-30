@@ -48,7 +48,6 @@ TY = OrderedDict([
     ('Bermuda', ('bermudas', 'Bermudas', 'bermuda', 'shorts', 'Shorts', 'shorts')),
     ('Chemise', ('chemises', 'Chemises', 'chemise', 'shirts', 'Shirts', 'shirt')),
     ('Ensemble', ('ensembles', 'Ensembles', 'ensemble', 'sets', 'Sets', 'set')),
-    ('Polaire', ('polaires', 'Polaires', 'polaire', 'fleeces', 'Fleeces', 'fleece')),
 ])
 COL_EN = {'noir': 'black', 'blanc': 'white', 'gris': 'grey', 'bleu': 'blue', 'ciel': 'sky blue', 'clair': 'light', 'foncé': 'dark', 'chiné': 'marl',
           'marine': 'navy', 'rouge': 'red', 'rose': 'pink', 'vert': 'green', 'jaune': 'yellow', 'kaki': 'khaki', 'crème': 'cream', 'écru': 'ecru',
@@ -426,7 +425,6 @@ CAT_SEM = {  # type: (titre FR, titre EN, termes FR, termes EN)
     'Bermuda': ('Bermudas et shorts', 'Bermuda shorts', 'bermudas, shorts, bermudas en jean, chino et jogg', 'bermuda shorts, shorts, denim, chino and jogger shorts'),
     'Chemise': ('Chemises', 'Shirts', 'chemises homme, chemises casual et chemises manches longues', 'men’s shirts, casual and long-sleeve shirts'),
     'Ensemble': ('Ensembles et survêtements', 'Sets and tracksuits', 'ensembles, survêtements, tracksuits et coordonnés sportswear', 'matching sets, tracksuits and sportswear co-ords'),
-    'Polaire': ('Polaires', 'Fleeces', 'polaires, vestes polaires, fleeces et mid-layers outdoor', 'fleeces, fleece jackets and outdoor mid-layers'),
 }
 
 

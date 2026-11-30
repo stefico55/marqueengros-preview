@@ -195,11 +195,10 @@ Statuts : distributeur licencié Kaporal et Ellesse ; Polo Team et Maison Blaggi
 - [Avalanche Hood](https://marqueengros.com/marques/kaporal/avalanche-hood) : Capuche amovible, 6 coloris, Vendu par packs complets
 - [Briwood](https://marqueengros.com/marques/kaporal/briwood) : Parka à capuche, 4 coloris, Vendu par packs complets
 - [Copain Hood](https://marqueengros.com/marques/kaporal/copain-hood) : Capuche fixe, 6 coloris, Vendu par packs complets
+- [Ummos](https://marqueengros.com/marques/kaporal/ummos) : Capuche fixe, 2 coloris, Vendu par packs complets
 ### Gilets
 - [Vaipter Basic](https://marqueengros.com/marques/kaporal/vaipter-basic) : Sans capuche, 5 coloris, Vendu par packs complets
 - [Vaipter Hood](https://marqueengros.com/marques/kaporal/vaipter-hood) : Capuche fixe, 5 coloris, Vendu par packs complets
-### Polaires
-- [Ummos](https://marqueengros.com/marques/kaporal/ummos) : Capuche fixe, 2 coloris, Vendu par packs complets
 
 ## Ellesse
 - [Page marque](https://marqueengros.com/marques/ellesse)
@@ -211,7 +210,7 @@ Statuts : distributeur licencié Kaporal et Ellesse ; Polo Team et Maison Blaggi
 - [HELENE](https://marqueengros.com/marques/ellesse/helene) : Sneaker court femme, 4 coloris, Pack de 12 paires
 
 ## Familles de produits
-- [Blousons](https://marqueengros.com/vetements/blousons) : 5 modèles
+- [Blousons](https://marqueengros.com/vetements/blousons) : 6 modèles
 - [Vestes](https://marqueengros.com/vetements/vestes) : 6 modèles
 - [Gilets](https://marqueengros.com/vetements/gilets) : 6 modèles
 - [Sweats](https://marqueengros.com/vetements/sweats) : 6 modèles
@@ -225,7 +224,6 @@ Statuts : distributeur licencié Kaporal et Ellesse ; Polo Team et Maison Blaggi
 - [Bermudas](https://marqueengros.com/vetements/bermudas) : 18 modèles
 - [Chemises](https://marqueengros.com/vetements/chemises) : 2 modèles
 - [Ensembles](https://marqueengros.com/vetements/ensembles) : 22 modèles
-- [Polaires](https://marqueengros.com/vetements/polaires) : 1 modèles
 
 ## Journal et marques du marché
 - [Journal](https://marqueengros.com/blog)

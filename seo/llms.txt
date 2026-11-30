@@ -1,6 +1,6 @@
 # Marque en Gros
 
-> Grossiste de vêtements pour hommes de marques (Polo Team, Maison Blaggio, Redskins, Kaporal, Ellesse). Streetwear, urbanwear, sportswear, jeanswear, sneakers, doudounes (down jackets, puffer jackets), parkas, vestes (jackets), blousons, gilets, polaires, sweats (hoodies), joggers et t-shirts, vendus par packs. Vente réservée aux professionnels (revendeurs, boutiques, e-commerçants, centrales d'achat). Livraison France, Benelux, Espagne et export. Showroom : 13 rue Spontini, 75116 Paris.
+> Grossiste de vêtements pour hommes de marques (Polo Team, Maison Blaggio, Redskins, Kaporal, Ellesse). Streetwear, urbanwear, sportswear, jeanswear, sneakers, doudounes (down jackets, puffer jackets), parkas, vestes (jackets), blousons, gilets, sweats (hoodies), joggers et t-shirts, vendus par packs. Vente réservée aux professionnels (revendeurs, boutiques, e-commerçants, centrales d'achat). Livraison France, Benelux, Espagne et export. Showroom : 13 rue Spontini, 75116 Paris.
 
 Wholesaler of branded men's clothing for trade customers only. No online payment: build a selection, a sales rep calls back to finalise. Prices visible after trade login.
 
@@ -8,11 +8,11 @@ Statuts : Marque en Gros est distributeur licencié Kaporal et Ellesse ; Polo Te
 
 ## Pages
 - [Accueil](https://marqueengros.com/): marques, arrivages, vente par packs
-- [Kaporal en gros](https://marqueengros.com/marques/kaporal): doudounes, blousons, gilets, polaires, t-shirts
+- [Kaporal en gros](https://marqueengros.com/marques/kaporal): doudounes, blousons, gilets, t-shirts
 - [Redskins en gros](https://marqueengros.com/marques/redskins): vestes, parkas, sportswear
 - [Maison Blaggio en gros](https://marqueengros.com/marques/maison-blaggio): sportswear homme
 - [Ellesse en gros](https://marqueengros.com/marques/ellesse): baskets et sneakers running homme
-- [Catalogue complet](https://marqueengros.com/collections): 165 modèles, toutes marques, filtrables par type (blousons, vestes, gilets, sweats, pulls, polos, t-shirts, joggings, baskets, pantalons, jeans, bermudas, chemises, ensembles, polaires) et par saison
+- [Catalogue complet](https://marqueengros.com/collections): 165 modèles, toutes marques, filtrables par type (blousons, vestes, gilets, sweats, pulls, polos, t-shirts, joggings, baskets, pantalons, jeans, bermudas, chemises, ensembles) et par saison
 - [Ouvrir un compte pro](https://marqueengros.com/compte-pro): accès aux prix grossiste
 - [Contact](https://marqueengros.com/contact)
 

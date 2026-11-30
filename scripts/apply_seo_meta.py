@@ -8,7 +8,7 @@ M = {
  'Main': ("Grossiste streetwear et sportswear homme B2B | Marque en Gros",
           "Grossiste B2B streetwear, sportswear et urbanwear homme : doudounes, parkas, vestes, sneakers en packs. Kaporal, Redskins, Ellesse, Polo Team. France, Europe."),
  'Marque-Kaporal': ("Grossiste Kaporal : doudounes, down jackets B2B | Marque en Gros",
-          "Kaporal en gros : doudounes, down jackets, blousons, gilets et polaires homme, urbanwear en packs. Fournisseur B2B pour revendeurs, livraison Europe."),
+          "Kaporal en gros : doudounes, down jackets, blousons et gilets homme, urbanwear en packs. Fournisseur B2B pour revendeurs, livraison Europe."),
  'Marque-Redskins': ("Grossiste Redskins : vestes, parkas, jackets B2B | Marque en Gros",
           "Redskins en gros : vestes, parkas, jackets, doudounes et streetwear homme en packs. Fournisseur B2B pour boutiques, livraison France et Europe."),
  'Marque-Blaggio': ("Grossiste Maison Blaggio : sportswear B2B | Marque en Gros",
