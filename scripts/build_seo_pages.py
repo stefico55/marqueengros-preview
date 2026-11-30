@@ -277,6 +277,7 @@ def head(lang, title, desc, canon, alt_fr, alt_en, og_img, extra=''):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/seo-pages.css">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/assets/icon-512.png" sizes="512x512"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 {extra}</head>
 '''
 

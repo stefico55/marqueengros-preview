@@ -5,6 +5,18 @@
 """
 import json, os, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+       "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://erbaynbwpbjptvlnyrgu.supabase.co; "
+       "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'")
+SECURITY = [
+    {'key': 'Content-Security-Policy', 'value': CSP},
+    {'key': 'X-Content-Type-Options', 'value': 'nosniff'},
+    {'key': 'X-Frame-Options', 'value': 'DENY'},
+    {'key': 'Referrer-Policy', 'value': 'strict-origin-when-cross-origin'},
+    {'key': 'Permissions-Policy', 'value': 'camera=(), microphone=(), geolocation=(), payment=()'},
+    {'key': 'Strict-Transport-Security', 'value': 'max-age=63072000; includeSubDomains'},
+]
 v = json.load(open('vercel.json'))
 KEEP = [r for r in v['rewrites'] if r['source'].startswith('/_blob/') or r['source'] == '/']
 cats = [('/vetements/', 'fr'), ('/en/clothing/', 'en')]
@@ -31,5 +43,7 @@ if '--live' in sys.argv:
     v['rewrites'] = v['rewrites'] + [{'source': k, 'destination': f'/{d}.dc.html'} for k, d in {**DC, **EN}.items()]
     v['headers'] = [h for h in v.get('headers', []) if not any(x['key'] == 'X-Robots-Tag' for x in h['headers'])]
     if not v['headers']: del v['headers']
+hs = [h for h in v.get('headers', []) if h.get('source') != '/(.*)' or any(x['key'] == 'X-Robots-Tag' for x in h['headers'])]
+v['headers'] = hs + [{'source': '/(.*)', 'headers': SECURITY}]
 json.dump(v, open('vercel.json', 'w'), indent=2, ensure_ascii=False); open('vercel.json', 'a').write('\n')
 print(len(v['rewrites']), 'rewrites')
