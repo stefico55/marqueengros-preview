@@ -41,3 +41,4 @@ h2{font:800 clamp(22px,2.6vw,30px)/1.15 'Inter Tight',sans-serif;margin:0 0 20px
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .logo{display:inline-flex;align-items:center;min-height:44px}
 .spec a{display:inline-block;padding:10px 0}
+.sig a{display:inline-block;padding:6px 2px}

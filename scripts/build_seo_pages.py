@@ -298,7 +298,7 @@ def chrome_bottom(lang):
     u = UI[lang]; p = PATH[lang]
     return f'''<footer class="ftr"><div class="wrap">
 <div class="ftr-r"><span>{u['rights']}</span><a href="{p['legal']}">{u['legal']}</a></div>
-<div class="sig">Web Design <b>Visionair Studio</b></div>
+<div class="sig">Web Design <a href="https://visionair-studio.com" target="_blank" rel="noopener"><b>Visionair Studio</b></a></div>
 </div></footer>
 </body>
 </html>
