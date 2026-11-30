@@ -752,9 +752,9 @@ class Component extends DCLogic {
     const findRef = (ref) => { let mm = null, cc = null; ALL_MODELS.forEach((x) => x.cols.forEach((y) => { if (x.key + '-' + y.k === ref) { mm = x; cc = y; } })); return mm ? { mm, cc } : null; };
     let selRows = picked.map((ref) => { const f = findRef(ref); return f && { key: ref, n: 1, pcs: f.cc.pcs || 12, img: f.cc.img, name: f.mm.name, colour: f.cc.n, rm: () => this.setState({ picked: picked.filter((z) => z !== ref) }) }; }).filter(Boolean);
     selRows = window.MEGSEL ? window.MEGSEL.merge(this, selRows, picked, SEL_BRAND) : selRows;
-    const selItems = selRows.map((r) => ({ img: r.img, brand: r.brand || SEL_BRAND, name: r.name, detail: (r.colour ? r.colour + ' · ' : '') + r.n + ' pack' + (r.n > 1 ? 's' : '') + (r.pcs ? ' · ' + r.n * r.pcs + (en ? ' pieces' : ' pièces') : ''), rm: r.rm }));
+    const selItems = selRows.map((r) => ({ img: r.img, brand: r.brand || SEL_BRAND, name: r.name, detail: (r.colour ? r.colour + ' · ' : '') + r.n + ' pack' + (r.n > 1 ? 's' : '') + (r.pcs ? ' × ' + r.pcs + ' = ' + r.n * r.pcs + (en ? ' pieces' : ' pièces') : ''), rm: r.rm }));
     const selCount = selRows.reduce((t, r) => t + r.n, 0);
-    const selPieces = selRows.reduce((t, r) => t + r.n * r.pcs, 0);
+    const selPieces = selRows.every((r) => r.pcs > 0) ? selRows.reduce((t, r) => t + r.n * r.pcs, 0) : 0;
     const selLabel = selCount ? selCount + ' pack' + (selCount > 1 ? 's' : '') + (selPieces ? ' · ' + selPieces + (en ? ' pieces' : ' pièces') : '') : '0 pack';
     const favList = FV ? FV.list() : [];
     const favItems = favList.map((f) => ({ img: f.img, brand: f.brand, name: f.name, detail: f.colour || '', href: f.href, go: () => { try { if (f.st) localStorage.setItem(f.st, JSON.stringify({ mk: f.mk, ck: f.ck, t: Date.now() })); } catch (x) {} }, rm: () => { FV.remove(f.ref); this.setState({ favTick: Date.now() }); } }));

@@ -808,9 +808,9 @@ class Component extends DCLogic {
     const findRef = (ref) => { const pp = String(ref).split(':'); let mm = null, cc = null; MODELS.forEach((x) => x.cols.forEach((y) => { if (x.key + '-' + y.k === pp[0]) { mm = x; cc = y; } })); const ll = mm && pp[1] ? (mm.lines || []).find((z) => z.k === pp[1]) : null; return mm ? { mm, cc, ll } : null; };
     let selRows = Object.keys(picked).map((ref) => { const f = findRef(ref); return f && { key: ref, n: picked[ref], pcs: (f.ll ? f.ll.pcs : f.cc.pcs) || 12, img: f.ll ? ((f.ll.k === 'jogging' ? f.cc.imgGB : f.cc.imgGH) || f.cc.img) : f.cc.img, name: f.ll ? f.mm.name + ' · ' + T(f.ll.n) : f.mm.name, colour: f.cc.n, rm: () => { const nn = { ...picked }; delete nn[ref]; this.setState({ picked: nn }); } }; }).filter(Boolean);
     selRows = window.MEGSEL ? window.MEGSEL.merge(this, selRows, picked, SEL_BRAND) : selRows;
-    const selItems = selRows.map((r) => ({ img: r.img, brand: r.brand || SEL_BRAND, name: r.name, detail: (r.colour ? r.colour + ' · ' : '') + r.n + ' pack' + (r.n > 1 ? 's' : '') + (r.pcs ? ' · ' + r.n * r.pcs + (en ? ' pieces' : ' pièces') : ''), rm: r.rm }));
+    const selItems = selRows.map((r) => ({ img: r.img, brand: r.brand || SEL_BRAND, name: r.name, detail: (r.colour ? r.colour + ' · ' : '') + r.n + ' pack' + (r.n > 1 ? 's' : '') + (r.pcs ? ' × ' + r.pcs + ' = ' + r.n * r.pcs + (en ? ' pieces' : ' pièces') : ''), rm: r.rm }));
     const selCount = selRows.reduce((t, r) => t + r.n, 0);
-    const selPieces = selRows.reduce((t, r) => t + r.n * r.pcs, 0);
+    const selPieces = selRows.every((r) => r.pcs > 0) ? selRows.reduce((t, r) => t + r.n * r.pcs, 0) : 0;
     const selLabel = selCount ? selCount + ' pack' + (selCount > 1 ? 's' : '') + (selPieces ? ' · ' + selPieces + (en ? ' pieces' : ' pièces') : '') : '0 pack';
     const lq0 = this.state.lq || {};
     const lines = (m.lines || []).filter((l) => !(l.k === 'jogging' && c.nj));
