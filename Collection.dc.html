@@ -7,7 +7,7 @@
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
 <script src="./assets/meg-fav.js"></script>
-<script src="./assets/search.js" defer></script>
+<script src="./assets/meg-sel.js"></script><script src="./assets/search.js" defer></script>
 <link rel="stylesheet" href="./assets/mobile-fix.css">
 <script src="./assets/mobile-fix.js" defer></script>
 </head>
@@ -618,6 +618,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { lang: 'fr', picked: [], menu: null, ftype: 'Tous', fcol: null, fbrand: null, hov: {}, cur: {}, season: 'tous' };
+    try { if (window.MEGSEL) this.state.picked = window.MEGSEL.hydrate(this.state.picked); } catch (e) {}
     try { const q = new URLSearchParams(location.search).get('s'); if (q === 'ete' || q === 'hiver') { this.state.season = q; } } catch (e) {}
     try { const qb = new URLSearchParams(location.search).get('b'); if (qb) this.state.fbrand = qb; } catch (e) {}
     try { if (localStorage.getItem('meg-lang') === 'en') this.state.lang = 'en'; } catch (e) {}
@@ -771,7 +772,8 @@ class Component extends DCLogic {
     });
     const SEL_BRAND = '';
     const findRef = (ref) => { let mm = null, cc = null; ALL_MODELS.forEach((x) => x.cols.forEach((y) => { if (x.key + '-' + y.k === ref) { mm = x; cc = y; } })); return mm ? { mm, cc } : null; };
-    const selRows = picked.map((ref) => { const f = findRef(ref); return f && { n: 1, pcs: f.cc.pcs || 12, img: f.cc.img, name: f.mm.name, brand: BRANDS[f.mm.b].n.toUpperCase(), colour: f.cc.n, rm: () => this.setState({ picked: picked.filter((z) => z !== ref) }) }; }).filter(Boolean);
+    let selRows = picked.map((ref) => { const f = findRef(ref); return f && { key: ref, n: 1, pcs: f.cc.pcs || 12, img: f.cc.img, name: f.mm.name, brand: BRANDS[f.mm.b].n.toUpperCase(), colour: f.cc.n, rm: () => this.setState({ picked: picked.filter((z) => z !== ref) }) }; }).filter(Boolean);
+    selRows = window.MEGSEL ? window.MEGSEL.merge(this, selRows, picked, SEL_BRAND) : selRows;
     const selItems = selRows.map((r) => ({ img: r.img, brand: r.brand || SEL_BRAND, name: r.name, detail: (r.colour ? r.colour + ' · ' : '') + r.n + ' pack' + (r.n > 1 ? 's' : '') + (r.pcs ? ' · ' + r.n * r.pcs + (en ? ' pieces' : ' pièces') : ''), rm: r.rm }));
     const selCount = selRows.reduce((t, r) => t + r.n, 0);
     const selPieces = selRows.reduce((t, r) => t + r.n * r.pcs, 0);

@@ -7,7 +7,7 @@
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
 <script src="./assets/meg-fav.js"></script>
-<script src="./assets/search.js" defer></script>
+<script src="./assets/meg-sel.js"></script><script src="./assets/search.js" defer></script>
 <link rel="stylesheet" href="./assets/mobile-fix.css">
 <script src="./assets/mobile-fix.js" defer></script>
 </head>
@@ -732,6 +732,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { lang: 'fr', picked: [], menu: null };
+    try { if (window.MEGSEL) this.state.picked = window.MEGSEL.hydrate(this.state.picked); } catch (e) {}
     try { if (localStorage.getItem('meg-lang') === 'en') this.state.lang = 'en'; } catch (e) {}
     try { window.addEventListener('storage', (e) => { if (e.key === 'meg-lang') this.setState({ lang: e.newValue === 'en' ? 'en' : 'fr' }); }); } catch (e) {}
   }
@@ -791,7 +792,9 @@ class Component extends DCLogic {
         plus: () => this.setState({ picked: on ? picked.filter((x) => x !== p.id) : picked.concat(p.id) })
       };
     });
-    const selRows = base.filter((p) => picked.includes(p.id)).map((p) => ({ n: 1, pcs: 0, img: p.img, name: p.name, brand: p.brand, colour: p.type, rm: () => this.setState({ picked: picked.filter((z) => z !== p.id) }) }));
+    const SEL_BRAND = '';
+    let selRows = base.filter((p) => picked.includes(p.id)).map((p) => ({ key: p.id, n: 1, pcs: 0, img: p.img, name: p.name, brand: p.brand, colour: p.type, rm: () => this.setState({ picked: picked.filter((z) => z !== p.id) }) }));
+    selRows = window.MEGSEL ? window.MEGSEL.merge(this, selRows, picked, SEL_BRAND) : selRows;
     const selItems = selRows.map((r) => ({ img: r.img, brand: r.brand || SEL_BRAND, name: r.name, detail: (r.colour ? r.colour + ' · ' : '') + r.n + ' pack' + (r.n > 1 ? 's' : '') + (r.pcs ? ' · ' + r.n * r.pcs + (en ? ' pieces' : ' pièces') : ''), rm: r.rm }));
     const selCount = selRows.reduce((t, r) => t + r.n, 0);
     const selPieces = selRows.reduce((t, r) => t + r.n * r.pcs, 0);

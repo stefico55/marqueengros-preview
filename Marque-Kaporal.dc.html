@@ -7,7 +7,7 @@
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
 <script src="./assets/meg-fav.js"></script>
-<script src="./assets/search.js" defer></script>
+<script src="./assets/meg-sel.js"></script><script src="./assets/search.js" defer></script>
 <link rel="stylesheet" href="./assets/mobile-fix.css">
 <script src="./assets/mobile-fix.js" defer></script>
 </head>
@@ -611,6 +611,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { lang: 'fr', picked: [], menu: null, ftype: 'Tous', fcol: null, hov: {}, cur: { 'aipteroral-hood': 'kaki', 'avalancheoral-basic': 'navy', 'avalancheoral-hood': 'denim', 'briwoodoral': 'dark-grey', 'copainoral-hood': 'beige', 'ummosoral': 'black', 'vaipteroral-basic': 'dark-grey', 'vaipteroral-hood': 'navy' } };
+    try { if (window.MEGSEL) this.state.picked = window.MEGSEL.hydrate(this.state.picked); } catch (e) {}
     try { if (localStorage.getItem('meg-lang') === 'en') this.state.lang = 'en'; } catch (e) {}
     try { const g = JSON.parse(localStorage.getItem('meg-go-type') || 'null'); if (g && Date.now() - g.ts < 60000) { if (g.t) this.state.ftype = g.t; if (g.s === 'ete' || g.s === 'hiver') { if (this.state.season !== undefined) this.state.season = g.s; localStorage.setItem('meg-season', g.s); } } localStorage.removeItem('meg-go-type'); } catch (e) {}
     try { window.addEventListener('storage', (e) => { if (e.key === 'meg-lang') this.setState({ lang: e.newValue === 'en' ? 'en' : 'fr' }); }); } catch (e) {}
@@ -742,7 +743,8 @@ class Component extends DCLogic {
     }
     const SEL_BRAND = 'Kaporal';
     const findRef = (ref) => { let mm = null, cc = null; MODELS.forEach((x) => x.cols.forEach((y) => { if (x.key + '-' + y.k === ref) { mm = x; cc = y; } })); return mm ? { mm, cc } : null; };
-    const selRows = picked.map((ref) => { const f = findRef(ref); return f && { n: 1, pcs: f.cc.pcs || 12, img: f.cc.img, name: f.mm.name, colour: f.cc.n, rm: () => this.setState({ picked: picked.filter((z) => z !== ref) }) }; }).filter(Boolean);
+    let selRows = picked.map((ref) => { const f = findRef(ref); return f && { key: ref, n: 1, pcs: f.cc.pcs || 12, img: f.cc.img, name: f.mm.name, colour: f.cc.n, rm: () => this.setState({ picked: picked.filter((z) => z !== ref) }) }; }).filter(Boolean);
+    selRows = window.MEGSEL ? window.MEGSEL.merge(this, selRows, picked, SEL_BRAND) : selRows;
     const selItems = selRows.map((r) => ({ img: r.img, brand: r.brand || SEL_BRAND, name: r.name, detail: (r.colour ? r.colour + ' · ' : '') + r.n + ' pack' + (r.n > 1 ? 's' : '') + (r.pcs ? ' · ' + r.n * r.pcs + (en ? ' pieces' : ' pièces') : ''), rm: r.rm }));
     const selCount = selRows.reduce((t, r) => t + r.n, 0);
     const selPieces = selRows.reduce((t, r) => t + r.n * r.pcs, 0);

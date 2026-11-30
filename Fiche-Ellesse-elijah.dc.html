@@ -8,7 +8,7 @@
 <script src="./_runtime/support.js"></script>
 <script src="./assets/meg-auth.js"></script>
 <script src="./assets/meg-fav.js"></script>
-<script src="./assets/search.js" defer></script>
+<script src="./assets/meg-sel.js"></script><script src="./assets/search.js" defer></script>
 <link rel="stylesheet" href="./assets/mobile-fix.css">
 <script src="./assets/mobile-fix.js" defer></script>
 </head>
@@ -688,6 +688,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.state = { lang: 'fr', picked: {}, qty: 1, menu: null, mk: 'elijah', ck: 'blanc-noir-rouge-871', view: 0 };
+    try { if (window.MEGSEL) this.state.picked = window.MEGSEL.hydrate(this.state.picked); } catch (e) {}
     try { if (localStorage.getItem('meg-lang') === 'en') this.state.lang = 'en'; } catch (e) {}
     try { window.addEventListener('storage', (e) => { if (e.key === 'meg-lang') this.setState({ lang: e.newValue === 'en' ? 'en' : 'fr' }); }); } catch (e) {}
     try { const g0 = JSON.parse(localStorage.getItem('meg-go-ellesse') || 'null'); if (g0 && g0.mk === 'elijah' && g0.ck) { this.state.ck = g0.ck; } } catch (e) {}
@@ -807,7 +808,8 @@ class Component extends DCLogic {
     const btnBase = 'flex: 1; min-height: 42px; border-radius: 2px; cursor: pointer; font-family: Inter, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.01em; ';
     const SEL_BRAND = 'ELLESSE';
     const findRef = (ref) => { const pp = String(ref).split(':'); let mm = null, cc = null; MODELS.forEach((x) => x.cols.forEach((y) => { if (x.key + '-' + y.k === pp[0]) { mm = x; cc = y; } })); const ll = mm && pp[1] ? (mm.lines || []).find((z) => z.k === pp[1]) : null; return mm ? { mm, cc, ll } : null; };
-    const selRows = Object.keys(picked).map((ref) => { const f = findRef(ref); return f && { n: picked[ref], pcs: (f.ll ? f.ll.pcs : f.cc.pcs) || 12, img: f.ll ? ((f.ll.k === 'jogging' ? f.cc.imgGB : f.cc.imgGH) || f.cc.img) : f.cc.img, name: f.ll ? f.mm.name + ' · ' + T(f.ll.n) : f.mm.name, colour: f.cc.n, rm: () => { const nn = { ...picked }; delete nn[ref]; this.setState({ picked: nn }); } }; }).filter(Boolean);
+    let selRows = Object.keys(picked).map((ref) => { const f = findRef(ref); return f && { key: ref, n: picked[ref], pcs: (f.ll ? f.ll.pcs : f.cc.pcs) || 12, img: f.ll ? ((f.ll.k === 'jogging' ? f.cc.imgGB : f.cc.imgGH) || f.cc.img) : f.cc.img, name: f.ll ? f.mm.name + ' · ' + T(f.ll.n) : f.mm.name, colour: f.cc.n, rm: () => { const nn = { ...picked }; delete nn[ref]; this.setState({ picked: nn }); } }; }).filter(Boolean);
+    selRows = window.MEGSEL ? window.MEGSEL.merge(this, selRows, picked, SEL_BRAND) : selRows;
     const selItems = selRows.map((r) => ({ img: r.img, brand: r.brand || SEL_BRAND, name: r.name, detail: (r.colour ? r.colour + ' · ' : '') + r.n + ' pack' + (r.n > 1 ? 's' : '') + (r.pcs ? ' · ' + r.n * r.pcs + (en ? ' pieces' : ' pièces') : ''), rm: r.rm }));
     const selCount = selRows.reduce((t, r) => t + r.n, 0);
     const selPieces = selRows.reduce((t, r) => t + r.n * r.pcs, 0);
