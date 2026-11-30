@@ -208,3 +208,18 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Bandeau rouge fixe : l'en-tête se cale juste sous le bandeau, les deux restent en haut au scroll. */
+(function () {
+  function fit() {
+    var p = document.querySelector('.m-promo'), h = document.querySelector('.m-hdr');
+    if (!p || !h) return;
+    if (p.style.position !== 'sticky') { p.style.position = 'sticky'; p.style.top = '0'; p.style.zIndex = '51'; }
+    var ph = p.offsetHeight;
+    if (h.style.top !== ph + 'px') h.style.top = ph + 'px';
+  }
+  var n = 0, t = setInterval(function () { fit(); if (++n > 40) clearInterval(t); }, 150);
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  window.addEventListener('scroll', fit, { passive: true });
+})();
