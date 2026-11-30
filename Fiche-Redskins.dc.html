@@ -699,6 +699,7 @@ class Component extends DCLogic {
     try { window.addEventListener('storage', (e) => { if (e.key === 'meg-go-redskins' && e.newValue) { try { const g1 = JSON.parse(e.newValue); if (g1 && g1.mk) this.setState({ mk: g1.mk, ck: g1.ck || null, view: 0 }); } catch (x) {} } }); } catch (e) {}
   }
   renderVals() {
+    const FV = (typeof window !== 'undefined' && window.MEGFAV) ? window.MEGFAV : null;
     const en = this.state.lang === 'en';
     const M = window.MEG;
     if (M && M.hasSession() && M.status() === 'loading' && !this._pl && (this._pn || 0) < 2) { this._pl = 1; this._pn = (this._pn || 0) + 1; M.loadPrices().then(() => { this._pl = 0; this.setState({ px: Date.now() }); }); }
@@ -833,7 +834,6 @@ class Component extends DCLogic {
         toggle: () => { if (lon) { const n = { ...picked }; delete n[lref]; this.setState({ picked: n }); } else this.setState({ picked: { ...picked, [lref]: lqq } }); }
       };
     });
-    const FV = (typeof window !== 'undefined' && window.MEGFAV) ? window.MEGFAV : null;
     const favList = FV ? FV.list() : [];
     const favItems = favList.map((f) => ({ img: f.img, brand: f.brand, name: f.name, detail: f.colour || '', href: f.href, go: () => { try { if (f.st) localStorage.setItem(f.st, JSON.stringify({ mk: f.mk, ck: f.ck, t: Date.now() })); } catch (x) {} }, rm: () => { FV.remove(f.ref); this.setState({ favTick: Date.now() }); } }));
     return {
