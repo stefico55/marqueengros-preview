@@ -467,6 +467,16 @@ aside[style*="position: sticky"]>div{padding:14px!important}
     </div>
   </section>
 
+  <section aria-label="{{tx.k68}}" class="meg-band" style="background: #0E1116; overflow: hidden; padding: 12px 0">
+    <div class="meg-track">
+      <sc-for list="{{marquee}}" as="m" hint-placeholder-count="12">
+        <a href="{{m.href}}" style="display: flex; align-items: center; justify-content: center; padding: 0 60px; height: 64px">
+          <img src="{{m.logo}}" alt="{{m.name}}" style="height: {{m.h}}; width: auto; display: block">
+        </a>
+      </sc-for>
+    </div>
+  </section>
+
   <section aria-labelledby="t-pro" class="pro-sec" style="background: #FFFFFF; padding: 80px 0 72px; border-bottom: 1px solid #E5E7EA">
     <div class="meg-wrap">
       <div class="pro-grid" style="display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start">
@@ -522,16 +532,6 @@ aside[style*="position: sticky"]>div{padding:14px!important}
         </li>
         </ol>
       </div>
-    </div>
-  </section>
-
-  <section aria-label="{{tx.k68}}" class="meg-band" style="background: #0E1116; overflow: hidden; padding: 12px 0">
-    <div class="meg-track">
-      <sc-for list="{{marquee}}" as="m" hint-placeholder-count="12">
-        <a href="{{m.href}}" style="display: flex; align-items: center; justify-content: center; padding: 0 60px; height: 64px">
-          <img src="{{m.logo}}" alt="{{m.name}}" style="height: {{m.h}}; width: auto; display: block">
-        </a>
-      </sc-for>
     </div>
   </section>
 
