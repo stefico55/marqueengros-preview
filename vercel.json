@@ -884,5 +884,52 @@
       "source": "/en/brands/:b/:s",
       "destination": "/produits/en/:b/:s.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/licences",
+      "destination": "/collections",
+      "permanent": true
+    },
+    {
+      "source": "/galerie",
+      "destination": "/collections",
+      "permanent": true
+    },
+    {
+      "source": "/conditions-b2b",
+      "destination": "/compte-pro",
+      "permanent": true
+    },
+    {
+      "source": "/lookbook/kaporal",
+      "destination": "/marques/kaporal",
+      "permanent": true
+    },
+    {
+      "source": "/lookbook/ellesse",
+      "destination": "/marques/ellesse",
+      "permanent": true
+    },
+    {
+      "source": "/lookbook/redskins",
+      "destination": "/marques/redskins",
+      "permanent": true
+    },
+    {
+      "source": "/lookbook/maison-blaggio",
+      "destination": "/marques/maison-blaggio",
+      "permanent": true
+    },
+    {
+      "source": "/lookbook/polo-team",
+      "destination": "/marques/polo-team",
+      "permanent": true
+    },
+    {
+      "source": "/lookbook/paragoose",
+      "destination": "/collections",
+      "permanent": true
+    }
   ]
 }

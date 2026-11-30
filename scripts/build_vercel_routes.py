@@ -17,6 +17,14 @@ SECURITY = [
     {'key': 'Permissions-Policy', 'value': 'camera=(), microphone=(), geolocation=(), payment=()'},
     {'key': 'Strict-Transport-Security', 'value': 'max-age=63072000; includeSubDomains'},
 ]
+# Anciennes URLs de marqueengros.com (site Maison des Marques) -> nouvelles pages (301)
+REDIRECTS = [
+    ('/licences', '/collections'), ('/galerie', '/collections'), ('/conditions-b2b', '/compte-pro'),
+    ('/lookbook/kaporal', '/marques/kaporal'), ('/lookbook/ellesse', '/marques/ellesse'), ('/lookbook/redskins', '/marques/redskins'),
+    ('/lookbook/maison-blaggio', '/marques/maison-blaggio'), ('/lookbook/polo-team', '/marques/polo-team'),
+    # Paragoose : page à créer plus tard ; en attendant, redirection vers les collections
+    ('/lookbook/paragoose', '/collections'),
+]
 v = json.load(open('vercel.json'))
 KEEP = [r for r in v['rewrites'] if r['source'].startswith('/_blob/') or r['source'] == '/']
 cats = [('/vetements/', 'fr'), ('/en/clothing/', 'en')]
@@ -43,6 +51,7 @@ if '--live' in sys.argv:
     v['rewrites'] = v['rewrites'] + [{'source': k, 'destination': f'/{d}.dc.html'} for k, d in {**DC, **EN}.items()]
     v['headers'] = [h for h in v.get('headers', []) if not any(x['key'] == 'X-Robots-Tag' for x in h['headers'])]
     if not v['headers']: del v['headers']
+v['redirects'] = [{'source': a, 'destination': b, 'permanent': True} for a, b in REDIRECTS]
 hs = [h for h in v.get('headers', []) if h.get('source') != '/(.*)' or any(x['key'] == 'X-Robots-Tag' for x in h['headers'])]
 v['headers'] = hs + [{'source': '/(.*)', 'headers': SECURITY}]
 json.dump(v, open('vercel.json', 'w'), indent=2, ensure_ascii=False); open('vercel.json', 'a').write('\n')
