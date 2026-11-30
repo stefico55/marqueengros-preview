@@ -488,7 +488,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
       <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 28px">
         <sc-for list="{{cards}}" as="m" hint-placeholder-count="8">
           <article class="kp-card" style="position: relative; display: flex; flex-direction: column; gap: 20px">
-            <a href="Fiche-Ellesse.dc.html" onClick="{{m.go}}" aria-label="{{m.name}}" style="position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; background: #F2F3F4; border-radius: 2px">
+            <a href="{{m.href}}" onClick="{{m.go}}" aria-label="{{m.name}}" style="position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; background: #F2F3F4; border-radius: 2px">
               <img class="kp-ph" src="{{m.img}}" alt="Ellesse {{m.name}} {{m.colName}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block">
             </a>
             <button type="button" onClick="{{m.favToggle}}" aria-label="{{m.favCardLabel}}" aria-pressed="{{m.favOn}}" style="position: absolute; top: 10px; right: 10px; z-index: 2; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #0E1116; cursor: pointer; display: flex; align-items: center; justify-content: center">
@@ -496,7 +496,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
             </button>
             <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
             <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
-              <h3 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: 17.6px; letter-spacing: -0.03em; line-height: 1; text-transform: uppercase"><a href="Fiche-Ellesse.dc.html" onClick="{{m.go}}" style="color: inherit; text-decoration: none">{{m.name}}</a></h3>
+              <h3 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: 17.6px; letter-spacing: -0.03em; line-height: 1; text-transform: uppercase"><a href="{{m.href}}" onClick="{{m.go}}" style="color: inherit; text-decoration: none">{{m.name}}</a></h3>
               <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B727C">{{m.type}}</span>
             </div>
             <div style="display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; flex: none; max-width: 50%">
@@ -685,14 +685,14 @@ class Component extends DCLogic {
       const ref = m.key + '-' + ck;
       const on = picked.includes(ref);
       return {
-        name: m.name, go: () => { try { localStorage.setItem('meg-go-ellesse', JSON.stringify({ mk: m.key, ck: ck, t: Date.now() })); } catch (e) {} }, type: T(m.type), sub: m.sub,
+        name: m.name, href: 'Fiche-Ellesse-' + m.key + '.dc.html', go: () => { try { localStorage.setItem('meg-go-ellesse', JSON.stringify({ mk: m.key, ck: ck, t: Date.now() })); } catch (e) {} }, type: T(m.type), sub: m.sub,
         colCount: colN(m.cols.length),
         img: cs.img, colName: c.n, code: c.code,
         on: String(on), heartFill: on ? '#0E1116' : 'rgba(255,255,255,0.5)', heartStroke: on ? '#0E1116' : '#8A9099', heartLabel: on ? T('Retirer de ma sélection') : T('Ajouter à ma sélection'),
         btnLabel: on ? (en ? '✓ ' + c.n + ' pack added' : '✓ Pack ' + c.n + ' ajouté') : (en ? '+ Add ' + c.n + ' pack' : '+ Ajouter le pack ' + c.n),
         btnStyle: btnBase + (on ? 'background: #0E1116; color: #FFFFFF; border: 1px solid #0E1116' : 'background: #FFFFFF; color: #0E1116; border: 1px solid #0E1116'),
         favOn: (FV && FV.has('Ellesse' + '|' + ref)), favFill: (FV && FV.has('Ellesse' + '|' + ref)) ? '#0E1116' : 'rgba(255,255,255,0.5)', favStroke: (FV && FV.has('Ellesse' + '|' + ref)) ? '#0E1116' : '#8A9099', favCardLabel: (FV && FV.has('Ellesse' + '|' + ref)) ? T('Retirer des favoris') : T('Ajouter aux favoris'),
-        favToggle: () => { if (FV) { FV.toggle({ ref: 'Ellesse' + '|' + ref, name: m.name, brand: 'Ellesse', colour: c.n, img: c.img, href: 'Marque-Ellesse.dc.html', st: 'meg-go-ellesse', mk: m.key, ck: ck }); this.setState({ favTick: Date.now() }); } },
+        favToggle: () => { if (FV) { FV.toggle({ ref: 'Ellesse' + '|' + ref, name: m.name, brand: 'Ellesse', colour: c.n, img: c.img, href: 'Fiche-Ellesse-' + m.key + '.dc.html', st: 'meg-go-ellesse', mk: m.key, ck: ck }); this.setState({ favTick: Date.now() }); } },
         toggle: () => this.setState({ picked: on ? picked.filter((x) => x !== ref) : picked.concat(ref) }),
         swatches: m.cols.map((x) => ({
           label: x.n, pressed: String(x.k === ck),

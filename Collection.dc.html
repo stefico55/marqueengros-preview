@@ -701,7 +701,7 @@ class Component extends DCLogic {
       const ref = m.key + '-' + ck;
       const on = picked.includes(ref);
       return {
-        name: m.name, brand: BRANDS[m.b].n, href: BRANDS[m.b].href, go: (e) => { if (BRANDS[m.b].href === '#') { try { e.preventDefault(); } catch (x) {} return; } try { localStorage.setItem('meg-season', season); localStorage.setItem(BRANDS[m.b].st, JSON.stringify({ mk: m.ok, ck: ck, t: Date.now() })); } catch (x) {} }, type: T(m.type), avail: availTxt, availStyle, sub: m.sub,
+        name: m.name, brand: BRANDS[m.b].n, href: (m.b === 'EL' ? 'Fiche-Ellesse-' + m.ok + '.dc.html' : BRANDS[m.b].href), go: (e) => { if (BRANDS[m.b].href === '#') { try { e.preventDefault(); } catch (x) {} return; } try { localStorage.setItem('meg-season', season); localStorage.setItem(BRANDS[m.b].st, JSON.stringify({ mk: m.ok, ck: ck, t: Date.now() })); } catch (x) {} }, type: T(m.type), avail: availTxt, availStyle, sub: m.sub,
         vnote: (m.pk && c.k !== m.pk) ? (en ? 'Photo: ' + m.cols.find((z) => z.k === m.pk).n + ' colourway' : 'Visuel : coloris ' + m.cols.find((z) => z.k === m.pk).n) : '',
         colCount: colN(m.cols.length),
         img: cs.img, colName: c.n, code: c.code,
@@ -709,7 +709,7 @@ class Component extends DCLogic {
         btnLabel: on ? (en ? '✓ ' + c.n + ' pack added' : '✓ Pack ' + c.n + ' ajouté') : (en ? '+ Add ' + c.n + ' pack' : '+ Ajouter le pack ' + c.n),
         btnStyle: btnBase + (on ? 'background: #0E1116; color: #FFFFFF; border: 1px solid #0E1116' : 'background: #FFFFFF; color: #0E1116; border: 1px solid #0E1116'),
         favOn: (FV && FV.has(BRANDS[m.b].n + '|' + ref)), favFill: (FV && FV.has(BRANDS[m.b].n + '|' + ref)) ? '#0E1116' : 'rgba(255,255,255,0.5)', favStroke: (FV && FV.has(BRANDS[m.b].n + '|' + ref)) ? '#0E1116' : '#8A9099', favCardLabel: (FV && FV.has(BRANDS[m.b].n + '|' + ref)) ? T('Retirer des favoris') : T('Ajouter aux favoris'),
-        favToggle: () => { if (FV) { FV.toggle({ ref: BRANDS[m.b].n + '|' + ref, name: m.name, brand: BRANDS[m.b].n, colour: c.n, img: c.img, href: BRANDS[m.b].href, st: BRANDS[m.b].st, mk: m.key, ck: ck }); this.setState({ favTick: Date.now() }); } },
+        favToggle: () => { if (FV) { FV.toggle({ ref: BRANDS[m.b].n + '|' + ref, name: m.name, brand: BRANDS[m.b].n, colour: c.n, img: c.img, href: (m.b === 'EL' ? 'Fiche-Ellesse-' + m.ok + '.dc.html' : BRANDS[m.b].href), st: BRANDS[m.b].st, mk: m.key, ck: ck }); this.setState({ favTick: Date.now() }); } },
         toggle: () => this.setState({ picked: on ? picked.filter((x) => x !== ref) : picked.concat(ref) }),
         swatches: m.cols.map((x) => ({
           label: x.n, pressed: String(x.k === ck),
