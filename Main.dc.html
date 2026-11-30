@@ -132,6 +132,8 @@ a{color:#0E1116}
 .meg-card:hover .meg-ph{transform:scale(1.045)}
 .meg-sw2{transition:opacity .35s ease}
 .meg-sw:hover .meg-sw2{opacity:1}
+section[aria-labelledby="t-new"] article button[style*="border: 1px solid #0E1116"][style*="background: #0E1116"]{background:#E1251B!important;border-color:#E1251B!important;color:#FFFFFF!important}
+section[aria-labelledby="t-new"] article button[style*="border: 1px solid #0E1116"][style*="background: #FFFFFF"]{border-color:#FFFFFF!important}
 .meg-card .meg-go{transition:background .2s,color .2s,transform .2s}
 .meg-card:hover .meg-go{background:#FFFFFF;color:#0E1116;transform:translateX(3px)}
 .meg-link{transition:opacity .2s}
@@ -634,13 +636,13 @@ aside[style*="position: sticky"]>div{padding:14px!important}
     </div>
   </section>
 
-  <section aria-labelledby="t-new" style="background: #F2F3F4; padding: 80px 0 88px">
+  <section aria-labelledby="t-new" style="background: #0E1116; color: #FFFFFF; padding: 80px 0 88px">
     <div class="meg-wrap">
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">
         <div>
-          <h2 id="t-new" style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: clamp(24px, 2.2vw, 30px); line-height: 1; letter-spacing: -0.04em; text-transform: uppercase">{{tx.k23}}</h2>
+          <h2 id="t-new" style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: clamp(24px, 2.2vw, 30px); line-height: 1; letter-spacing: -0.04em; text-transform: uppercase; color: #FFFFFF">{{tx.k23}}</h2>
         </div>
-        <span style="font-size: 15px; color: #545B66">{{tx.k24}}</span>
+        <span style="font-size: 15px; color: #B7BDC6">{{tx.k24}}</span>
       </div>
       <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 24px">
         <sc-for list="{{products}}" as="p" hint-placeholder-count="4">
@@ -651,8 +653,8 @@ aside[style*="position: sticky"]>div{padding:14px!important}
             </button>
             <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
               <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
-                <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B727C">{{p.brand}}</span>
-                <h3 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25">{{p.name}} · {{p.type}}</h3>
+                <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #8A919B">{{p.brand}}</span>
+                <h3 style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25; color: #FFFFFF">{{p.name}} · {{p.type}}</h3>
               </div>
               <button type="button" onClick="{{p.plus}}" aria-label="{{p.btnLabel}}" style="{{p.btnStyle}}">{{p.btnIcon}}</button>
             </div>
