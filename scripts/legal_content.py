@@ -13,7 +13,7 @@ DOCS = {
   'desc': 'Conditions générales de vente de Marque en Gros (Maison des Marques) : vente en gros réservée aux professionnels, commandes par packs, paiement, livraison, retours.',
   'intro': 'Les présentes conditions régissent les ventes de vêtements en gros réalisées via le site marqueengros.com. Dernière mise à jour : 30 novembre 2026.',
   'sections': [
-   ('Vendeur', [ID + '. Contact : info@marqueengros.com, 07 68 58 21 14.']),
+   ('Vendeur', [ID + '. Contact : info@marqueengros.com, +33 7 68 58 21 14.']),
    ('Champ d’application', [
      'Les présentes conditions générales de vente (CGV) s’appliquent à toute vente conclue entre le vendeur et un acheteur professionnel (ci-après « le client »). Elles prévalent sur tout autre document du client, sauf dérogation écrite du vendeur.',
      'La vente est exclusivement réservée aux professionnels disposant d’un numéro SIRET valide (ou équivalent à l’étranger) et achetant pour les besoins de leur activité. Aucune vente n’est consentie aux particuliers.']),
@@ -197,7 +197,7 @@ DOCS = {
      'À la livraison, vérifiez le nombre de colis et leur état. Mentionnez précisément toute anomalie sur le bon du transporteur et confirmez-la par écrit à info@marqueengros.com, photos à l’appui, dans les 48 heures ouvrées suivant la livraison.',
      'Les erreurs de référence, coloris, taille ou quantité sont traitées selon les conditions de retour prévues dans nos conditions générales de vente.']),
    ('Une question ?', [
-     'Votre commercial vous répond au 07 68 58 21 14 ou à info@marqueengros.com.']),
+     'Votre commercial vous répond au +33 7 68 58 21 14 ou à info@marqueengros.com.']),
   ]},
  'en': {
   'crumb': 'Delivery & export', 'eyebrow': 'France and export', 'h1': 'Delivery & export',
