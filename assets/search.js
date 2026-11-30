@@ -7,7 +7,7 @@
     'veste': 'veste jacket blouson', 'blouson': 'blouson veste jacket bomber', 'parka': 'parka manteau coat veste',
     'sweat': 'sweat sweatshirt hoodie capuche', 'pull': 'pull pullover jumper sweater maille knit tricot', 'gilet': 'gilet cardigan vest sans manche',
     'polo': 'polo', 't-shirt': 't-shirt tee shirt tshirt', 'doudoune': 'doudoune down jacket puffer', 'anorak': 'anorak coupe-vent windbreaker',
-    'polaire': 'polaire fleece sherpa'
+    'polaire': 'polaire fleece sherpa', 'bermuda': 'bermuda short shorts', 'chemise': 'chemise shirt', 'ensemble': 'ensemble set survetement', 'basket': 'basket baskets sneaker sneakers chaussure chaussures'
   };
   var PAGES = [
     { n: 'Compte pro', n_en: 'Pro account', p: 'Compte-Pro.dc.html', k: 'compte pro ouvrir inscription account' },

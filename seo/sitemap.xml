@@ -98,4 +98,46 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://marqueengros.com/en/brands/polo-team"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://marqueengros.com/marques/polo-team"/>
   </url>
+  <url>
+    <loc>https://marqueengros.com/collections</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marqueengros.com/collections"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marqueengros.com/en/collections"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marqueengros.com/collections"/>
+  </url>
+  <url>
+    <loc>https://marqueengros.com/en/collections</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marqueengros.com/collections"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marqueengros.com/en/collections"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marqueengros.com/collections"/>
+  </url>
+  <url>
+    <loc>https://marqueengros.com/marques/ellesse</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marqueengros.com/marques/ellesse"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marqueengros.com/en/brands/ellesse"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marqueengros.com/marques/ellesse"/>
+  </url>
+  <url>
+    <loc>https://marqueengros.com/en/brands/ellesse</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marqueengros.com/marques/ellesse"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marqueengros.com/en/brands/ellesse"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marqueengros.com/marques/ellesse"/>
+  </url>
+  <url>
+    <loc>https://marqueengros.com/mentions-legales</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marqueengros.com/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marqueengros.com/en/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marqueengros.com/mentions-legales"/>
+  </url>
+  <url>
+    <loc>https://marqueengros.com/en/mentions-legales</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://marqueengros.com/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://marqueengros.com/en/mentions-legales"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://marqueengros.com/mentions-legales"/>
+  </url>
 </urlset>
