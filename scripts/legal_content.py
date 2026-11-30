@@ -13,7 +13,7 @@ DOCS = {
   'desc': 'Conditions générales de vente de Marque en Gros (Maison des Marques) : vente en gros réservée aux professionnels, commandes par packs, paiement, livraison, retours.',
   'intro': 'Les présentes conditions régissent les ventes de vêtements en gros réalisées via le site marqueengros.com. Dernière mise à jour : 30 novembre 2026.',
   'sections': [
-   ('Vendeur', [ID + '. Contact : contact@marqueengros.com, 07 68 58 21 14.']),
+   ('Vendeur', [ID + '. Contact : info@marqueengros.com, 07 68 58 21 14.']),
    ('Champ d’application', [
      'Les présentes conditions générales de vente (CGV) s’appliquent à toute vente conclue entre le vendeur et un acheteur professionnel (ci-après « le client »). Elles prévalent sur tout autre document du client, sauf dérogation écrite du vendeur.',
      'La vente est exclusivement réservée aux professionnels disposant d’un numéro SIRET valide (ou équivalent à l’étranger) et achetant pour les besoins de leur activité. Aucune vente n’est consentie aux particuliers.']),
@@ -35,7 +35,7 @@ DOCS = {
    ('Livraison et transport', [
      'Les conditions de livraison, de franco de port (à partir de 5 000 € HT de commande), de délais, d’export et de réception sont détaillées dans la page « Livraison & export », qui fait partie intégrante des présentes CGV.']),
    ('Réserves à réception et réclamations', [
-     'Le client vérifie la marchandise à réception. Toute anomalie de quantité, de référence ou de conformité apparente ainsi que tout dommage de transport doivent être mentionnés précisément sur le bon de livraison et confirmés par écrit à contact@marqueengros.com dans les 48 heures ouvrées suivant la livraison, photographies à l’appui.',
+     'Le client vérifie la marchandise à réception. Toute anomalie de quantité, de référence ou de conformité apparente ainsi que tout dommage de transport doivent être mentionnés précisément sur le bon de livraison et confirmés par écrit à info@marqueengros.com dans les 48 heures ouvrées suivant la livraison, photographies à l’appui.',
      'Passé ce délai, aucune réclamation portant sur des défauts apparents ne pourra être acceptée.']),
    ('Retours', [
      'Les ventes étant conclues entre professionnels, le client ne bénéficie d’aucun droit de rétractation. Aucun retour n’est accepté, sauf en cas d’erreur du vendeur (référence, coloris, taille ou quantité différents de la commande confirmée) ou de produit défectueux signalé dans le délai de 48 heures ouvrées prévu ci-dessus et accepté par le vendeur.',
@@ -59,7 +59,7 @@ DOCS = {
   'desc': 'Marque en Gros (Maison des Marques) terms of sale: wholesale reserved for professionals, orders by packs, payment, delivery and returns.',
   'intro': 'These terms govern wholesale clothing sales made through marqueengros.com. Last updated: 30 November 2026.',
   'sections': [
-   ('Seller', [ID_EN + '. Contact: contact@marqueengros.com, +33 7 68 58 21 14.']),
+   ('Seller', [ID_EN + '. Contact: info@marqueengros.com, +33 7 68 58 21 14.']),
    ('Scope', [
      'These terms of sale apply to every sale between the seller and a professional buyer (“the customer”). They prevail over any other customer document unless the seller agrees otherwise in writing.',
      'Sales are strictly reserved for professionals holding a valid company registration number (SIRET or foreign equivalent) and buying for the purposes of their business. No sales are made to consumers.']),
@@ -81,7 +81,7 @@ DOCS = {
    ('Delivery and transport', [
      'Delivery terms, free-carriage threshold (orders from €5,000 excl. VAT), lead times, export and receipt are set out on the “Delivery & export” page, which forms an integral part of these terms.']),
    ('Reservations on receipt and claims', [
-     'The customer inspects the goods on receipt. Any apparent discrepancy in quantity, reference or conformity and any transport damage must be noted precisely on the delivery note and confirmed in writing to contact@marqueengros.com within 48 working hours of delivery, with photographs.',
+     'The customer inspects the goods on receipt. Any apparent discrepancy in quantity, reference or conformity and any transport damage must be noted precisely on the delivery note and confirmed in writing to info@marqueengros.com within 48 working hours of delivery, with photographs.',
      'After that period, no claim for apparent defects will be accepted.']),
    ('Returns', [
      'Sales being made between professionals, the customer has no right of withdrawal. No returns are accepted, except in case of a seller error (reference, colour, size or quantity differing from the confirmed order) or a defective product reported within the 48 working hours above and accepted by the seller.',
@@ -108,7 +108,7 @@ DOCS = {
   'desc': 'Politique de confidentialité de Marque en Gros : données collectées, finalités, durées de conservation, destinataires et exercice de vos droits (RGPD).',
   'intro': 'Cette page explique quelles données personnelles nous collectons sur marqueengros.com, pourquoi, combien de temps nous les conservons et comment exercer vos droits. Dernière mise à jour : 30 novembre 2026.',
   'sections': [
-   ('Responsable du traitement', [ID + '. Contact : contact@marqueengros.com.']),
+   ('Responsable du traitement', [ID + '. Contact : info@marqueengros.com.']),
    ('Données collectées', [
      'Formulaire de contact : nom, société, e-mail, téléphone, SIRET, numéro de TVA, activité, objet et contenu du message.',
      'Ouverture de compte professionnel : identité du contact, société, SIRET, e-mail, mot de passe (stocké sous forme chiffrée), et les justificatifs d’entreprise que vous choisissez de nous transmettre.',
@@ -132,7 +132,7 @@ DOCS = {
    ('Sécurité', [
      'Nous mettons en œuvre des mesures techniques et organisationnelles adaptées : connexion chiffrée (HTTPS), accès aux données restreint par des règles de sécurité, mots de passe chiffrés, accès aux tarifs réservé aux comptes validés.']),
    ('Vos droits', [
-     'Vous disposez d’un droit d’accès, de rectification, d’effacement, d’opposition, de limitation et de portabilité sur vos données, ainsi que du droit de définir des directives sur leur sort après votre décès. Pour les exercer, écrivez à contact@marqueengros.com en justifiant de votre identité ; nous répondons dans un délai d’un mois.',
+     'Vous disposez d’un droit d’accès, de rectification, d’effacement, d’opposition, de limitation et de portabilité sur vos données, ainsi que du droit de définir des directives sur leur sort après votre décès. Pour les exercer, écrivez à info@marqueengros.com en justifiant de votre identité ; nous répondons dans un délai d’un mois.',
      'Vous pouvez à tout moment retirer votre consentement à la réception de la newsletter. Vous pouvez également introduire une réclamation auprès de la CNIL (cnil.fr).']),
    ('Mises à jour', [
      'Cette politique peut évoluer ; la date de dernière mise à jour figure en haut de page.']),
@@ -143,7 +143,7 @@ DOCS = {
   'desc': 'Marque en Gros privacy policy: data collected, purposes, retention periods, recipients and how to exercise your rights (GDPR).',
   'intro': 'This page explains which personal data we collect on marqueengros.com, why, how long we keep it and how to exercise your rights. Last updated: 30 November 2026.',
   'sections': [
-   ('Data controller', [ID_EN + '. Contact: contact@marqueengros.com.']),
+   ('Data controller', [ID_EN + '. Contact: info@marqueengros.com.']),
    ('Data we collect', [
      'Contact form: name, company, email, phone, company registration number, VAT number, activity, subject and message.',
      'Trade account application: contact identity, company, registration number, email, password (stored encrypted) and any company documents you choose to send us.',
@@ -167,7 +167,7 @@ DOCS = {
    ('Security', [
      'We apply appropriate technical and organisational measures: encrypted connection (HTTPS), data access restricted by security rules, encrypted passwords, pricing reserved for validated accounts.']),
    ('Your rights', [
-     'You have the right to access, rectify, erase, object to, restrict and port your data, and to give instructions about its fate after your death. To exercise them, write to contact@marqueengros.com with proof of identity; we reply within one month.',
+     'You have the right to access, rectify, erase, object to, restrict and port your data, and to give instructions about its fate after your death. To exercise them, write to info@marqueengros.com with proof of identity; we reply within one month.',
      'You may withdraw your consent to the newsletter at any time. You may also lodge a complaint with the CNIL (cnil.fr).']),
    ('Updates', [
      'This policy may change; the date of the last update is shown at the top of the page.']),
@@ -194,10 +194,10 @@ DOCS = {
      'Pour les livraisons vers un autre pays de l’Union européenne, la vente peut être exonérée de TVA sur présentation d’un numéro de TVA intracommunautaire valide. Pour les livraisons hors Union européenne, la vente est exonérée de TVA à l’exportation sur justificatifs.',
      'Les droits de douane, taxes et formalités du pays de destination sont à la charge du client. Les conditions de transport (Incoterms) sont précisées dans le devis.']),
    ('Réception et réserves', [
-     'À la livraison, vérifiez le nombre de colis et leur état. Mentionnez précisément toute anomalie sur le bon du transporteur et confirmez-la par écrit à contact@marqueengros.com, photos à l’appui, dans les 48 heures ouvrées suivant la livraison.',
+     'À la livraison, vérifiez le nombre de colis et leur état. Mentionnez précisément toute anomalie sur le bon du transporteur et confirmez-la par écrit à info@marqueengros.com, photos à l’appui, dans les 48 heures ouvrées suivant la livraison.',
      'Les erreurs de référence, coloris, taille ou quantité sont traitées selon les conditions de retour prévues dans nos conditions générales de vente.']),
    ('Une question ?', [
-     'Votre commercial vous répond au 07 68 58 21 14 ou à contact@marqueengros.com.']),
+     'Votre commercial vous répond au 07 68 58 21 14 ou à info@marqueengros.com.']),
   ]},
  'en': {
   'crumb': 'Delivery & export', 'eyebrow': 'France and export', 'h1': 'Delivery & export',
@@ -218,10 +218,10 @@ DOCS = {
      'For deliveries to another EU country, the sale may be exempt from VAT on presentation of a valid intra-Community VAT number. For deliveries outside the EU, the sale is exempt from VAT as an export, subject to proof.',
      'Customs duties, taxes and formalities in the destination country are borne by the customer. Transport terms (Incoterms) are specified in the quote.']),
    ('Receipt and reservations', [
-     'On delivery, check the number of parcels and their condition. Note any issue precisely on the carrier’s document and confirm it in writing to contact@marqueengros.com, with photos, within 48 working hours of delivery.',
+     'On delivery, check the number of parcels and their condition. Note any issue precisely on the carrier’s document and confirm it in writing to info@marqueengros.com, with photos, within 48 working hours of delivery.',
      'Errors in reference, colour, size or quantity are handled under the returns conditions of our terms of sale.']),
    ('A question?', [
-     'Your sales representative will answer at +33 7 68 58 21 14 or contact@marqueengros.com.']),
+     'Your sales representative will answer at +33 7 68 58 21 14 or info@marqueengros.com.']),
   ]},
 },
 }
