@@ -510,8 +510,8 @@ aside[style*="position: sticky"]>div{padding:14px!important}
       </div>
       <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 16px">
         <sc-for list="{{types}}" as="t" hint-placeholder-count="8">
-          <a class="meg-card" href="{{t.href}}" aria-label="{{t.label}}" style="position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 2px; background: #D9DBDE; text-decoration: none; color: #0E1116">
-            <img class="meg-ph" src="{{t.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block">
+          <a class="meg-card" href="{{t.href}}" onclick="{{t.go}}" aria-label="{{t.label}}" style="position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 2px; background: #D9DBDE; text-decoration: none; color: #0E1116">
+            <img class="meg-ph" src="{{t.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{t.pos}}; display: block">
             <span style="position: absolute; left: 10px; right: 10px; bottom: 10px; height: 52px; background: #FFFFFF; border-radius: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 6px; box-sizing: border-box; font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: 19px; line-height: 1.05; letter-spacing: -0.02em; text-transform: uppercase">{{t.label}}</span>
           </a>
         </sc-for>
@@ -720,11 +720,15 @@ class Component extends DCLogic {
         { href: 'Collection.dc.html?s=ete', label: T('Été'), kicker: T('Printemps-Été 27'), img: B + 'c4daa5da1ac44a59bc59d712abb5a58a' }
       ],
       types: [
-        { label: T('Doudounes'), href: 'Marque-Kaporal.dc.html', img: B + 'd24b9ac5c58ebfbc154e37bab50f858e' },
-        { label: T('Gilets'), href: 'Marque-Kaporal.dc.html', img: B + 'd42d422fec57ced0ef7f25a19e1a85da' },
-        { label: T('Blousons'), href: 'Marque-Kaporal.dc.html', img: B + 'a270d40a882f2fa70ca5efcda133b273' },
-        { label: T('T-shirts'), href: '#', img: B + '8d12183989376bb909c277585b05f1cd' },
-        { label: T('Polaire'), href: 'Marque-Kaporal.dc.html', img: B + '394927c5b5168f4ef9cce6941218e69c' }
+        { label: T('Blouson'), href: 'Collection.dc.html?s=hiver', img: './assets/43bd74543946675a2eb855b842cf1834.webp', pos: 'center top', go: () => { try { localStorage.setItem('meg-go-type', JSON.stringify({ t: 'Blouson', s: 'hiver', ts: Date.now() })); } catch (x) {} } },
+        { label: T('Veste'), href: 'Collection.dc.html?s=hiver', img: './assets/fd399ea222cbaed24875abec132efb9d.webp', pos: 'center top', go: () => { try { localStorage.setItem('meg-go-type', JSON.stringify({ t: 'Veste', s: 'hiver', ts: Date.now() })); } catch (x) {} } },
+        { label: T('Gilet'), href: 'Collection.dc.html?s=hiver', img: './assets/pt-nayel-noir-creme-face.webp', pos: 'center top', go: () => { try { localStorage.setItem('meg-go-type', JSON.stringify({ t: 'Gilet', s: 'hiver', ts: Date.now() })); } catch (x) {} } },
+        { label: T('Sweat'), href: 'Collection.dc.html?s=hiver', img: './assets/pt-ayron-u-face.webp', pos: 'center top', go: () => { try { localStorage.setItem('meg-go-type', JSON.stringify({ t: 'Sweat', s: 'hiver', ts: Date.now() })); } catch (x) {} } },
+        { label: T('Pull'), href: 'Collection.dc.html?s=hiver', img: './assets/b84304c70630f5e1a6fda2114acbf6b2.webp', pos: 'center top', go: () => { try { localStorage.setItem('meg-go-type', JSON.stringify({ t: 'Pull', s: 'hiver', ts: Date.now() })); } catch (x) {} } },
+        { label: T('Polo'), href: 'Collection.dc.html?s=ete', img: './assets/pt-ete-piljor-face.webp', pos: 'center top', go: () => { try { localStorage.setItem('meg-go-type', JSON.stringify({ t: 'Polo', s: 'ete', ts: Date.now() })); } catch (x) {} } },
+        { label: T('T-shirt'), href: 'Collection.dc.html?s=ete', img: './assets/aca571341586cdd7f5f7cac213875bad.webp', pos: 'center top', go: () => { try { localStorage.setItem('meg-go-type', JSON.stringify({ t: 'T-shirt', s: 'ete', ts: Date.now() })); } catch (x) {} } },
+        { label: T('Jogging'), href: 'Collection.dc.html?s=hiver', img: './assets/5847446595f101d91e031213f6d5e58a.webp', pos: 'center top', go: () => { try { localStorage.setItem('meg-go-type', JSON.stringify({ t: 'Jogging', s: 'hiver', ts: Date.now() })); } catch (x) {} } },
+        { label: T('Basket'), href: 'Marque-Ellesse.dc.html', img: './assets/type-basket.jpg', pos: 'center center', go: () => {} }
       ]
     };
   }
