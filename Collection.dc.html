@@ -442,7 +442,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
     <sc-if value="{{menuVetements}}" hint-placeholder-val="{{ false }}">
       <div class="m-dd" style="position: absolute; left: 0; right: 0; top: 100%; background: #0E1116; border-bottom: 1px solid #2A2F36; padding: 28px 0 32px; box-shadow: 0 28px 40px rgba(0, 0, 0, 0.5)">
         <div class="meg-wrap">
-          <div style="display: grid; grid-template-columns: repeat(9, 1fr); gap: 12px">
+          <div style="display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px">
             <sc-for list="{{types}}" as="t" hint-placeholder-count="8">
               <a href="{{t.href}}" onclick="{{t.go}}" style="display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: #FFFFFF; font-size: 13px; font-weight: 600">
                 <img src="{{t.img}}" alt="" style="aspect-ratio: 1 / 1; width: 100%; object-fit: cover; object-position: {{t.pos}}; display: block; background: #1B1F26; border-radius: 2px">
@@ -647,7 +647,13 @@ class Component extends DCLogic {
         { label: T('Polo'), href: 'Collection.dc.html', img: './assets/pt-ete-piljor-face.webp', pos: 'center top', go: () => { try { localStorage.setItem('meg-go-type', JSON.stringify({ t: 'Polo', s: 'ete', ts: Date.now() })); } catch (x) {} } },
         { label: T('T-shirt'), href: 'Collection.dc.html', img: './assets/aca571341586cdd7f5f7cac213875bad.webp', pos: 'center top', go: () => { try { localStorage.setItem('meg-go-type', JSON.stringify({ t: 'T-shirt', s: 'ete', ts: Date.now() })); } catch (x) {} } },
         { label: T('Jogging'), href: 'Collection.dc.html', img: './assets/5847446595f101d91e031213f6d5e58a.webp', pos: 'center top', go: () => { try { localStorage.setItem('meg-go-type', JSON.stringify({ t: 'Jogging', s: 'hiver', ts: Date.now() })); } catch (x) {} } },
-        { label: T('Basket'), href: 'Collection.dc.html?t=Basket', img: './assets/type-basket-v3.jpg', pos: 'center center', go: () => {} }
+        { label: T('Basket'), href: 'Collection.dc.html?t=Basket', img: './assets/type-basket-v3.jpg', pos: 'center center', go: () => {} },
+        { label: T('Pantalon'), href: 'Collection.dc.html?t=Pantalon', img: './assets/bl-talbo-white-face.webp', pos: 'center top', go: () => {} },
+        { label: T('Jean'), href: 'Collection.dc.html?t=Jean', img: './assets/bl-tolpal-u-face.webp', pos: 'center top', go: () => {} },
+        { label: T('Bermuda'), href: 'Collection.dc.html?t=Bermuda', img: './assets/bl-velkiro-bleach-face.webp', pos: 'center top', go: () => {} },
+        { label: T('Chemise'), href: 'Collection.dc.html?t=Chemise', img: './assets/pt-ete-celyan-face.webp', pos: 'center top', go: () => {} },
+        { label: T('Ensemble'), href: 'Collection.dc.html?t=Ensemble', img: './assets/pt-ete-jaltor-face.webp', pos: 'center top', go: () => {} },
+        { label: T('Polaire'), href: 'Collection.dc.html?t=Polaire', img: './assets/394927c5b5168f4ef9cce6941218e69c.webp', pos: 'center top', go: () => {} }
     ];
     const menu = this.state.menu;
     const navBase = 'background: transparent; border: 0; border-bottom: 2px solid transparent; padding: 8px 10px 7px; font-size: 11px; white-space: nowrap; font: inherit; text-transform: uppercase; letter-spacing: 0.06em; cursor: pointer; color: #FFFFFF; ';
