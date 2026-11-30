@@ -1,0 +1,17 @@
+/* Marque en Gros : envoi réel des formulaires (Contact, newsletter) vers la base. Le succès n'est affiché qu'après accusé du serveur. */
+(function () {
+  var URL = 'https://erbaynbwpbjptvlnyrgu.supabase.co';
+  var KEY = 'sb_publishable_qVFQnG6i1Kc-3XDyG7Sd1g_nRvM0pRA';
+  var FIELDS = ['email', 'name', 'company', 'phone', 'siret', 'tva', 'activity', 'subject', 'message', 'lang', 'page'];
+  window.MEGFORM = {
+    send: function (kind, data) {
+      var body = { kind: kind };
+      FIELDS.forEach(function (k) { if (data[k]) body[k] = String(data[k]).slice(0, k === 'message' ? 5000 : 300); });
+      return fetch(URL + '/rest/v1/messages', {
+        method: 'POST',
+        headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify(body)
+      }).then(function (r) { return { ok: r.status === 201 }; }, function () { return { ok: false }; });
+    }
+  };
+})();

@@ -7,7 +7,7 @@
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
 <script src="./assets/meg-fav.js"></script>
-<script src="./assets/meg-sel.js"></script><script src="./assets/search.js" defer></script>
+<script src="./assets/meg-sel.js"></script><script src="./assets/meg-forms.js"></script><script src="./assets/search.js" defer></script>
 <link rel="stylesheet" href="./assets/mobile-fix.css">
 <script src="./assets/mobile-fix.js" defer></script>
 </head>
@@ -477,6 +477,8 @@ aside[style*="position: sticky"]>div{padding:14px!important}
             <label style="grid-column: span 2; display: flex; flex-direction: column; gap: 7px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #545B66">{{cx.subject}}</span><input type="text" name="subject" style="height: 48px; padding: 0 14px; border: 1px solid #C9CDD2; border-radius: 2px; font: inherit; font-size: 15px; color: #0E1116; background: #FFFFFF"></label>
             <label style="grid-column: span 2; display: flex; flex-direction: column; gap: 7px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #545B66">{{cx.message}}</span><textarea name="message" rows="6" style="padding: 12px 14px; border: 1px solid #C9CDD2; border-radius: 2px; font: inherit; font-size: 15px; color: #0E1116; resize: vertical"></textarea></label>
             <div style="grid-column: span 2; display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="submit" style="height: 52px; padding: 0 28px; background: #0E1116; color: #FFFFFF; border: 0; border-radius: 2px; font-weight: 600; font-size: 15px; cursor: pointer">{{cx.send}}</button><span style="font-size: 13px; color: #6B727C">{{cx.note}}</span></div>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
+            <p role="alert" style="grid-column: span 2; margin: 0; font-size: 14px; color: #B01C09">{{formErr}}</p>
           </form>
         </sc-if>
         <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
@@ -638,15 +640,24 @@ class Component extends DCLogic {
     const favList = FV ? FV.list() : [];
     const favItems = favList.map((f) => ({ img: f.img, brand: f.brand, name: f.name, detail: f.colour || '', href: f.href, go: () => { try { if (f.st) localStorage.setItem(f.st, JSON.stringify({ mk: f.mk, ck: f.ck, t: Date.now() })); } catch (x) {} }, rm: () => { FV.remove(f.ref); this.setState({ favTick: Date.now() }); } }));
     return {
-      tx, cx, submitC: (e) => { try { e && e.preventDefault && e.preventDefault(); } catch (x) {} this.setState({ sent: true }); }, packLine: '', goFR: () => setLang('fr'), goEN: () => setLang('en'), frStyle: tgl(!en), enStyle: tgl(en),
+      tx, cx, submitC: (e) => {
+        try { e && e.preventDefault && e.preventDefault(); } catch (x) {}
+        const fm = e && e.currentTarget; const g = (n) => { try { return (fm.elements[n].value || '').trim(); } catch (x) { return ''; } };
+        if (g('website')) return;
+        if (this.state.busy) return;
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g('email'))) { this.setState({ formErr: en ? 'Please enter a valid email address.' : 'Merci de saisir une adresse e-mail valide.' }); return; }
+        if (!g('message')) { this.setState({ formErr: en ? 'Please write a message.' : 'Merci de saisir votre message.' }); return; }
+        this.setState({ formErr: '', busy: true });
+        (window.MEGFORM ? window.MEGFORM.send('contact', { email: g('email'), name: g('name'), company: g('company'), phone: g('phone'), siret: g('siret'), tva: g('tva'), activity: g('activity'), subject: g('subject'), message: g('message'), lang: en ? 'en' : 'fr', page: location.pathname }) : Promise.resolve({ ok: false })).then((r) => this.setState(r.ok ? { sent: true, busy: false, formErr: '' } : { busy: false, formErr: en ? 'Sending failed. Please retry or email contact@marqueengros.com.' : 'Envoi impossible. Réessayez ou écrivez à contact@marqueengros.com.' }));
+      }, formErr: this.state.formErr || '', packLine: '', goFR: () => setLang('fr'), goEN: () => setLang('en'), frStyle: tgl(!en), enStyle: tgl(en),
       favOpen: () => this.setState({ menu: menu === 'favoris' ? null : 'favoris' }), favExpanded: String(menu === 'favoris'), menuFav: menu === 'favoris', favItems, favCount: favList.length, hasFav: favList.length > 0, noFav: favList.length === 0,
       favLabel: en ? 'Favourites' : 'Mes favoris', favAll: en ? 'View all' : 'Tout voir', favTitle: en ? 'Favourites' : 'Mes favoris', favEmpty: en ? 'No favourites yet.' : 'Aucun favori pour le moment.', favEmpty2: en ? 'Tap the heart on a product to save it here.' : 'Touchez le cœur d\'un produit pour le retrouver ici.', favRm: en ? 'Remove from favourites' : 'Retirer des favoris', locLabel: en ? 'Showroom — contact us' : 'Showroom — nous contacter',
       selOpen: () => this.setState({ menu: menu === 'selection' ? null : 'selection' }), selExpanded: String(menu === 'selection'), menuSelection: menu === 'selection', selItems, selCount, selLabel, selHeartFill: selCount > 0 ? '#FFFFFF' : 'rgba(255,255,255,0.5)', selHeartStroke: selCount > 0 ? '#FFFFFF' : '#8A9099', selBadgeStyle: 'position: absolute; top: 0; right: -2px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; background: #D3201B', hasSel: selCount > 0, noSel: selCount === 0,
       accent, packs: selCount, nav, brands: logos.map((l) => ({ ...l, mlogo: ({'REDSKINS':'./assets/m-redskins.svg','Maison Blaggio':'./assets/m-blaggio.svg'})[l.name] || l.logo })), types,
       closeMenu: () => this.setState({ menu: null }),
       mOpen: () => this.setState({ menu: this.state.menu === "m" ? null : "m" }), mMenu: this.state.menu === "m", mBadge: selCount > 0 ? "position:absolute;top:3px;left:calc(50% + 4px);min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#E1251B;color:#fff;font:700 10px/16px Inter,sans-serif;text-align:center" : "display:none",
-      nlForm: !this.state.nlDone, nlDone: !!this.state.nlDone, nlHint: this.state.nlErr ? T('Adresse e-mail invalide.') : T('Réservé aux professionnels · Désinscription en un clic.'),
-      nlSubmit: (e) => { let v = ''; try { v = e.currentTarget.parentNode.querySelector('input').value.trim(); } catch (x) {} if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) this.setState({ nlDone: true, nlErr: false }); else this.setState({ nlErr: true }); },
+      nlForm: !this.state.nlDone, nlDone: !!this.state.nlDone, nlHint: this.state.nlErr === 'send' ? (en ? 'Could not send. Please retry or email contact@marqueengros.com.' : 'Envoi impossible. Réessayez ou écrivez à contact@marqueengros.com.') : this.state.nlErr ? T('Adresse e-mail invalide.') : T('Réservé aux professionnels · Désinscription en un clic.'),
+      nlSubmit: (e) => { let v = ''; try { v = e.currentTarget.parentNode.querySelector('input').value.trim(); } catch (x) {} if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { this.setState({ nlErr: true }); return; } if (this.state.nlBusy) return; this.setState({ nlErr: false, nlBusy: true }); (window.MEGFORM ? window.MEGFORM.send('newsletter', { email: v, lang: en ? 'en' : 'fr', page: location.pathname }) : Promise.resolve({ ok: false })).then((r) => this.setState(r.ok ? { nlDone: true, nlBusy: false } : { nlErr: 'send', nlBusy: false })); },
       menuMarques: menu === 'marques', marquesPos: 'display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: max-content; margin-left: ' + ((this.state.mx || 480) + 10) + 'px', menuCollections: menu === 'collections', menuVetements: menu === 'vetements',
       activity: multi('a', ['Boutique physique', 'E-commerce', 'Marketplace', 'Revendeur / grossiste', 'Centrale d’achat', 'Export', 'Corporate / merchandising', 'Autre']),
       zone: single('z', zones),
