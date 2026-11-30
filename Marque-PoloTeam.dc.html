@@ -503,6 +503,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
             <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
               <h3 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: 17.6px; letter-spacing: -0.03em; line-height: 1; text-transform: uppercase"><a href="Fiche-PoloTeam.dc.html" onClick="{{m.go}}" style="color: inherit; text-decoration: none">{{m.name}}</a></h3>
               <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B727C">{{m.type}}</span>
+              <div style="{{m.priceStyle}}"><span style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 15px; color: #0E1116">{{m.priceLine}}</span><span style="font-size: 12px; color: #6B727C">{{m.priceSub}}</span></div>
               <span style="{{m.availStyle}}">{{m.avail}}</span>
               <span style="font-size: 11px; color: #8A9099">{{m.vnote}}</span>
             </div>
@@ -698,6 +699,19 @@ class Component extends DCLogic {
     const shown = MODELS.filter((m) => (ftype === 'Tous' || m.type === ftype) && (!fcol || m.cols.some((c) => c.k === fcol)));
     const btnBase = 'width: 100%; min-height: 38px; border-radius: 2px; cursor: pointer; font-family: Inter, sans-serif; font-weight: 600; font-size: 12.5px; ';
     const defK = (x) => x.defk || x.cols[(MODELS.indexOf(x) * 2 + 1) % x.cols.length].k;
+    const MGc = (typeof window !== 'undefined') ? window.MEG : null;
+    if (MGc && MGc.hasSession() && MGc.status() === 'loading' && !this._pl && (this._pn || 0) < 2) { this._pl = 1; this._pn = (this._pn || 0) + 1; MGc.loadPrices().then(() => { this._pl = 0; this.setState({ px: Date.now() }); }); }
+    const PRc = MGc ? MGc.priceMap() : {};
+    const cardPrice = (name, pcs, unit) => {
+      const none = { priceStyle: 'display: none', priceLine: '', priceSub: '' };
+      if (!MGc || MGc.status() !== 'ok') return none;
+      const p = PRc[String(name).toUpperCase()];
+      if (!p) return none;
+      const f = (n) => (en ? '€' + n.toFixed(2) : n.toFixed(2).replace('.', ',') + ' €');
+      const u = en ? (unit === 'paire' ? 'pair' : 'piece') : unit;
+      const n = Number(pcs) > 0 ? Number(pcs) : 0;
+      return { priceStyle: 'display: flex; flex-direction: column; gap: 3px; margin-top: 8px', priceLine: f(p[0]) + (en ? ' excl. VAT / ' : ' HT / ') + u, priceSub: n ? ((en ? 'Pack of ' : 'Pack de ') + n + ' · ' + f(p[0] * n)) : '' };
+    };
     const cards = shown.map((m) => {
       const ck = fcol && m.cols.some((c) => c.k === fcol) ? fcol : (cur[m.key] && m.cols.some((c) => c.k === cur[m.key]) ? cur[m.key] : defK(m));
       const c = m.cols.find((x) => x.k === ck);
@@ -705,7 +719,7 @@ class Component extends DCLogic {
       const ref = m.key + '-' + ck;
       const on = picked.includes(ref);
       return {
-        name: m.name, go: () => { try { localStorage.setItem('meg-season', season); localStorage.setItem('meg-go-poloteam', JSON.stringify({ mk: m.key, ck: ck, t: Date.now() })); } catch (e) {} }, type: T(m.type), avail: availTxt, availStyle, sub: m.sub,
+        name: m.name, ...cardPrice(m.name, c.pcs, 'pièce'), go: () => { try { localStorage.setItem('meg-season', season); localStorage.setItem('meg-go-poloteam', JSON.stringify({ mk: m.key, ck: ck, t: Date.now() })); } catch (e) {} }, type: T(m.type), avail: availTxt, availStyle, sub: m.sub,
         vnote: (m.pk && c.k !== m.pk) ? (en ? 'Photo: ' + m.cols.find((z) => z.k === m.pk).n + ' colourway' : 'Visuel : coloris ' + m.cols.find((z) => z.k === m.pk).n) : '',
         colCount: colN(m.cols.length),
         img: cs.img, colName: c.n, code: c.code,

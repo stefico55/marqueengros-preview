@@ -521,15 +521,10 @@ aside[style*="position: sticky"]>div{padding:14px!important}
             <button type="button" onClick="{{toggle}}" aria-pressed="{{on}}" style="{{btnStyle}}">{{btnLabel}}</button>
           </div>
           <div style="{{priceBoxStyle}}">
-            <div style="background: #D3201B; color: #fff; padding: 16px 18px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
-              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9">{{priceHeroLabel}}</div>
-              <div style="font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: 36px; line-height: 1">{{priceHero}}</div>
-              <div style="font-size: 12px; opacity: 0.9">{{priceHeroSub}}</div>
-            </div>
-            <div style="background: #fff; padding: 16px 18px; display: flex; flex-direction: column; justify-content: center; gap: 8px">
-              <div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap"><span style="font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 22px; color: #0E1116">{{priceMain}}</span><span style="font-size: 13px; color: #545B66">{{priceUnit}}</span></div>
-              <div style="font-size: 13px; color: #545B66">{{priceRrp}}</div>
-              <div style="font-size: 12px; color: #6B727C">{{priceMargin}}</div>
+            <div style="background: #fff; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px">
+              <div style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #545B66">{{priceHeroLabel}}</div>
+              <div style="display: flex; align-items: baseline; gap: 6px 14px; flex-wrap: wrap"><span style="font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: 24px; line-height: 1.1; color: #D3201B">{{priceHero}}</span><span style="font-size: 15px; font-weight: 500; color: #0E1116">{{priceMain}} <span style="color: #545B66; font-weight: 400">{{priceUnit}}</span></span></div>
+              <div style="font-size: 12px; color: #6B727C; display: flex; gap: 4px 14px; flex-wrap: wrap"><span>{{priceRrp}}</span><span>{{priceMargin}}</span></div>
             </div>
           </div>
           <span style="font-size: 13px; color: #6B727C">{{packLine}}</span>
@@ -680,7 +675,7 @@ class Component extends DCLogic {
       const cf = (en ? '×' : '×\u00a0') + coef.toFixed(1).replace('.', en ? '.' : ',');
       return {
         packLine: '',
-        priceBoxStyle: 'display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid #D9DCE0; border-radius: 2px; overflow: hidden',
+        priceBoxStyle: 'display: block; border: 1px solid #D9DCE0; border-radius: 2px; overflow: hidden',
         priceHeroLabel: pcs ? (en ? 'Full pack · ' + pcs + ' pieces' : 'Pack complet · ' + pcs + ' pièces') : (en ? 'Wholesale price' : 'Prix grossiste'),
         priceHero: pcs ? f(p[0] * pcs) : f(p[0]),
         priceHeroSub: pcs ? (en ? 'wholesale price' : 'prix grossiste') : (en ? 'per piece' : 'la pièce'),

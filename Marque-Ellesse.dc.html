@@ -501,6 +501,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
             <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
               <h3 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: 17.6px; letter-spacing: -0.03em; line-height: 1; text-transform: uppercase"><a href="{{m.href}}" onClick="{{m.go}}" style="color: inherit; text-decoration: none">{{m.name}}</a></h3>
               <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B727C">{{m.type}}</span>
+              <div style="{{m.priceStyle}}"><span style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 15px; color: #0E1116">{{m.priceLine}}</span><span style="font-size: 12px; color: #6B727C">{{m.priceSub}}</span></div>
             </div>
             <div style="display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; flex: none; max-width: 50%">
               <sc-for list="{{m.swatches}}" as="s" hint-placeholder-count="6">
@@ -681,6 +682,19 @@ class Component extends DCLogic {
     const shown = MODELS.filter((m) => (ftype === 'Tous' || m.type === ftype) && (!fcol || m.cols.some((c) => c.k === fcol)));
     const btnBase = 'width: 100%; min-height: 38px; border-radius: 2px; cursor: pointer; font-family: Inter, sans-serif; font-weight: 600; font-size: 12.5px; ';
     const defK = (x) => x.cols[(MODELS.indexOf(x) * 2 + 1) % x.cols.length].k;
+    const MGc = (typeof window !== 'undefined') ? window.MEG : null;
+    if (MGc && MGc.hasSession() && MGc.status() === 'loading' && !this._pl && (this._pn || 0) < 2) { this._pl = 1; this._pn = (this._pn || 0) + 1; MGc.loadPrices().then(() => { this._pl = 0; this.setState({ px: Date.now() }); }); }
+    const PRc = MGc ? MGc.priceMap() : {};
+    const cardPrice = (name, pcs, unit) => {
+      const none = { priceStyle: 'display: none', priceLine: '', priceSub: '' };
+      if (!MGc || MGc.status() !== 'ok') return none;
+      const p = PRc[String(name).toUpperCase()];
+      if (!p) return none;
+      const f = (n) => (en ? '€' + n.toFixed(2) : n.toFixed(2).replace('.', ',') + ' €');
+      const u = en ? (unit === 'paire' ? 'pair' : 'piece') : unit;
+      const n = Number(pcs) > 0 ? Number(pcs) : 0;
+      return { priceStyle: 'display: flex; flex-direction: column; gap: 3px; margin-top: 8px', priceLine: f(p[0]) + (en ? ' excl. VAT / ' : ' HT / ') + u, priceSub: n ? ((en ? 'Pack of ' : 'Pack de ') + n + ' · ' + f(p[0] * n)) : '' };
+    };
     const cards = shown.flatMap((m) => m.cols.filter((cc) => !fcol || cc.k === fcol).map((cc) => ({ m, cc }))).map(({ m, cc }) => {
       const ck = cc.k;
       const c = m.cols.find((x) => x.k === ck);
@@ -688,7 +702,7 @@ class Component extends DCLogic {
       const ref = m.key + '-' + ck;
       const on = picked.includes(ref);
       return {
-        name: m.name, href: 'Fiche-Ellesse-' + m.key + '.dc.html', go: () => { try { localStorage.setItem('meg-go-ellesse', JSON.stringify({ mk: m.key, ck: ck, t: Date.now() })); } catch (e) {} }, type: T(m.type) + ' · ' + c.n, sub: m.sub,
+        name: m.name, ...cardPrice(m.name, c.pcs, 'paire'), href: 'Fiche-Ellesse-' + m.key + '.dc.html', go: () => { try { localStorage.setItem('meg-go-ellesse', JSON.stringify({ mk: m.key, ck: ck, t: Date.now() })); } catch (e) {} }, type: T(m.type) + ' · ' + c.n, sub: m.sub,
         colCount: colN(m.cols.length),
         img: cs.img, colName: c.n, code: c.code,
         on: String(on), heartFill: on ? '#0E1116' : 'rgba(255,255,255,0.5)', heartStroke: on ? '#0E1116' : '#8A9099', heartLabel: on ? T('Retirer de ma sélection') : T('Ajouter à ma sélection'),
