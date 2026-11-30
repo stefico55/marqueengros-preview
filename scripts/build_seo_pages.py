@@ -299,7 +299,7 @@ def chrome_top(lang, other_url):
 def chrome_bottom(lang):
     u = UI[lang]; p = PATH[lang]
     return f'''<footer class="ftr"><div class="wrap">
-<div class="ftr-r"><span>{u['rights']}</span><a href="{p['legal']}">{u['legal']}</a></div>
+<div class="ftr-r"><span>{u['rights']}</span><a href="{'/blog' if lang=='fr' else '/en/blog'}">{'Journal'}</a><a href="{'/marques-du-marche' if lang=='fr' else '/en/market-brands'}">{'Marques du marché' if lang=='fr' else 'Market brands'}</a><a href="{p['legal']}">{u['legal']}</a></div>
 <div class="sig">Web Design <a href="https://visionair-studio.com" target="_blank" rel="noopener"><b>Visionair Studio</b></a></div>
 </div></footer>
 </body>
@@ -487,12 +487,14 @@ for t in TY:
     for lang in ('fr', 'en'):
         write(f"categories/{lang}/{TY[t][0] if lang=='fr' else TY[t][3]}.html", build_cat(t, lang)); n += 1
 print('pages générées :', n)
+exec(open('scripts/blog_part.py', encoding='utf-8').read())
 
 # ---------- sitemap ----------
 STATIC = [('/', '/en/'), ('/collections', '/en/collections'), ('/marques/kaporal', '/en/brands/kaporal'), ('/marques/redskins', '/en/brands/redskins'),
           ('/marques/maison-blaggio', '/en/brands/maison-blaggio'), ('/marques/polo-team', '/en/brands/polo-team'), ('/marques/ellesse', '/en/brands/ellesse'),
           ('/contact', '/en/contact'), ('/compte-pro', '/en/trade-account'), ('/mentions-legales', '/en/mentions-legales'),
           ('/cgv', '/en/terms'), ('/confidentialite', '/en/privacy'), ('/livraison', '/en/delivery')]
+STATIC += [('/blog', '/en/blog'), ('/marques-du-marche', '/en/market-brands')] + [('/blog/' + a['slug'][0], '/en/blog/' + a['slug'][1]) for a in BC.ARTICLES]
 pairs = [(SITE + a, SITE + b) for a, b in STATIC] + [(url_cat(t, 'fr'), url_cat(t, 'en')) for t in TY] + [(url_prod(m, 'fr'), url_prod(m, 'en')) for m in models]
 out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
 for fr, en in pairs:
@@ -515,5 +517,6 @@ for c in BR:
             L.append(f'- [{m["name"]}]({url_prod(m, "fr")}) : {m["sub"]}, {len(m["cols"])} coloris, {pack(m, "fr")}')
     L.append('')
 L += ['## Familles de produits'] + [f'- [{TY[t][1]}]({url_cat(t, "fr")}) : {len(BYTYPE[t])} modèles' for t in TY]
+L += ['', '## Journal et marques du marché', f'- [Journal]({SITE}/blog)', f'- [Marques du marché (repères, non distribuées)]({SITE}/marques-du-marche)'] + [f'- [{a["title"][0]}]({art_url(a, "fr")})' for a in BC.ARTICLES]
 write('seo/llms-full.txt', '\n'.join(L) + '\n')
 print('llms-full.txt écrit')

@@ -37,6 +37,12 @@ new = [
     {'source': '/en/clothing/:f', 'destination': '/categories/en/:f.html'},
     {'source': '/marques/:b/:s', 'destination': '/produits/fr/:b/:s.html'},
     {'source': '/en/brands/:b/:s', 'destination': '/produits/en/:b/:s.html'},
+    {'source': '/blog', 'destination': '/blog/fr/index.html'},
+    {'source': '/en/blog', 'destination': '/blog/en/index.html'},
+    {'source': '/blog/:s', 'destination': '/blog/fr/:s.html'},
+    {'source': '/en/blog/:s', 'destination': '/blog/en/:s.html'},
+    {'source': '/marques-du-marche', 'destination': '/marches/fr.html'},
+    {'source': '/en/market-brands', 'destination': '/marches/en.html'},
 ]
 FICHE = {'kaporal': 'Fiche-Produit', 'redskins': 'Fiche-Redskins', 'polo-team': 'Fiche-PoloTeam', 'maison-blaggio': 'Fiche-Blaggio', 'ellesse': 'Fiche-Ellesse'}
 fiches = [{'source': f'/marques/{b}/produit', 'destination': f'/{f}.dc.html'} for b, f in FICHE.items()]

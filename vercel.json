@@ -883,6 +883,30 @@
     {
       "source": "/en/brands/:b/:s",
       "destination": "/produits/en/:b/:s.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/fr/index.html"
+    },
+    {
+      "source": "/en/blog",
+      "destination": "/blog/en/index.html"
+    },
+    {
+      "source": "/blog/:s",
+      "destination": "/blog/fr/:s.html"
+    },
+    {
+      "source": "/en/blog/:s",
+      "destination": "/blog/en/:s.html"
+    },
+    {
+      "source": "/marques-du-marche",
+      "destination": "/marches/fr.html"
+    },
+    {
+      "source": "/en/market-brands",
+      "destination": "/marches/en.html"
     }
   ],
   "redirects": [
