@@ -376,7 +376,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
         <div style="pointer-events: auto; margin-left: auto; width: 420px; max-width: 100%; background: #0E1116; border: 1px solid #2A2F36; border-top: 0; box-shadow: 0 24px 40px rgba(0, 0, 0, 0.5)">
           <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 18px 20px 14px; border-bottom: 1px solid #2A2F36">
             <span style="font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.01em; text-transform: uppercase; color: #FFFFFF">{{favTitle}}</span>
-            <span style="font-size: 13px; color: #B7BDC6">{{favCount}}</span>
+            <span style="font-size: 13px; color: #B7BDC6">{{favCount}} · <a href="Favoris.dc.html" style="color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px">{{favAll}}</a></span>
           </div>
           <sc-if value="{{noFav}}" hint-placeholder-val="{{ false }}">
             <div style="padding: 34px 24px 38px; text-align: center; color: #B7BDC6; font-size: 14px; line-height: 1.5">{{favEmpty}}<br>{{favEmpty2}}</div>
@@ -630,7 +630,7 @@ class Component extends DCLogic {
     return {
       tx, cx, submitC: (e) => { try { e && e.preventDefault && e.preventDefault(); } catch (x) {} this.setState({ sent: true }); }, packLine: '', goFR: () => setLang('fr'), goEN: () => setLang('en'), frStyle: tgl(!en), enStyle: tgl(en),
       favOpen: () => this.setState({ menu: menu === 'favoris' ? null : 'favoris' }), favExpanded: String(menu === 'favoris'), menuFav: menu === 'favoris', favItems, favCount: favList.length, hasFav: favList.length > 0, noFav: favList.length === 0,
-      favLabel: en ? 'Favourites' : 'Mes favoris', favTitle: en ? 'Favourites' : 'Mes favoris', favEmpty: en ? 'No favourites yet.' : 'Aucun favori pour le moment.', favEmpty2: en ? 'Tap the heart on a product to save it here.' : 'Touchez le cœur d\'un produit pour le retrouver ici.', favRm: en ? 'Remove from favourites' : 'Retirer des favoris', locLabel: en ? 'Showroom — contact us' : 'Showroom — nous contacter',
+      favLabel: en ? 'Favourites' : 'Mes favoris', favAll: en ? 'View all' : 'Tout voir', favTitle: en ? 'Favourites' : 'Mes favoris', favEmpty: en ? 'No favourites yet.' : 'Aucun favori pour le moment.', favEmpty2: en ? 'Tap the heart on a product to save it here.' : 'Touchez le cœur d\'un produit pour le retrouver ici.', favRm: en ? 'Remove from favourites' : 'Retirer des favoris', locLabel: en ? 'Showroom — contact us' : 'Showroom — nous contacter',
       selOpen: () => this.setState({ menu: menu === 'selection' ? null : 'selection' }), selExpanded: String(menu === 'selection'), menuSelection: menu === 'selection', selItems, selCount, selLabel, selHeartFill: selCount > 0 ? '#FFFFFF' : 'rgba(255,255,255,0.5)', selHeartStroke: selCount > 0 ? '#FFFFFF' : '#8A9099', selBadgeStyle: 'position: absolute; top: 0; right: -2px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; background: #D3201B', hasSel: selCount > 0, noSel: selCount === 0,
       accent, packs: 0, nav, brands: logos.map((l) => ({ ...l, mlogo: ({'REDSKINS':'./assets/m-redskins.svg','Maison Blaggio':'./assets/m-blaggio.svg'})[l.name] || l.logo })), types,
       closeMenu: () => this.setState({ menu: null }),

@@ -398,7 +398,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
         <div style="pointer-events: auto; margin-left: auto; width: 420px; max-width: 100%; background: #0E1116; border: 1px solid #2A2F36; border-top: 0; box-shadow: 0 24px 40px rgba(0, 0, 0, 0.5)">
           <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 18px 20px 14px; border-bottom: 1px solid #2A2F36">
             <span style="font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.01em; text-transform: uppercase; color: #FFFFFF">{{favTitle}}</span>
-            <span style="font-size: 13px; color: #B7BDC6">{{favCount}}</span>
+            <span style="font-size: 13px; color: #B7BDC6">{{favCount}} · <a href="Favoris.dc.html" style="color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px">{{favAll}}</a></span>
           </div>
           <sc-if value="{{noFav}}" hint-placeholder-val="{{ false }}">
             <div style="padding: 34px 24px 38px; text-align: center; color: #B7BDC6; font-size: 14px; line-height: 1.5">{{favEmpty}}<br>{{favEmpty2}}</div>
@@ -486,7 +486,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
       <div style="display: flex; flex-direction: column; gap: 28px; padding-top: 4px">
         <div style="display: flex; flex-direction: column; gap: 10px">
           <div style="display: flex; justify-content: space-between; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B727C"><span><a class="meg-link" href="Marque-Kaporal.dc.html" style="color: #0E1116; font-weight: 500; text-decoration: underline; text-underline-offset: 3px">{{tx.k17}}</a> · {{type}}</span></div>
-          <h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: -0.035em; text-transform: uppercase">{{name}}</h1>
+          <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px"><h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: -0.035em; text-transform: uppercase">{{name}}</h1><button type="button" onClick="{{favFicheToggle}}" aria-label="{{favFicheLabel}}" aria-pressed="{{favFicheOn}}" title="{{favFicheLabel}}" style="flex: none; width: 42px; height: 42px; padding: 0; border: 1px solid #D9DCE0; border-radius: 50%; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{favFicheFill}}" stroke="{{favFicheStroke}}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></button></div>
           <span style="font-size: 15px; color: #545B66">{{sub}}</span>
         </div>
 
@@ -767,10 +767,14 @@ class Component extends DCLogic {
     const selLabel = selCount ? selCount + ' pack' + (selCount > 1 ? 's' : '') + (selPieces ? ' · ' + selPieces + (en ? ' pieces' : ' pièces') : '') : '0 pack';
     const favList = FV ? FV.list() : [];
     const favItems = favList.map((f) => ({ img: f.img, brand: f.brand, name: f.name, detail: f.colour || '', href: f.href, go: () => { try { if (f.st) localStorage.setItem(f.st, JSON.stringify({ mk: f.mk, ck: f.ck, t: Date.now() })); } catch (x) {} }, rm: () => { FV.remove(f.ref); this.setState({ favTick: Date.now() }); } }));
+    const favRef = 'Kaporal' + '|' + m.key + '-' + c.k;
+    const favIsOn = !!(FV && FV.has(favRef));
     return {
+      favFicheToggle: () => { if (FV) { FV.toggle({ ref: favRef, name: m.name, brand: 'Kaporal', colour: c.n, img: c.img, href: 'Fiche-Produit.dc.html', st: 'meg-go-kaporal', mk: m.key, ck: c.k }); this.setState({ favTick: Date.now() }); } },
+      favFicheOn: String(favIsOn), favFicheFill: favIsOn ? '#D3201B' : 'none', favFicheStroke: favIsOn ? '#D3201B' : '#0E1116', favFicheLabel: favIsOn ? (en ? 'Remove from favourites' : 'Retirer des favoris') : (en ? 'Add to favourites' : 'Ajouter aux favoris'),
       tx, .../*price*/priceFields(m.name, 0, en, T('Prix visibles après connexion pro')), goFR: () => setLang('fr'), goEN: () => setLang('en'), frStyle: tgl(!en), enStyle: tgl(en),
       favOpen: () => this.setState({ menu: menu === 'favoris' ? null : 'favoris' }), favExpanded: String(menu === 'favoris'), menuFav: menu === 'favoris', favItems, favCount: favList.length, hasFav: favList.length > 0, noFav: favList.length === 0,
-      favLabel: en ? 'Favourites' : 'Mes favoris', favTitle: en ? 'Favourites' : 'Mes favoris', favEmpty: en ? 'No favourites yet.' : 'Aucun favori pour le moment.', favEmpty2: en ? 'Tap the heart on a product to save it here.' : 'Touchez le cœur d\'un produit pour le retrouver ici.', favRm: en ? 'Remove from favourites' : 'Retirer des favoris', locLabel: en ? 'Showroom — contact us' : 'Showroom — nous contacter',
+      favLabel: en ? 'Favourites' : 'Mes favoris', favAll: en ? 'View all' : 'Tout voir', favTitle: en ? 'Favourites' : 'Mes favoris', favEmpty: en ? 'No favourites yet.' : 'Aucun favori pour le moment.', favEmpty2: en ? 'Tap the heart on a product to save it here.' : 'Touchez le cœur d\'un produit pour le retrouver ici.', favRm: en ? 'Remove from favourites' : 'Retirer des favoris', locLabel: en ? 'Showroom — contact us' : 'Showroom — nous contacter',
       selOpen: () => this.setState({ menu: menu === 'selection' ? null : 'selection' }), selExpanded: String(menu === 'selection'), menuSelection: menu === 'selection', selItems, selCount, selLabel, selHeartFill: selCount > 0 ? '#FFFFFF' : 'rgba(255,255,255,0.5)', selHeartStroke: selCount > 0 ? '#FFFFFF' : '#8A9099', selBadgeStyle: 'position: absolute; top: 0; right: -2px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; background: #D3201B', hasSel: selCount > 0, noSel: selCount === 0,
       accent, packs: total, nav, brands: logos.map((l) => ({ ...l, mlogo: ({'REDSKINS':'./assets/m-redskins.svg','Maison Blaggio':'./assets/m-blaggio.svg'})[l.name] || l.logo })), types,
       closeMenu: () => this.setState({ menu: null }),
