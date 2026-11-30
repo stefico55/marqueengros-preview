@@ -34,10 +34,10 @@ FICHE = {'kaporal': 'Fiche-Produit', 'redskins': 'Fiche-Redskins', 'polo-team': 
 fiches = [{'source': f'/marques/{b}/produit', 'destination': f'/{f}.dc.html'} for b, f in FICHE.items()]
 v['rewrites'] = KEEP + new[:6] + fiches + new[6:]
 if '--live' in sys.argv:
-    DC = {'/collections': 'Collection', '/contact': 'Contact', '/compte-pro': 'Compte-Pro', '/mentions-legales': 'Mentions-Legales', '/favoris': 'Favoris',
+    DC = {'/collections': 'Collection', '/contact': 'Contact', '/compte-pro': 'Compte-Pro', '/mentions-legales': 'Mentions-Legales', '/cgv': 'CGV', '/confidentialite': 'Confidentialite', '/livraison': 'Livraison', '/favoris': 'Favoris',
           '/marques/kaporal': 'Marque-Kaporal', '/marques/redskins': 'Marque-Redskins', '/marques/maison-blaggio': 'Marque-Blaggio',
           '/marques/polo-team': 'Marque-PoloTeam', '/marques/ellesse': 'Marque-Ellesse'}
-    EN = {'/en': 'Main', '/en/': 'Main', '/en/collections': 'Collection', '/en/contact': 'Contact', '/en/trade-account': 'Compte-Pro', '/en/mentions-legales': 'Mentions-Legales',
+    EN = {'/en': 'Main', '/en/': 'Main', '/en/collections': 'Collection', '/en/contact': 'Contact', '/en/trade-account': 'Compte-Pro', '/en/mentions-legales': 'Mentions-Legales', '/en/terms': 'CGV', '/en/privacy': 'Confidentialite', '/en/delivery': 'Livraison',
           '/en/brands/kaporal': 'Marque-Kaporal', '/en/brands/redskins': 'Marque-Redskins', '/en/brands/maison-blaggio': 'Marque-Blaggio',
           '/en/brands/polo-team': 'Marque-PoloTeam', '/en/brands/ellesse': 'Marque-Ellesse'}
     v['rewrites'] = v['rewrites'] + [{'source': k, 'destination': f'/{d}.dc.html'} for k, d in {**DC, **EN}.items()]

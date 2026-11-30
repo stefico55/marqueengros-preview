@@ -238,7 +238,8 @@ UI = {
 }
 DCMAP = {'/': 'Main.dc.html', '/en/': 'Main.dc.html', '/collections': 'Collection.dc.html', '/en/collections': 'Collection.dc.html',
          '/contact': 'Contact.dc.html', '/en/contact': 'Contact.dc.html', '/compte-pro': 'Compte-Pro.dc.html', '/en/trade-account': 'Compte-Pro.dc.html',
-         '/mentions-legales': 'Mentions-Legales.dc.html', '/en/mentions-legales': 'Mentions-Legales.dc.html'}
+         '/mentions-legales': 'Mentions-Legales.dc.html', '/en/mentions-legales': 'Mentions-Legales.dc.html',
+         '/cgv': 'CGV.dc.html', '/en/terms': 'CGV.dc.html', '/confidentialite': 'Confidentialite.dc.html', '/en/privacy': 'Confidentialite.dc.html', '/livraison': 'Livraison.dc.html', '/en/delivery': 'Livraison.dc.html'}
 for _c in BR:
     DCMAP['/marques/' + BR[_c][1]] = DCMAP['/en/brands/' + BR[_c][1]] = 'Marque-%s.dc.html' % {'PT': 'PoloTeam', 'MB': 'Blaggio', 'RD': 'Redskins', 'KP': 'Kaporal', 'EL': 'Ellesse'}[_c]
 
@@ -468,7 +469,8 @@ print('pages générées :', n)
 # ---------- sitemap ----------
 STATIC = [('/', '/en/'), ('/collections', '/en/collections'), ('/marques/kaporal', '/en/brands/kaporal'), ('/marques/redskins', '/en/brands/redskins'),
           ('/marques/maison-blaggio', '/en/brands/maison-blaggio'), ('/marques/polo-team', '/en/brands/polo-team'), ('/marques/ellesse', '/en/brands/ellesse'),
-          ('/contact', '/en/contact'), ('/compte-pro', '/en/trade-account'), ('/mentions-legales', '/en/mentions-legales')]
+          ('/contact', '/en/contact'), ('/compte-pro', '/en/trade-account'), ('/mentions-legales', '/en/mentions-legales'),
+          ('/cgv', '/en/terms'), ('/confidentialite', '/en/privacy'), ('/livraison', '/en/delivery')]
 pairs = [(SITE + a, SITE + b) for a, b in STATIC] + [(url_cat(t, 'fr'), url_cat(t, 'en')) for t in TY] + [(url_prod(m, 'fr'), url_prod(m, 'en')) for m in models]
 out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
 for fr, en in pairs:
