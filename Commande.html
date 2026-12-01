@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/assets/icon-512.png" sizes="512x512"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-<script src="./assets/meg-auth.js"></script>
+<script src="./assets/meg-auth.js"></script><script src="./assets/meg-account.js"></script>
 <script src="./assets/meg-forms.js"></script><script src="./assets/search.js" defer></script>
 <style>
 *{box-sizing:border-box}
@@ -328,7 +328,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       subject: (test ? 'TEST – ' : '') + 'Commande ' + orderNo, message: body.join('\n')
     }).then(function (r) {
       sending = false;
-      if (r.ok) { frozen = ls; sent = { no: orderNo, packs: s.packs, pieces: s.pieces, test: test }; step = 3; save({ rows: {} }); }
+      if (r.ok) { try { window.MEGACC && window.MEGACC.addOrder({ ref: orderNo, date: new Date().toISOString().slice(0, 10), status: 'En traitement', test: test, ht: s.missing ? null : s.ht, ttc: s.missing ? null : s.ttc, invoice: '', lines: ls.map(function (l) { return { brand: l.brand, name: l.name, colour: l.colour, n: l.n, pcs: l.pcs, pieces: l.pieces, total: l.total }; }) }); } catch (x) {} frozen = ls; sent = { no: orderNo, packs: s.packs, pieces: s.pieces, test: test }; step = 3; save({ rows: {} }); }
       else error = 'L\'envoi a échoué. Réessayez ou appelez-nous : votre bon de commande est conservé.';
       render(); window.scrollTo(0, 0);
     });

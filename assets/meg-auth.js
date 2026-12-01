@@ -140,7 +140,9 @@
     var L = document.querySelectorAll('.sc-interp');
     for (var i = 0; i < L.length; i++) {
       var e = L[i];
-      if (e.children.length || e.closest('.m-hdr,footer,.m-drawer')) continue;
+      if (e.children.length) continue;
+      if (/^Ouvrir un compte pro$/.test(e.textContent.trim())) { var li = e.closest('li'); if (li) li.style.display = 'none'; continue; }
+      if (e.closest('.m-hdr,footer,.m-drawer')) continue;
       if (!PRE.test(e.textContent.trim())) continue;
       var a = e.closest('a,button') || e.parentElement;
       if (a && a.style.display !== 'none') { a.style.display = 'none'; a.setAttribute('data-meg-pre', '1'); }

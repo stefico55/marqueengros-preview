@@ -6,7 +6,7 @@
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
-<script src="./assets/meg-auth.js"></script>
+<script src="./assets/meg-auth.js"></script><script src="./assets/meg-account.js" defer></script><style>html.meg-acc #cp-hero,html.meg-acc #cp-body,html.meg-acc .m-bc{display:none!important}</style>
 <script src="./assets/meg-fav.js"></script>
 <script src="./assets/meg-sel.js"></script><script src="./assets/meg-forms.js"></script><script src="./assets/search.js" defer></script>
 <link rel="stylesheet" href="./assets/mobile-fix.css">
@@ -500,7 +500,8 @@ body:has(.m-selwrap) .m-buy,body:has(.m-selwrap) .m-tabs{display:none!important}
   </div>
 
 
-  <section aria-labelledby="cp-h" style="background: #F2F3F4; border-bottom: 1px solid #E3E5E8; padding: 56px 0 52px">
+  <div id="meg-account"></div>
+  <section id="cp-hero" aria-labelledby="cp-h" style="background: #F2F3F4; border-bottom: 1px solid #E3E5E8; padding: 56px 0 52px">
     <div class="meg-wrap" style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 56px; align-items: end">
       <div style="display: flex; flex-direction: column; gap: 18px">
         <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B727C">{{tx.k17}}</span>
@@ -515,7 +516,7 @@ body:has(.m-selwrap) .m-buy,body:has(.m-selwrap) .m-tabs{display:none!important}
     </div>
   </section>
 
-  <section aria-label="{{tx.k254}}" style="padding: 56px 0 96px">
+  <section id="cp-body" aria-label="{{tx.k254}}" style="padding: 56px 0 96px">
     <div class="meg-wrap" style="display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start">
       <div style="display: flex; flex-direction: column; gap: 24px; min-width: 0">
       <sc-if value="{{loggedOut}}" hint-placeholder-val="{{ true }}">
