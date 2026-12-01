@@ -142,10 +142,11 @@ a{color:#0E1116}
 @media (max-width:768px){.kp-gate .kp-card:nth-child(3){filter:blur(9px);pointer-events:none;user-select:none;opacity:.85}.kp-pick{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @keyframes kpIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
 .kp-pop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:90;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;width:min(520px,calc(100vw - 32px));padding:48px 40px 40px;background:#D3201B;color:#fff;border-radius:6px;box-shadow:0 30px 90px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12) inset;animation:kpIn .35s ease-out}
-.kp-pop:before{content:"";width:44px;height:3px;background:#fff;opacity:.85;margin-bottom:6px}
-.kp-pop strong{font:900 clamp(28px,4vw,38px)/1.05 'Inter Tight',sans-serif;letter-spacing:-.02em;word-spacing:.12em;color:#fff;text-transform:uppercase}
+.kp-mask{position:fixed;inset:0;z-index:89;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.kp-pop em{font:700 13px/1 'IBM Plex Mono',monospace;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#FFE3E1}
+.kp-pop strong{font:900 clamp(34px,5vw,50px)/1.05 'Inter Tight',sans-serif;letter-spacing:0;word-spacing:.1em;color:#fff;text-transform:uppercase}
 .kp-pop span{font-size:17px;line-height:1.5;color:#FFE3E1;max-width:380px}
-.kp-pop a{margin-top:12px;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 40px;background:#fff;color:#D3201B!important;text-decoration:none;font:800 15px 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.kp-pop a{margin-top:12px;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 40px;background:#fff;color:#0E1116!important;text-decoration:none;font:800 15px 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .kp-pop a:hover{background:#0E1116;color:#fff!important}
 .kp-pop-x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:none;color:#fff;font-size:28px;line-height:1;cursor:pointer}
 @media (max-width:768px){.kp-pop{padding:44px 24px 32px}.kp-pop a{width:100%}}
@@ -564,7 +565,9 @@ aside[style*="position: sticky"]>div{padding:14px!important}
       </sc-if>
       </sc-if>
       <sc-if value="{{gateOpen}}" hint-placeholder-val="{{ false }}">
+        <div class="kp-mask" aria-hidden="true"></div>
         <div role="dialog" aria-label="{{gateTitle}}" class="kp-pop">
+          <em>marqueengros.com</em>
           <button type="button" onClick="{{gateClose}}" aria-label="×" class="kp-pop-x">×</button>
           <strong>{{gateTitle}}</strong>
           <span>{{gateText}}</span>
@@ -852,7 +855,7 @@ class Component extends DCLogic {
       showBack: (season === 'ete' || season === 'hiver') && !!fbrand,
       gateTitle: en ? 'Open your trade account' : 'Ouvrez votre compte pro',
       gateText: en ? 'Free and quick. Access every style, prices and packs.' : 'Gratuit et rapide. Accédez à tous les modèles, aux prix et aux packs.',
-      gateBtn: en ? 'Open my trade account' : 'Ouvrir mon compte pro',
+      gateBtn: en ? 'Get free access' : 'Créer mon accès gratuit',
       gateClose: () => this.setState({ gateOff: true }),
       hasMore: shown.length > limit && !gate,
       shownLabel: visible.length + (en ? ' of ' : ' sur ') + shown.length + (en ? ' styles' : ' modèles'),
