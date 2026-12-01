@@ -155,8 +155,8 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .wh-box{padding:26px 16px 28px!important;max-width:none!important}
 .wh-facts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .wh-fact{padding:22px 14px 22px 0!important}
-.pt-film video{aspect-ratio:4/3!important;object-position:100% 40%!important}
-.pt-film-logo{position:absolute;inset:0;display:flex!important;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(14,17,22,.55) 0,rgba(14,17,22,.15) 60%,rgba(14,17,22,0) 100%);pointer-events:none}
+.pt-film video{aspect-ratio:4/3!important;object-fit:cover!important}
+.pt-film-logo{position:absolute;inset:0;display:flex!important;align-items:flex-end;justify-content:center;padding-bottom:9%;background:linear-gradient(to top,rgba(14,17,22,.7) 0,rgba(14,17,22,.25) 38%,rgba(14,17,22,0) 62%);pointer-events:none}
 .pt-film-logo img{width:190px;height:auto;display:block}
 .wh-steps-band{padding:32px 0 36px!important}
 .wh-steps{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
@@ -172,14 +172,15 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 .meg-card:hover .meg-ph{transform:none}
 /* promo */
 .m-promo{font-size:10px!important;letter-spacing:.04em!important}
-.m-promo .meg-wrap{grid-template-columns:1fr!important;padding-top:6px!important;padding-bottom:6px!important;text-align:center}
+.m-promo .meg-wrap{grid-template-columns:1fr!important;padding-top:3px!important;padding-bottom:3px!important;text-align:center}
 .m-promo .meg-wrap>span:first-child,.m-promo .meg-wrap>span:last-child{display:none!important}
-.m-promo .meg-wrap>span:nth-child(2){font-size:0!important;white-space:nowrap}.m-promo .meg-wrap>span:nth-child(2)>b{font-size:10px!important}
+.m-promo .meg-wrap>span:nth-child(2){font-size:0!important;white-space:nowrap;line-height:1!important}.m-promo .meg-wrap>span:nth-child(2)>b{font-size:8.5px!important;letter-spacing:.03em!important;line-height:1.1!important}
 /* header */
 .m-hdr header{grid-template-columns:auto 1fr!important;min-height:56px!important;gap:8px!important}
 .m-hdr header>span:first-child{display:none!important}
 .m-hdr header>a{justify-self:start!important}.m-hdr header>a img{height:24px!important}
 main#contenu>section:first-child{align-items:flex-end!important}
+main#contenu>section:first-child h1{max-width:7.2em}
 main#contenu>section:first-child>.meg-wrap{padding-top:0!important;padding-bottom:28px!important}
 main#contenu>section:first-child a[href="Compte-Pro.dc.html"]{padding:10px 18px!important;font-size:13px!important}
 .m-hdr header>div>a[href="Compte-Pro.dc.html"]{display:none!important}
@@ -283,7 +284,7 @@ body{padding-bottom:0!important;overflow-x:clip;touch-action:pan-y pinch-zoom}
 .m-hdr header>div>.m-fav,.m-hdr header>div>.m-bag,.m-hdr header>div>.m-loc{display:none!important}
 .m-hdr header>div>a.m-usr[href]{display:flex!important;width:44px!important;height:44px!important}
 .m-hdr header>div{gap:0!important}
-.m-promo .meg-wrap{padding-top:5px!important;padding-bottom:5px!important}
+.m-promo .meg-wrap{padding-top:3px!important;padding-bottom:3px!important}
 /* no bottom bar, no breadcrumbs */
 .m-tabs{display:none!important}
 .m-bc{display:none!important}
@@ -305,6 +306,18 @@ body{padding-bottom:0!important;overflow-x:clip;touch-action:pan-y pinch-zoom}
 .m-type img{aspect-ratio:1/1!important}
 .m-links{padding-top:12px}
 .m-row{min-height:48px!important;font-size:16px!important}
+.m-menu-h{border-bottom:0!important}
+.m-menu .m-brands{display:block!important;padding:0 0 4px!important}
+.m-menu .m-brand,.m-menu .m-type{justify-content:flex-start!important;text-align:left!important;border:0!important;border-radius:0!important;background:transparent!important;min-height:44px!important;height:auto!important;aspect-ratio:auto!important;font-size:18px!important;padding:10px 16px!important}
+.m-menu .m-type img{display:none!important}
+.m-menu .m-types{display:block!important;padding:0 0 6px!important}
+.m-menu .m-row{border:0!important;font-size:19px!important;min-height:50px!important;justify-content:flex-start!important;gap:10px}
+.m-menu .m-sec{font-size:13px!important;padding:18px 16px 6px!important}
+.m-menu summary.m-sec{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;margin:0}
+.m-menu summary.m-sec::-webkit-details-marker{display:none}
+.m-menu summary.m-sec::after{content:"▾";font-size:12px}
+.m-menu details[open]>summary.m-sec::after{content:"▴"}
+.m-links{padding-top:6px}
 /* compact type & spacing */
 section[style*="padding: 56px 0"]{padding-top:24px!important;padding-bottom:28px!important}
 section[style*="padding: 80px 0"]{padding-top:36px!important;padding-bottom:40px!important}
@@ -758,12 +771,14 @@ aside[style*="position: sticky"]>div{padding:14px!important}
           <a class="m-brand" href="{{b.href}}" aria-label="{{b.name}}">{{b.name}}</a>
         </sc-for>
       </div>
-      <div class="m-sec">{{tx.mbV}}</div>
-      <div class="m-types">
-        <sc-for list="{{types}}" as="t" hint-placeholder-count="8">
-          <a class="m-type" href="{{t.href}}" onclick="{{t.go}}">{{t.label}}</a>
-        </sc-for>
-      </div>
+      <details class="m-dd2">
+        <summary class="m-sec">{{tx.mbV}}</summary>
+        <div class="m-types">
+          <sc-for list="{{types}}" as="t" hint-placeholder-count="8">
+            <a class="m-type" href="{{t.href}}" onclick="{{t.go}}">{{t.label}}</a>
+          </sc-for>
+        </div>
+      </details>
       <div class="m-links">
         <a class="m-row" href="Collection.dc.html?s=outlet" style="color:#FF3B30!important;font-weight:900!important">Outlet<span>→</span></a>
         <a class="m-row" href="Contact.dc.html">{{tx.mbK}}<span>→</span></a>

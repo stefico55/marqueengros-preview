@@ -253,3 +253,18 @@
   window.addEventListener('load', fit);
   window.addEventListener('scroll', fit, { passive: true });
 })();
+
+
+/* Mobile : film Polo Team recadré 4:3 (sans l'ancien logo incrusté) */
+(function () {
+  function sw() {
+    if (window.innerWidth > 768) return;
+    var v = document.querySelector('.pt-film video');
+    if (!v || v.getAttribute('data-m')) return;
+    v.setAttribute('data-m', '1');
+    v.setAttribute('poster', './assets/polo-team-film-mobile.jpg');
+    v.src = './assets/polo-team-film-mobile.mp4';
+    v.load(); var p = v.play(); if (p && p.catch) p.catch(function () {});
+  }
+  var n = 0, t = setInterval(function () { sw(); if (++n > 40) clearInterval(t); }, 250);
+})();
