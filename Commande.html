@@ -137,6 +137,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
   var M = window.MEG;
   var app = document.getElementById('app');
   var KEY = 'meg-sel-v1';
+  var FRANCO = 5000;
   var step = 1, sending = false, sent = null, error = '';
   var client = null, orderNo = null, pay = 'virement';
 
@@ -201,7 +202,8 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       '<div class="tot"><span>Total HT</span><span>' + (s.missing ? 'à confirmer' : eur(s.ht)) + '</span></div>' +
       '<div class="tot"><span>TVA 20 %</span><span>' + (s.missing ? '—' : eur(s.tva)) + '</span></div>' +
       '<div class="tot big"><span>Total TTC</span><span>' + (s.missing ? '—' : eur(s.ttc)) + '</span></div>' +
-      '<div class="note" style="text-align:left">Transport et conditions de règlement confirmés par votre commercial.</div>';
+      '<div class="tot"><span>Livraison</span><span>' + (s.missing ? 'à confirmer' : s.ht >= FRANCO ? 'Offerte' : 'à confirmer') + '</span></div>' +
+      '<div class="note" style="text-align:left">' + (s.missing ? 'Livraison offerte (franco de port) à partir de 5 000 € HT.' : s.ht >= FRANCO ? 'Franco de port atteint : livraison offerte.' : 'Plus que <b>' + eur(FRANCO - s.ht) + ' HT</b> pour la livraison offerte (franco de port à partir de 5 000 € HT).') + '</div>';
   }
 
   function viewOrder() {
@@ -230,7 +232,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       '<div class="p-tot"><div><span>Total HT</span><span>' + (s.missing ? 'à confirmer' : eur(s.ht)) + '</span></div><div><span>TVA 20 %</span><span>' + (s.missing ? '—' : eur(s.tva)) + '</span></div><div class="g"><span>Total TTC</span><span>' + (s.missing ? '—' : eur(s.ttc)) + '</span></div></div></div>' +
       '<div class="p-sec">Conditions de règlement</div>' +
       '<div class="p-cond"><div class="p-card"><h3>Paiement comptant à la commande</h3>' + chk(pay === 'virement', 'Virement bancaire') + chk(pay === 'cb', 'Carte bancaire (CB)') + '</div>' +
-      '<div class="p-card"><h3>Expédition</h3><p>Disponibilités, frais de transport et délai confirmés par votre commercial à réception du bon.</p></div></div>' +
+      '<div class="p-card"><h3>Livraison</h3><p>' + (!s.missing && s.ht >= FRANCO ? '<b>Livraison offerte</b> (franco de port atteint).' : '<b>Franco de port à partir de 5 000 € HT</b> : livraison offerte.') + '<br>Disponibilités et délai confirmés par votre commercial à réception du bon.</p></div></div>' +
       '<div class="p-sign"><div>Bon pour accord · date, signature et cachet du client</div><div>Réservé à Marque en Gros · validation de la commande</div></div>' +
       '<div class="p-legal"><span>Marque en Gros · 13 rue Spontini · 75116 Paris<br>' + (test ? 'Document de démonstration : aucun engagement, tarifs et coordonnées fictifs.' : 'Vente aux professionnels uniquement.') + '</span><span style="text-align:right">' + esc(orderNo) + '<br>Page 1</span></div>' +
       '</div></div>';
@@ -267,7 +269,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     var ls = lines(), s = sums(ls), c = ensureClient(), test = !!(M.demo && M.demo());
     sending = true; error = ''; render();
     var body = ['BON DE COMMANDE ' + orderNo + (test ? '  [TEST]' : ''), '',
-      'Client : ' + c.company + ' · ' + c.name, 'SIRET ' + c.siret + ' · TVA ' + c.tva, 'Livraison : ' + c.address + ', ' + c.zip + ' ' + c.city, 'Tél. ' + c.phone, 'Règlement : paiement comptant par ' + (pay === 'cb' ? 'carte bancaire (CB)' : 'virement bancaire'), '', 'LIGNES'];
+      'Client : ' + c.company + ' · ' + c.name, 'SIRET ' + c.siret + ' · TVA ' + c.tva, 'Livraison : ' + c.address + ', ' + c.zip + ' ' + c.city, 'Tél. ' + c.phone, 'Livraison : ' + (!s.missing && s.ht >= FRANCO ? 'offerte (franco atteint)' : 'franco dès 5 000 € HT') + '\nRèglement : paiement comptant par ' + (pay === 'cb' ? 'carte bancaire (CB)' : 'virement bancaire'), '', 'LIGNES'];
     ls.forEach(function (l) { body.push('- ' + l.brand + ' ' + l.name + (l.colour ? ' (' + l.colour + ')' : '') + ' : ' + l.n + ' pack(s) x ' + l.pcs + ' = ' + l.pieces + ' pièces' + (l.total == null ? '' : ' · ' + l.total.toFixed(2) + ' € HT')); });
     body.push('', 'TOTAL : ' + s.packs + ' packs · ' + s.pieces + ' pièces' + (s.missing ? '' : ' · ' + s.ht.toFixed(2) + ' € HT / ' + s.ttc.toFixed(2) + ' € TTC'));
     window.MEGFORM.send('contact', {

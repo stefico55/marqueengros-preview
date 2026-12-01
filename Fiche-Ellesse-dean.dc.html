@@ -769,7 +769,7 @@ class Component extends DCLogic {
         priceHeroSub: pcs ? (en ? 'wholesale price excl. VAT' : 'prix grossiste HT') : (en ? 'per piece excl. VAT' : 'la pièce HT'),
         priceMain: pcs ? f(p[0]) : '',
         priceUnit: pcs ? (en ? '/ pair' : '/ paire') : '',
-        priceRrp: (en ? 'Recommended retail ' : 'Prix public conseillé ') + f(p[1]),
+        priceRrp: (en ? 'Recommended retail price incl. VAT ' : 'Prix public conseillé TTC ') + f(p[1]),
         priceMargin: ''
       };
     };
