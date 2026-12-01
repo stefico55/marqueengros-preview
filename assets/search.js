@@ -64,7 +64,8 @@
 
   var CSS = [
     '.m-hdr>header.mgs-on{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px}',
-    '.m-hdr .m-navrow{background:#4B515B;border-top:0!important;box-shadow:0 0 0 100vmax #4B515B;clip-path:inset(0 -100vmax)}',
+    '.m-hdr .m-navrow button[style*="rgb(255, 59, 48)"]{color:#FFFFFF!important;box-shadow:inset 0 -3px 0 #FF3B30}',
+    '.m-hdr .m-navrow{background:#5E646E;border-top:0!important;box-shadow:0 0 0 100vmax #5E646E;clip-path:inset(0 -100vmax)}',
     '.m-hdr>header.mgs-on>a:not(.mgs-x){grid-column:2;grid-row:1;justify-self:center!important}',
     '.m-hdr>header.mgs-on>div:last-child{grid-column:3;grid-row:1;justify-self:end;flex:none}',
     '.m-hdr>header.mgs-on>div:last-child>button:first-child{display:none!important}',
