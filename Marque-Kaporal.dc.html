@@ -554,7 +554,7 @@ body:has(.m-selwrap) .m-buy,body:has(.m-selwrap) .m-tabs{display:none!important}
             </button>
             <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
             <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
-              <h3 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: 17.6px; letter-spacing: -0.03em; line-height: 1; text-transform: uppercase"><a href="Fiche-Produit.dc.html" onClick="{{m.go}}" style="color: inherit; text-decoration: none">{{m.name}}</a></h3>
+              <h3 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: 17.6px; letter-spacing: 0.01em; line-height: 1; text-transform: uppercase"><a href="Fiche-Produit.dc.html" onClick="{{m.go}}" style="color: inherit; text-decoration: none">{{m.name}}</a></h3>
               <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B727C">{{m.type}}</span>
               <div style="{{m.priceStyle}}"><span style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 15px; color: #0E1116">{{m.priceLine}}</span><span style="font-size: 12px; color: #6B727C">{{m.priceSub}}</span></div>
             </div>
@@ -563,6 +563,14 @@ body:has(.m-selwrap) .m-buy,body:has(.m-selwrap) .m-tabs{display:none!important}
                 <button type="button" class="kp-sw" onClick="{{s.pick}}" onMouseEnter="{{s.over}}" onMouseLeave="{{s.out}}" aria-label="{{s.label}}" aria-pressed="{{s.pressed}}" title="{{s.label}}" style="{{s.style}}"></button>
               </sc-for>
             </div>
+            </div>
+            <div style="{{m.xpBox}}" role="group" aria-label="Achat express">
+              <div style="{{m.xpStep}}">
+                <button type="button" onClick="{{m.xpMinus}}" aria-label="{{m.xpMinusLabel}}" style="{{m.xpBtn}}">−</button>
+                <span style="{{m.xpNum}}">{{m.xpQty}}</span>
+                <button type="button" onClick="{{m.xpPlus}}" aria-label="{{m.xpPlusLabel}}" style="{{m.xpBtn}}">+</button>
+              </div>
+              <button type="button" onClick="{{m.xpMid}}" style="{{m.xpMidStyle}}">{{m.xpLabel}}</button>
             </div>
           </article>
           </sc-if>
@@ -664,6 +672,7 @@ class Component extends DCLogic {
     super(props);
     this.state = { lang: 'fr', picked: [], menu: null, ftype: 'Tous', fcol: null, hov: {}, cur: { 'aipteroral-hood': 'kaki', 'avalancheoral-basic': 'navy', 'avalancheoral-hood': 'denim', 'briwoodoral': 'dark-grey', 'copainoral-hood': 'beige', 'ummosoral': 'black', 'vaipteroral-basic': 'dark-grey', 'vaipteroral-hood': 'navy' } };
     try { if (window.MEGSEL) this.state.picked = window.MEGSEL.hydrate(this.state.picked); } catch (e) {}
+    try { this.state.qty = (window.MEGSEL && window.MEGSEL.hydrateQty) ? window.MEGSEL.hydrateQty() : {}; } catch (e) { this.state.qty = {}; }
     try { if (localStorage.getItem('meg-lang') === 'en') this.state.lang = 'en'; } catch (e) {}
     try { const g = JSON.parse(localStorage.getItem('meg-go-type') || 'null'); if (g && Date.now() - g.ts < 60000) { if (g.t) this.state.ftype = g.t; if (g.s === 'ete' || g.s === 'hiver') { if (this.state.season !== undefined) this.state.season = g.s; localStorage.setItem('meg-season', g.s); } } localStorage.removeItem('meg-go-type'); } catch (e) {}
     try { window.addEventListener('storage', (e) => { if (e.key === 'meg-lang') this.setState({ lang: e.newValue === 'en' ? 'en' : 'fr' }); }); } catch (e) {}
@@ -763,6 +772,11 @@ class Component extends DCLogic {
       const cs = m.cols.find((x) => x.k === hov[m.key]) || c;
       const ref = m.key + '-' + ck;
       const on = picked.includes(ref);
+      const xq = on ? ((this.state.qty || {})[ref] || 1) : 0;
+      const xqv = on ? xq : ((this.state.xpend || {})[ref] || 1);
+      const xpSet = (n) => { const q2 = { ...(this.state.qty || {}) }; if (n > 0) q2[ref] = n; else delete q2[ref]; this.setState({ qty: q2, picked: n > 0 ? (on ? picked : picked.concat(ref)) : picked.filter((x) => x !== ref) }); };
+      const xpPro = !!(MGc && MGc.hasSession && MGc.hasSession() && (MGc.status() === 'ok' || MGc.status() === 'loading'));
+      const xpPcs = c.pcs || 12;
       return {
         name: m.name, ...cardPrice(m.name, c.pcs, 'pièce'), go: () => { try { localStorage.setItem('meg-go-kaporal', JSON.stringify({ mk: m.key, ck: ck, t: Date.now() })); } catch (e) {} }, type: T(m.type), sub: m.sub,
         colCount: colN(m.cols.length),
@@ -772,6 +786,17 @@ class Component extends DCLogic {
         btnStyle: btnBase + (on ? 'background: #0E1116; color: #FFFFFF; border: 1px solid #0E1116' : 'background: #FFFFFF; color: #0E1116; border: 1px solid #0E1116'),
         favOn: (FV && FV.has('Kaporal' + '|' + ref)), favFill: (FV && FV.has('Kaporal' + '|' + ref)) ? '#0E1116' : 'rgba(255,255,255,0.5)', favStroke: (FV && FV.has('Kaporal' + '|' + ref)) ? '#0E1116' : '#8A9099', favCardLabel: (FV && FV.has('Kaporal' + '|' + ref)) ? T('Retirer des favoris') : T('Ajouter aux favoris'),
         favToggle: () => { if (FV) { FV.toggle({ ref: 'Kaporal' + '|' + ref, name: m.name, brand: 'Kaporal', colour: c.n, img: c.img, href: 'Marque-Kaporal.dc.html', st: 'meg-go-kaporal', mk: m.key, ck: ck }); this.setState({ favTick: Date.now() }); } },
+        xpBox: xpPro ? 'display: flex; align-items: stretch; gap: 8px; height: 42px; margin-top: auto' : 'display: none',
+        xpStep: 'display: flex; align-items: stretch; flex: none; border: 1px solid #D3D6DA; border-radius: 2px; background: #FFFFFF',
+        xpBtn: 'width: 30px; flex: none; border: 0; background: transparent; color: #0E1116; font: 500 20px/1 Inter, sans-serif; cursor: pointer; padding: 0',
+        xpNum: 'min-width: 26px; display: flex; align-items: center; justify-content: center; font: 700 14px Inter, sans-serif; color: #0E1116',
+        xpQty: String(xqv),
+        xpMinus: () => { if (on) xpSet(Math.max(1, xq - 1)); else this.setState({ xpend: { ...(this.state.xpend || {}), [ref]: Math.max(1, xqv - 1) } }); },
+        xpPlus: () => { if (on) xpSet(Math.min(99, xq + 1)); else this.setState({ xpend: { ...(this.state.xpend || {}), [ref]: Math.min(99, xqv + 1) } }); },
+        xpMid: () => { if (on) xpSet(0); else { const pe = { ...(this.state.xpend || {}) }; delete pe[ref]; this.setState({ xpend: pe }); xpSet(xqv); } },
+        xpMidStyle: 'flex: 1; min-width: 0; border-radius: 2px; cursor: pointer; padding: 0 8px; white-space: nowrap; font: 600 13px Inter, sans-serif; ' + (on ? 'background: #FFFFFF; color: #0E1116; border: 1px solid #0E1116' : 'background: #0E1116; color: #FFFFFF; border: 1px solid #0E1116'),
+        xpLabel: on ? (en ? '✓ Added' : '✓ Ajouté') : (en ? 'Add' : 'Ajouter'),
+        xpMinusLabel: en ? 'One pack less' : 'Un pack de moins', xpPlusLabel: en ? 'One pack more' : 'Un pack de plus',
         toggle: () => this.setState({ picked: on ? picked.filter((x) => x !== ref) : picked.concat(ref) }),
         swatches: m.cols.map((x) => ({
           label: x.n, pressed: String(x.k === ck),
@@ -792,7 +817,7 @@ class Component extends DCLogic {
     }
     const SEL_BRAND = 'Kaporal';
     const findRef = (ref) => { let mm = null, cc = null; MODELS.forEach((x) => x.cols.forEach((y) => { if (x.key + '-' + y.k === ref) { mm = x; cc = y; } })); return mm ? { mm, cc } : null; };
-    let selRows = picked.map((ref) => { const f = findRef(ref); return f && { key: ref, n: 1, pcs: f.cc.pcs || 12, img: f.cc.img, name: f.mm.name, colour: f.cc.n, rm: () => this.setState({ picked: picked.filter((z) => z !== ref) }) }; }).filter(Boolean);
+    let selRows = picked.map((ref) => { const f = findRef(ref); return f && { key: ref, n: ((this.state.qty || {})[ref]) || 1, pcs: f.cc.pcs || 12, ship: (window.MEGSEL && window.MEGSEL.shipOf ? window.MEGSEL.shipOf(f.mm) : ''), img: f.cc.img, name: f.mm.name, colour: f.cc.n, rm: () => this.setState({ picked: picked.filter((z) => z !== ref) }) }; }).filter(Boolean);
     selRows = window.MEGSEL ? window.MEGSEL.merge(this, selRows, picked, SEL_BRAND) : selRows;
     const selItems = selRows.map((r) => ({ img: r.img, brand: r.brand || SEL_BRAND, name: r.name, detail: (r.colour ? r.colour + ' · ' : '') + r.n + ' pack' + (r.n > 1 ? 's' : '') + (r.pcs ? ' × ' + r.pcs + ' = ' + r.n * r.pcs + (en ? ' pieces' : ' pièces') : ''), rm: r.rm }));
     const selCount = selRows.reduce((t, r) => t + r.n, 0);

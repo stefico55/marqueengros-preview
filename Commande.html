@@ -79,6 +79,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
 .ico{display:none;position:absolute;left:0;top:0;width:42px;height:42px;border:1px solid #C9CDD3;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#14171C;text-decoration:none;background:#fff}
 .ico:hover{border-color:#14171C}
 .ok{position:relative}
+.late{color:#B45309!important;font-weight:600}
 .err{color:#C0392B;font-size:13.5px;margin-top:10px;text-align:center}
 
 /* ===== Bon de commande : feuille A4 portrait ===== */
@@ -190,9 +191,20 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       var r = o.rows[k], n = r.n || 1, pcs = r.pcs || 12;
       var p = pm[String(r.name || '').toUpperCase()];
       var unit = p ? Number(p[0]) : null;
-      out.push({ key: k, img: r.img, brand: r.brand || '', name: r.name || k, colour: r.colour || '', n: n, pcs: pcs, pieces: n * pcs, unit: unit, total: unit == null ? null : unit * n * pcs });
+      out.push({ ship: r.ship || '', key: k, img: r.img, brand: r.brand || '', name: r.name || k, colour: r.colour || '', n: n, pcs: pcs, pieces: n * pcs, unit: unit, total: unit == null ? null : unit * n * pcs });
     });
     return out;
+  }
+  /* Articles de collections à venir : livraison à partir d'une date postérieure à la semaine en cours */
+  function weekEnd() { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + ((7 - d.getDay()) % 7)); return d; }
+  function isLate(l) { return !!l.ship && new Date(l.ship + 'T00:00:00') > weekEnd(); }
+  function fdate(iso) { return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function lateInfo(ls) {
+    var late = ls.filter(isLate), d = late.reduce(function (m, l) { return l.ship > m ? l.ship : m; }, '');
+    return { any: late.length > 0, all: late.length === ls.length && ls.length > 0, date: d ? fdate(d) : '', n: late.length };
+  }
+  function lateTxt(li) {
+    return li.all ? 'Livraison à partir du <b>' + li.date + '</b> (collection Été 27).' : 'Les articles de la collection Été 27 sont livrés à partir du <b>' + li.date + '</b> ; les autres articles sont expédiés dès confirmation de la commande.';
   }
   function sums(ls) {
     var ht = 0, pieces = 0, missing = false;
@@ -215,7 +227,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     if (!ls.length) return stepsHtml() + '<div class="empty"><h1>Votre panier est vide</h1><p class="sub">Ajoutez des modèles à votre sélection pour préparer un bon de commande.</p><a class="btn" style="max-width:300px;margin:0 auto" href="Collection.dc.html">Voir les collections</a></div>';
     var h = stepsHtml() + '<h1>Mon panier</h1><p class="sub">' + s.packs + ' pack' + (s.packs > 1 ? 's' : '') + ' · ' + s.pieces + ' pièces · vérifiez les quantités puis renseignez vos informations.</p><div class="grid"><section>';
     ls.forEach(function (l) {
-      h += '<div class="line"><img src="' + esc(l.img) + '" alt="' + esc(l.name) + '"><div><div class="br">' + esc(l.brand) + '</div><div class="nm">' + esc(l.name) + '</div><div class="dt">' + (l.colour ? esc(l.colour) + ' · ' : '') + 'pack de ' + l.pcs + ' pièces' + (l.unit != null ? ' · ' + eur(l.unit) + ' HT / pièce' : '') + '</div>' +
+      h += '<div class="line"><img src="' + esc(l.img) + '" alt="' + esc(l.name) + '"><div><div class="br">' + esc(l.brand) + '</div><div class="nm">' + esc(l.name) + '</div><div class="dt">' + (l.colour ? esc(l.colour) + ' · ' : '') + 'pack de ' + l.pcs + ' pièces' + (l.unit != null ? ' · ' + eur(l.unit) + ' HT / pièce' : '') + '</div>' + (isLate(l) ? '<div class="dt late">Livraison à partir du ' + fdate(l.ship) + '</div>' : '') +
         '<div><span class="qty"><button data-a="dec" data-k="' + esc(l.key) + '" aria-label="Moins">−</button><span>' + l.n + '</span><button data-a="inc" data-k="' + esc(l.key) + '" aria-label="Plus">+</button></span><button class="rm" data-a="rm" data-k="' + esc(l.key) + '">Retirer</button></div></div>' +
         '<div class="amt"><b>' + (l.total == null ? 'Prix sur demande' : eur(l.total) + ' HT') + '</b><small>' + l.pieces + ' pièces</small></div></div>';
     });
@@ -226,18 +238,18 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       '<label class="' + (pay === 'virement' ? 'on' : '') + '"><input type="radio" name="pay" data-a="pay" data-k="virement"' + (pay === 'virement' ? ' checked' : '') + '><span>Virement bancaire<small>Coordonnées bancaires envoyées avec la confirmation</small></span></label>' +
       '<label class="' + (pay === 'cb' ? 'on' : '') + '"><input type="radio" name="pay" data-a="pay" data-k="cb"' + (pay === 'cb' ? ' checked' : '') + '><span>Carte bancaire (CB)<small>Lien de paiement sécurisé envoyé par e-mail</small></span></label>' +
       '</div></div></section>' +
-      '<aside><div class="box"><h2>Récapitulatif</h2>' + recap(s) +
+      '<aside><div class="box"><h2>Récapitulatif</h2>' + recap(s, ls) +
       '<button class="btn" data-a="next">Voir mon bon de commande</button><div class="note">Rien n\'est envoyé à cette étape.</div></div></aside></div>';
     return h;
   }
   function f(k, label, v, full) { return '<div class="' + (full ? 'full' : '') + '"><label class="l" for="f-' + k + '">' + label + '</label><input id="f-' + k + '" data-f="' + k + '" value="' + esc(v) + '" autocomplete="off"></div>'; }
-  function recap(s) {
+  function recap(s, ls) {
     return '<div class="tot"><span>Pièces</span><span>' + s.pieces + '</span></div>' +
       '<div class="tot"><span>Total HT</span><span>' + (s.missing ? 'à confirmer' : eur(s.ht)) + '</span></div>' +
       '<div class="tot"><span>TVA 20 %</span><span>' + (s.missing ? '—' : eur(s.tva)) + '</span></div>' +
       '<div class="tot big"><span>Total TTC</span><span>' + (s.missing ? '—' : eur(s.ttc)) + '</span></div>' +
       '<div class="tot"><span>Livraison</span><span>' + (s.missing ? 'à confirmer' : s.ht >= FRANCO ? 'Offerte' : 'à confirmer') + '</span></div>' +
-      '<div class="note" style="text-align:left">' + (s.missing ? 'Livraison offerte (franco de port) à partir de 5 000 € HT.' : s.ht >= FRANCO ? 'Franco de port atteint : livraison offerte.' : 'Plus que <b>' + eur(FRANCO - s.ht) + ' HT</b> pour la livraison offerte (franco de port à partir de 5 000 € HT).') + '</div>';
+      (lateInfo(ls).any ? '<div class="note late" style="text-align:left;margin-bottom:8px">' + lateTxt(lateInfo(ls)) + '</div>' : '') + '<div class="note" style="text-align:left">' + (s.missing ? 'Livraison offerte (franco de port) à partir de 5 000 € HT.' : s.ht >= FRANCO ? 'Franco de port atteint : livraison offerte.' : 'Plus que <b>' + eur(FRANCO - s.ht) + ' HT</b> pour la livraison offerte (franco de port à partir de 5 000 € HT).') + '</div>';
   }
 
   function viewOrder() {
@@ -260,14 +272,14 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       '<div class="p-sec">Détail de la commande</div>' +
       '<table><thead><tr><th style="width:44px"></th><th>Désignation</th><th class="r">Packs</th><th class="r">Pièces</th><th class="r">PU HT</th><th class="r">Total HT</th></tr></thead><tbody>';
     ls.forEach(function (l) {
-      h += '<tr><td><img src="' + esc(l.img) + '" alt=""></td><td><b>' + esc(l.name) + '</b><div class="sm">' + esc(l.brand) + (l.colour ? ' · ' + esc(l.colour) : '') + '</div></td><td class="r">' + l.n + '</td><td class="r">' + l.pieces + '</td><td class="r">' + (l.unit == null ? '—' : eur(l.unit)) + '</td><td class="r"><b>' + (l.total == null ? 'sur demande' : eur(l.total)) + '</b></td></tr>';
+      h += '<tr><td><img src="' + esc(l.img) + '" alt=""></td><td><b>' + esc(l.name) + '</b><div class="sm">' + esc(l.brand) + (l.colour ? ' · ' + esc(l.colour) : '') + '</div>' + (isLate(l) ? '<div class="sm late">Livraison à partir du ' + fdate(l.ship) + '</div>' : '') + '</td><td class="r">' + l.n + '</td><td class="r">' + l.pieces + '</td><td class="r">' + (l.unit == null ? '—' : eur(l.unit)) + '</td><td class="r"><b>' + (l.total == null ? 'sur demande' : eur(l.total)) + '</b></td></tr>';
     });
     h += '</tbody></table>' +
       '<div class="p-foot"><div class="p-sum"><b>' + s.packs + ' pack' + (s.packs > 1 ? 's' : '') + '</b> · <b>' + s.pieces + ' pièces</b><br>Prix en euros, hors taxes, par pièce. Articles vendus par packs complets.</div>' +
       '<div class="p-tot"><div><span>Total HT</span><span>' + (s.missing ? 'à confirmer' : eur(s.ht)) + '</span></div><div><span>TVA 20 %</span><span>' + (s.missing ? '—' : eur(s.tva)) + '</span></div><div class="g"><span>Total TTC</span><span>' + (s.missing ? '—' : eur(s.ttc)) + '</span></div></div></div>' +
       '<div class="p-sign"><div>Bon pour accord · date, signature et cachet du client</div><div>Réservé à Marque en Gros · validation de la commande</div></div>' +
       '<div class="p-line"><span><b>Règlement</b> : paiement comptant à la commande · ' + cb(pay === 'virement') + ' virement bancaire &nbsp; ' + cb(pay === 'cb') + ' carte bancaire (CB)</span></div>' +
-      '<div class="p-line"><span><b>Livraison</b> : ' + (!s.missing && s.ht >= FRANCO ? '<b>Livraison offerte</b> (franco de port atteint)' : '<b>Franco de port dès 5 000 € HT</b>') + ' · disponibilités et délai confirmés par votre commercial à réception du bon.' + '</span></div>' +
+      '<div class="p-line"><span><b>Livraison</b> : ' + (lateInfo(ls).any ? '<b class="late">' + lateTxt(lateInfo(ls)).replace(/<\/?b>/g, '') + '</b> · ' : '') + (!s.missing && s.ht >= FRANCO ? '<b>Livraison offerte</b> (franco de port atteint)' : '<b>Franco de port dès 5 000 € HT</b>') + ' · disponibilités et délai confirmés par votre commercial à réception du bon.' + '</span></div>' +
       '<div class="p-legal"><span>Marque en Gros · 13 rue Spontini · 75116 Paris<br>' + (test ? 'Document de démonstration : aucun engagement, tarifs et coordonnées fictifs.' : 'Vente aux professionnels uniquement.') + '</span><span style="text-align:right">' + esc(orderNo) + '<br>Page 1</span></div>' +
       '</div></div>';
     return h;
@@ -308,8 +320,8 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     var ls = lines(), s = sums(ls), c = ensureClient(), test = !!(M.demo && M.demo());
     sending = true; error = ''; render();
     var body = ['BON DE COMMANDE ' + orderNo + (test ? '  [TEST]' : ''), '',
-      'Client : ' + c.company + ' · ' + c.name, 'SIRET ' + c.siret + ' · TVA ' + c.tva, 'Livraison : ' + c.address + ', ' + c.zip + ' ' + c.city, 'Tél. ' + c.phone, 'Livraison : ' + (!s.missing && s.ht >= FRANCO ? 'offerte (franco atteint)' : 'franco dès 5 000 € HT') + '\nRèglement : paiement comptant par ' + (pay === 'cb' ? 'carte bancaire (CB)' : 'virement bancaire'), '', 'LIGNES'];
-    ls.forEach(function (l) { body.push('- ' + l.brand + ' ' + l.name + (l.colour ? ' (' + l.colour + ')' : '') + ' : ' + l.n + ' pack(s) x ' + l.pcs + ' = ' + l.pieces + ' pièces' + (l.total == null ? '' : ' · ' + l.total.toFixed(2) + ' € HT')); });
+      'Client : ' + c.company + ' · ' + c.name, 'SIRET ' + c.siret + ' · TVA ' + c.tva, 'Livraison : ' + c.address + ', ' + c.zip + ' ' + c.city, 'Tél. ' + c.phone, 'Livraison : ' + (lateInfo(ls).any ? (lateInfo(ls).all ? 'à partir du ' + lateInfo(ls).date + ' (collection Été 27)' : 'articles Été 27 à partir du ' + lateInfo(ls).date + ', autres articles dès confirmation') + ' · ' : '') + (!s.missing && s.ht >= FRANCO ? 'offerte (franco atteint)' : 'franco dès 5 000 € HT') + '\nRèglement : paiement comptant par ' + (pay === 'cb' ? 'carte bancaire (CB)' : 'virement bancaire'), '', 'LIGNES'];
+    ls.forEach(function (l) { body.push('- ' + l.brand + ' ' + l.name + (l.colour ? ' (' + l.colour + ')' : '') + (isLate(l) ? ' [livraison à partir du ' + fdate(l.ship) + ']' : '') + ' : ' + l.n + ' pack(s) x ' + l.pcs + ' = ' + l.pieces + ' pièces' + (l.total == null ? '' : ' · ' + l.total.toFixed(2) + ' € HT')); });
     body.push('', 'TOTAL : ' + s.packs + ' packs · ' + s.pieces + ' pièces' + (s.missing ? '' : ' · ' + s.ht.toFixed(2) + ' € HT / ' + s.ttc.toFixed(2) + ' € TTC'));
     window.MEGFORM.send('contact', {
       email: c.email, name: c.name, company: c.company, phone: c.phone, siret: c.siret, tva: c.tva, lang: 'fr', page: 'Commande',

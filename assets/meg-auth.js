@@ -134,7 +134,20 @@
     return t.toUpperCase();
   };
   /* Panneau « Ma sélection » : pour un pro validé, le bouton mène à la commande. */
+  var PRE = /^(Prix visibles après connexion( pro(fessionnelle)?)?|Visibles après connexion|Déjà client \? Connexion|Ouvrir mon compte pro|Prices visible after (pro|trade) login|Visible after login|Already a customer\? Log in|Open my pro account)$/;
+  function hidePre() {
+    if (!(M.hasSession && M.hasSession())) return;
+    var L = document.querySelectorAll('.sc-interp');
+    for (var i = 0; i < L.length; i++) {
+      var e = L[i];
+      if (e.children.length || e.closest('.m-hdr,footer,.m-drawer')) continue;
+      if (!PRE.test(e.textContent.trim())) continue;
+      var a = e.closest('a,button') || e.parentElement;
+      if (a && a.style.display !== 'none') { a.style.display = 'none'; a.setAttribute('data-meg-pre', '1'); }
+    }
+  }
   function patch() {
+    hidePre();
     var box = document.querySelector('.m-hdr header>div:last-child');
     if (box) {
       var en0 = /^en/i.test(document.documentElement.lang || '');

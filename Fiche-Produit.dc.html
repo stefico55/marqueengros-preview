@@ -820,7 +820,7 @@ class Component extends DCLogic {
     const btnBase = 'flex: 1; min-height: 42px; border-radius: 2px; cursor: pointer; font-family: Inter, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.01em; ';
     const SEL_BRAND = 'Kaporal';
     const findRef = (ref) => { let mm = null, cc = null; MODELS.forEach((x) => x.cols.forEach((y) => { if (x.key + '-' + y.k === ref) { mm = x; cc = y; } })); return mm ? { mm, cc } : null; };
-    let selRows = Object.keys(picked).map((ref) => { const f = findRef(ref); return f && { key: ref, n: picked[ref], pcs: f.cc.pcs || 12, img: f.cc.img, name: f.mm.name, colour: f.cc.n, rm: () => { const nn = { ...picked }; delete nn[ref]; this.setState({ picked: nn }); } }; }).filter(Boolean);
+    let selRows = Object.keys(picked).map((ref) => { const f = findRef(ref); return f && { key: ref, n: picked[ref], pcs: f.cc.pcs || 12, ship: (window.MEGSEL && window.MEGSEL.shipOf ? window.MEGSEL.shipOf(f.mm) : ''), img: f.cc.img, name: f.mm.name, colour: f.cc.n, rm: () => { const nn = { ...picked }; delete nn[ref]; this.setState({ picked: nn }); } }; }).filter(Boolean);
     selRows = window.MEGSEL ? window.MEGSEL.merge(this, selRows, picked, SEL_BRAND) : selRows;
     const selItems = selRows.map((r) => ({ img: r.img, brand: r.brand || SEL_BRAND, name: r.name, detail: (r.colour ? r.colour + ' · ' : '') + r.n + ' pack' + (r.n > 1 ? 's' : '') + (r.pcs ? ' × ' + r.pcs + ' = ' + r.n * r.pcs + (en ? ' pieces' : ' pièces') : ''), rm: r.rm }));
     const selCount = selRows.reduce((t, r) => t + r.n, 0);
