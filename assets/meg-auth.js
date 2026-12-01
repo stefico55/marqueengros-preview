@@ -96,3 +96,50 @@
     }
   };
 })();
+
+/* === MODE DÉMO (à supprimer avant la mise en ligne) ===
+   Lien secret ?demo=1 : connecte un faux client pro validé, avec des prix de démonstration.
+   ?demo=0 le désactive. Une vraie session prend toujours le dessus (vrais prix). Aucun identifiant n'est embarqué. */
+(function () {
+  var DK = 'meg-demo';
+  try {
+    var m = /[?&]demo=([01])/.exec(location.search);
+    if (m) { if (m[1] === '1') localStorage.setItem(DK, '1'); else localStorage.removeItem(DK); }
+  } catch (e) {}
+  function on() { try { return localStorage.getItem(DK) === '1'; } catch (e) { return false; } }
+  var M = window.MEG; if (!M) return;
+  var real = { email: M.email, hasSession: M.hasSession, status: M.status, priceMap: M.priceMap, loadPrices: M.loadPrices, signOut: M.signOut };
+  var CLIENT = { email: 'demo@marqueengros.test', name: 'Julie Martin', company: 'Textiles Azur (CLIENT TEST)', phone: '01 23 45 67 89', siret: '123 456 789 00012', tva: 'FR12 123456789',
+    address: '12 avenue de la République', zip: '06400', city: 'Cannes', country: 'France' };
+  function h(k) { var x = 7; for (var i = 0; i < k.length; i++) x = (x * 31 + k.charCodeAt(i)) % 100003; return x; }
+  var demoPrices = (typeof Proxy === 'function') ? new Proxy({}, {
+    get: function (t, k) { if (typeof k !== 'string') return undefined; var w = 12 + (h(k) % 17) + 0.9; return [w, Math.round(w * 2.4) - 0.1]; },
+    has: function () { return true; }
+  }) : {};
+  function useDemo() { return on() && !real.hasSession(); }
+  M.demo = function () { return useDemo(); };
+  M.demoClient = function () { return CLIENT; };
+  M.email = function () { return useDemo() ? CLIENT.email : real.email(); };
+  M.hasSession = function () { return useDemo() || real.hasSession(); };
+  M.status = function () { return useDemo() ? 'ok' : real.status(); };
+  M.priceMap = function () { return useDemo() ? demoPrices : real.priceMap(); };
+  M.loadPrices = function () { return useDemo() ? Promise.resolve() : real.loadPrices(); };
+  M.signOut = function () { try { localStorage.removeItem(DK); } catch (e) {} return real.signOut(); };
+
+  /* Panneau « Ma sélection » : pour un pro validé, le bouton mène à la commande. */
+  function patch() {
+    if (M.status() !== 'ok') return;
+    var en = /^en/i.test(document.documentElement.lang || '');
+    var as = document.querySelectorAll('.m-selwrap a[href="Compte-Pro.dc.html"]');
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i]; a.setAttribute('href', 'Commande.html'); a.textContent = en ? 'Place my order' : 'Passer commande';
+      var n = a.nextElementSibling; if (n && n.tagName === 'SPAN') n.textContent = en ? 'You can review your purchase order before confirming.' : 'Vous relisez votre bon de commande avant de valider.';
+    }
+  }
+  function boot() {
+    if (real.hasSession() && M.status() === 'loading') real.loadPrices().then(patch);
+    patch();
+    setInterval(patch, 600);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
