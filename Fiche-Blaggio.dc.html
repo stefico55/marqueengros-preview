@@ -287,6 +287,17 @@ body{padding-bottom:0!important;overflow-x:clip;touch-action:pan-y pinch-zoom}
 .m-type img{aspect-ratio:1/1!important}
 .m-links{padding-top:12px}
 .m-row{min-height:48px!important;font-size:16px!important}
+.m-menu-h{border-bottom:0!important}
+.m-menu .m-brands{display:block!important;padding:0 0 4px!important}
+.m-menu .m-brand,.m-menu .m-type{justify-content:flex-start!important;text-align:left!important;border:0!important;border-radius:0!important;background:transparent!important;min-height:0!important;height:auto!important;aspect-ratio:auto!important;font-size:18px!important;padding:7px 16px!important;line-height:1.15!important}
+.m-menu .m-type img{display:none!important}
+.m-menu .m-type,.m-menu .m-brand{flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:left!important;width:100%;box-sizing:border-box}
+.m-menu .m-types{display:block!important;padding:0 0 6px!important}
+.m-menu .m-row{border:0!important;font-size:19px!important;min-height:50px!important;justify-content:flex-start!important;gap:10px}
+.m-menu .m-sec{font-size:13px!important;padding:18px 16px 6px!important}
+.m-menu .m-sec-btn{display:flex;width:100%;align-items:center;gap:8px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;margin:0}
+.m-chev{display:inline-block;font-size:12px}
+.m-links{padding-top:6px}
 /* compact type & spacing */
 section[style*="padding: 56px 0"]{padding-top:24px!important;padding-bottom:28px!important}
 section[style*="padding: 80px 0"]{padding-top:36px!important;padding-bottom:40px!important}
@@ -653,12 +664,14 @@ aside[style*="position: sticky"]>div{padding:14px!important}
           <a class="m-brand" href="{{b.href}}" aria-label="{{b.name}}">{{b.name}}</a>
         </sc-for>
       </div>
-      <div class="m-sec">{{tx.mbV}}</div>
-      <div class="m-types">
-        <sc-for list="{{types}}" as="t" hint-placeholder-count="8">
-          <a class="m-type" href="{{t.href}}" onclick="{{t.go}}">{{t.label}}</a>
-        </sc-for>
-      </div>
+      <button type="button" class="m-sec m-sec-btn" onClick="{{toggleV}}" aria-expanded="{{vOpen}}">{{tx.mbV}}<span class="m-chev" style="{{vChev}}">▾</span></button>
+      <sc-if value="{{vOpen}}" hint-placeholder-val="{{ false }}">
+        <div class="m-types">
+          <sc-for list="{{types}}" as="t" hint-placeholder-count="8">
+            <a class="m-type" href="{{t.href}}" onClick="{{t.go}}">{{t.label}}</a>
+          </sc-for>
+        </div>
+      </sc-if>
       <div class="m-links">
         <a class="m-row" href="Collection.dc.html?s=outlet" style="color:#FF3B30!important;font-weight:900!important">Outlet<span>→</span></a>
         <a class="m-row" href="Contact.dc.html">{{tx.mbK}}<span>→</span></a>
@@ -820,7 +833,7 @@ class Component extends DCLogic {
       selOpen: () => this.setState({ menu: menu === 'selection' ? null : 'selection' }), selExpanded: String(menu === 'selection'), menuSelection: menu === 'selection', selItems, selCount, selLabel, selHeartFill: selCount > 0 ? '#FFFFFF' : 'rgba(255,255,255,0.5)', selHeartStroke: selCount > 0 ? '#FFFFFF' : '#8A9099', selBadgeStyle: 'position: absolute; top: 0; right: -2px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 8px; color: #FFFFFF; font-size: 10px; font-weight: 700; line-height: 16px; text-align: center; background: #D3201B', hasSel: selCount > 0, noSel: selCount === 0,
       accent, packs: total, nav, brands: logos.map((l) => ({ ...l, mlogo: ({'REDSKINS':'./assets/m-redskins.svg','Maison Blaggio':'./assets/m-blaggio.svg'})[l.name] || l.logo })), types,
       closeMenu: () => this.setState({ menu: null }),
-      mOpen: () => this.setState({ menu: this.state.menu === "m" ? null : "m" }), mMenu: this.state.menu === "m", mBadge: selCount > 0 ? "position:absolute;top:3px;left:calc(50% + 4px);min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#E1251B;color:#fff;font:700 10px/16px Inter,sans-serif;text-align:center" : "display:none",
+      mOpen: () => this.setState({ menu: this.state.menu === "m" ? null : "m" }), toggleV: () => this.setState({ vOpen: !this.state.vOpen }), vOpen: !!this.state.vOpen, vChev: this.state.vOpen ? 'transform:rotate(180deg)' : '', mMenu: this.state.menu === "m", mBadge: selCount > 0 ? "position:absolute;top:3px;left:calc(50% + 4px);min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:#E1251B;color:#fff;font:700 10px/16px Inter,sans-serif;text-align:center" : "display:none",
       nlForm: !this.state.nlDone, nlDone: !!this.state.nlDone, nlHint: this.state.nlErr === 'send' ? (en ? 'Could not send. Please retry or email info@marqueengros.com.' : 'Envoi impossible. Réessayez ou écrivez à info@marqueengros.com.') : this.state.nlErr ? T('Adresse e-mail invalide.') : T('Réservé aux professionnels · Désinscription en un clic.'),
       nlSubmit: (e) => { let v = ''; try { v = e.currentTarget.parentNode.querySelector('input').value.trim(); } catch (x) {} if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { this.setState({ nlErr: true }); return; } if (this.state.nlBusy) return; this.setState({ nlErr: false, nlBusy: true }); (window.MEGFORM ? window.MEGFORM.send('newsletter', { email: v, lang: en ? 'en' : 'fr', page: location.pathname }) : Promise.resolve({ ok: false })).then((r) => this.setState(r.ok ? { nlDone: true, nlBusy: false } : { nlErr: 'send', nlBusy: false })); },
       menuMarques: menu === 'marques', marquesPos: 'display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: max-content; margin-left: ' + ((this.state.mx || 480) + 10) + 'px', menuCollections: menu === 'collections', menuVetements: menu === 'vetements',
