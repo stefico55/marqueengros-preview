@@ -126,8 +126,29 @@
   M.loadPrices = function () { return useDemo() ? Promise.resolve() : real.loadPrices(); };
   M.signOut = function () { try { localStorage.removeItem(DK); } catch (e) {} return real.signOut(); };
 
+  /* Initiales du client connecté (société en démo, sinon début de l'e-mail) */
+  M.initials = function () {
+    var src = useDemo() ? CLIENT.company.replace(/\(.*\)/, '') : String(real.email() || '').split('@')[0];
+    var w = src.split(/[\s._\-+]+/).filter(Boolean);
+    var t = w.length > 1 ? w[0].charAt(0) + w[1].charAt(0) : (w[0] || '?').slice(0, 2);
+    return t.toUpperCase();
+  };
   /* Panneau « Ma sélection » : pour un pro validé, le bouton mène à la commande. */
   function patch() {
+    var box = document.querySelector('.m-hdr header>div:last-child');
+    if (box) {
+      var en0 = /^en/i.test(document.documentElement.lang || '');
+      if (!box.querySelector('.meg-tel')) {
+        var t = document.createElement('div'); t.className = 'meg-tel';
+        t.innerHTML = '<a href="Contact.dc.html">' + (en0 ? 'Contact us' : 'Contactez-nous') + '</a><a href="tel:+33768582114">+33 7 68 58 21 14</a>';
+        var f0 = box.firstElementChild; box.insertBefore(t, f0 && f0.tagName === 'BUTTON' ? f0.nextSibling : box.firstChild);
+      }
+      var u = box.querySelector('a.m-usr');
+      if (u && M.hasSession()) {
+        var ini = M.initials();
+        if (u.getAttribute('data-ini') !== ini) { u.setAttribute('data-ini', ini); u.innerHTML = '<span class="meg-ini">' + ini + '</span>'; u.title = (en0 ? 'My account' : 'Mon compte') + (M.email() ? ' · ' + M.email() : ''); }
+      }
+    }
     document.documentElement.classList.toggle('meg-pro', M.hasSession() && M.status() !== 'pending');
     if (M.status() !== 'ok') return;
     var en = /^en/i.test(document.documentElement.lang || '');
@@ -147,6 +168,9 @@
     '.m-selwrap .m-selx{display:inline-flex!important;align-items:center;justify-content:center;width:36px;height:36px;border:0;background:transparent;font-size:26px;cursor:pointer;order:3}' +
     '.m-selwrap [style*="max-height: 340px"]{max-height:none!important;flex:1 1 auto;overflow-y:auto}' +
     '.m-selwrap>div>div:last-child{margin-top:auto;padding:18px 24px 26px!important;border-top:1px solid #E3E5E8}}' +
+    '.meg-tel{display:none;flex-direction:column;align-items:flex-end;justify-content:center;margin-right:16px;line-height:1.25;white-space:nowrap}.meg-tel a{color:#fff;text-decoration:none}.meg-tel a:first-child{font:700 12px/1.25 Inter,sans-serif;letter-spacing:.02em}.meg-tel a:last-child{font:500 12px/1.25 Inter,sans-serif;color:#C9CED6}.meg-tel a:hover{text-decoration:underline}' +
+    '@media(min-width:1000px){.meg-tel{display:flex}}' +
+    '.m-hdr header>div:last-child>a.m-usr{order:9}.m-hdr a.m-usr .meg-ini{display:flex!important;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#fff;color:#14171C;font:800 13px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.02em}' +
     'html.meg-pro .m-hdr header>div>a[href="Compte-Pro.dc.html"]:not(.m-usr),html.meg-pro .m-cta{display:none!important}';
   document.head.appendChild(st);
   document.addEventListener('click', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('m-selwrap')) { var x = t.querySelector('.m-selx'); if (x) x.click(); } });

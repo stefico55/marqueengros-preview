@@ -9,13 +9,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <script src="./assets/meg-auth.js"></script>
-<script src="./assets/meg-forms.js"></script>
+<script src="./assets/meg-forms.js"></script><script src="./assets/search.js" defer></script>
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:#14171C;font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.5}
 body.doc{background:#E9EBEE}
 a{color:inherit}
+.m-hdr{background:#0E1116;color:#fff;border-bottom:1px solid #2A2F36}
+.m-hdr header{max-width:1320px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;min-height:76px;box-sizing:border-box}
+.m-hdr .lgo{line-height:0;display:block}.m-hdr .lgo img{height:38px;width:auto;display:block}
+.m-hdr header>div:last-child{display:flex;align-items:center;gap:6px;justify-self:end}
+.m-hdr header>div:last-child>a.m-fav,.m-hdr header>div:last-child>a.m-usr,.m-hdr header>div:last-child>a.m-bag{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none}
+.m-hdr header>div:last-child>a>span{display:block;line-height:0}
+@media(max-width:768px){.m-hdr header{padding:0 14px;min-height:56px;gap:8px}.m-hdr .lgo img{height:26px}}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px;border-bottom:1px solid #E3E5E8;background:#fff}
 .top img{height:34px;width:auto;display:block;filter:invert(1)}
 .top a.back{font-size:13px;color:#555C66;text-decoration:none}
@@ -56,14 +63,20 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
 .pay label{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid #C9CDD3;background:#fff;cursor:pointer;font-size:14px;line-height:1.3}
 .pay label.on{border-color:#14171C;box-shadow:inset 0 0 0 1px #14171C}
 .pay small{display:block;color:#7A818B;font-size:12px;margin-top:2px}
-.ok{text-align:center;padding:30px 10px}
-.ok .tick{width:64px;height:64px;border-radius:50%;border:2px solid #2E9E4F;color:#2E9E4F;display:inline-flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:14px}
+.ok{text-align:center;padding:56px 10px 40px;position:relative}
+.ok .mail{position:relative;width:76px;height:76px;border-radius:50%;background:#14171C;color:#fff;display:inline-flex;align-items:center;justify-content:center;margin-bottom:22px}
+.ok .mail i{position:absolute;right:-4px;bottom:-2px;width:26px;height:26px;border-radius:50%;background:#2E9E4F;color:#fff;font:700 14px/26px 'Inter',sans-serif;font-style:normal;border:3px solid #fff;box-sizing:content-box;margin:0}
+.ok h1{font-size:clamp(30px,6vw,46px);color:#14171C;margin:0 0 16px}
+.ok .msg{font-size:18px;line-height:1.55;color:#14171C;max-width:540px;margin:0 auto 34px}
+.pbtn{max-width:340px;margin:0 auto;display:inline-flex!important;align-items:center;justify-content:center;gap:10px;background:#fff!important;color:#14171C!important;border:1.5px solid #14171C!important}
+.pbtn:hover{background:#14171C!important;color:#fff!important}
+.printonly{display:none}
 .bar{display:flex;gap:10px;max-width:210mm;margin:0 auto 18px;padding:0 0}
 .bar .btn{margin-top:0;width:auto;flex:0 0 auto;padding:13px 22px}
 .bar .btn.red{margin-left:auto;flex:1 1 auto;max-width:320px}
 .btn.red{background:#D3201B;color:#fff}
 .btn.red:hover{background:#B81A16}
-.ico{position:absolute;left:0;top:0;width:42px;height:42px;border:1px solid #C9CDD3;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#14171C;text-decoration:none;background:#fff}
+.ico{display:none;position:absolute;left:0;top:0;width:42px;height:42px;border:1px solid #C9CDD3;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#14171C;text-decoration:none;background:#fff}
 .ico:hover{border-color:#14171C}
 .ok{position:relative}
 .err{color:#C0392B;font-size:13.5px;margin-top:10px;text-align:center}
@@ -81,31 +94,37 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
 .p-kicker{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#7A818B}
 .p-no{font:800 17px/1.2 'Inter Tight',sans-serif;letter-spacing:.02em;margin-top:3px}
 .p-date{font:500 11px 'IBM Plex Mono',monospace;color:#555C66;margin-top:3px}
-.p-rule{height:1px;background:#D5D8DC;margin:12px 0 14px}
+.p-rule{height:1px;background:#D5D8DC;margin:16px 0 18px}
 .p-cards{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
 .p-card{border:1px solid #D5D8DC;padding:11px 13px}
 .p-card h3{margin:0 0 6px;font:600 9.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#7A818B}
 .p-card p{margin:0}
 .p-card b{font-size:13px}
-.p-sec{margin:18px 0 7px;font:600 9.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#7A818B}
+.p-sec{margin:24px 0 8px;font:600 9.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#7A818B}
 .paper table{width:100%;border-collapse:collapse}
 .paper thead th{background:#14171C;color:#fff;font:600 9px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:8px 8px}
-.paper td{padding:8px;border-bottom:1px solid #E3E5E8;vertical-align:middle;font-size:11.5px}
+.paper td{padding:11px 8px;border-bottom:1px solid #E3E5E8;vertical-align:middle;font-size:11.5px}
 .paper th.r,.paper td.r{text-align:right;white-space:nowrap}
 .paper td img{width:34px;height:42px;object-fit:contain;background:#F3F4F6;display:block}
 .paper td .sm{color:#7A818B;font-size:10.5px}
-.p-foot{display:grid;grid-template-columns:1fr 250px;gap:16px;margin-top:16px;align-items:start}
+.p-foot{display:grid;grid-template-columns:1fr 250px;gap:16px;margin-top:22px;align-items:start}
 .p-tot{border:1px solid #14171C}
 .p-tot div{display:flex;justify-content:space-between;padding:6px 11px;font-size:12px}
 .p-tot .g{background:#14171C;color:#fff;font-weight:800;font-size:15px;padding:9px 11px}
 .p-sum{font-size:11.5px;color:#555C66}
 .p-sum b{color:#14171C}
+.p-line{margin-top:auto;padding-top:9px;font-size:9.5px;line-height:1.5;color:#555C66;border-top:1px solid #D5D8DC}
+.p-line+.p-line{margin-top:0;padding-top:2px;border-top:0}
+.p-line b{color:#14171C}
+.p-line+.p-legal{margin-top:8px}
+.cbx{display:inline-block;width:9px;height:9px;border:1.3px solid #14171C;vertical-align:-1px;margin:0 3px 0 2px;position:relative}
+.cbx.on:after{content:'';position:absolute;left:1.5px;top:-3px;width:3px;height:7px;border:solid #14171C;border-width:0 1.6px 1.6px 0;transform:rotate(40deg)}
 .p-cond{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
 .chk{display:flex;gap:8px;align-items:flex-start;margin:4px 0;font-size:11.5px}
 .chk i{flex:none;width:13px;height:13px;border:1.5px solid #14171C;margin-top:1px;position:relative}
 .chk.on i:after{content:'';position:absolute;left:2px;top:-2px;width:5px;height:10px;border:solid #14171C;border-width:0 2px 2px 0;transform:rotate(40deg)}
 .chk.off{color:#7A818B}.chk.off i{border-color:#B9BEC5}
-.p-sign{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.p-sign{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .p-sign div{border:1px dashed #9AA0A8;height:26mm;padding:8px 11px;font-size:10px;color:#7A818B}
 .p-legal{margin-top:auto;padding-top:10px;border-top:1px solid #D5D8DC;font-size:9.5px;color:#7A818B;line-height:1.5;display:flex;justify-content:space-between;gap:16px}
 .pw{padding-top:4px}
@@ -123,8 +142,9 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
 }
 @page{size:A4 portrait;margin:0}
 @media print{
+ .printonly{display:block!important}
  body,body.doc{background:#fff}
- .top,.testbar,.steps,.noprint{display:none!important}
+ .m-hdr,.top,.testbar,.steps,.noprint{display:none!important}
  .wrap,body.doc .wrap{padding:0!important;max-width:none}
  .paper{box-shadow:none;zoom:1!important;width:210mm;min-height:0;height:296mm;padding:12mm 13mm 10mm}
  .p-band{margin:-12mm -13mm 12px;padding:8mm 13mm}
@@ -135,10 +155,14 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
 </head>
 <body>
 <div id="testbar" class="testbar" style="display:none">MODE TEST · aucune commande réelle · les envois sont marqués « TEST » pour l'équipe commerciale</div>
-<header class="top">
-  <a href="Main.dc.html" aria-label="Marque en Gros"><img src="/assets/logo-marque-en-gros-blanc.svg" alt="Marque en Gros"></a>
-  <a class="back" href="Collection.dc.html">← <span class="lg">Poursuivre ma </span>sélection</a>
-</header>
+<div class="m-hdr"><header class="meg-wrap">
+  <a class="lgo" href="Main.dc.html" aria-label="Marque en Gros"><img src="/assets/logo-marque-en-gros-blanc.svg" alt="Marque en Gros" height="38"></a>
+  <div>
+    <a class="m-fav" href="Favoris.dc.html" aria-label="Mes favoris" title="Mes favoris"><span><svg></svg></span></a>
+    <a class="m-usr" href="Compte-Pro.dc.html" aria-label="Mon compte" title="Mon compte"><span><svg></svg></span></a>
+    <a class="m-bag" href="Commande.html" aria-label="Ma sélection" title="Ma sélection"><span><svg></svg></span></a>
+  </div>
+</header></div>
 <main class="wrap" id="app"></main>
 
 <script>
@@ -241,22 +265,23 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     h += '</tbody></table>' +
       '<div class="p-foot"><div class="p-sum"><b>' + s.packs + ' pack' + (s.packs > 1 ? 's' : '') + '</b> · <b>' + s.pieces + ' pièces</b><br>Prix en euros, hors taxes, par pièce. Articles vendus par packs complets.</div>' +
       '<div class="p-tot"><div><span>Total HT</span><span>' + (s.missing ? 'à confirmer' : eur(s.ht)) + '</span></div><div><span>TVA 20 %</span><span>' + (s.missing ? '—' : eur(s.tva)) + '</span></div><div class="g"><span>Total TTC</span><span>' + (s.missing ? '—' : eur(s.ttc)) + '</span></div></div></div>' +
-      '<div class="p-sec">Conditions de règlement</div>' +
-      '<div class="p-cond"><div class="p-card"><h3>Paiement comptant à la commande</h3>' + chk(pay === 'virement', 'Virement bancaire') + chk(pay === 'cb', 'Carte bancaire (CB)') + '</div>' +
-      '<div class="p-card"><h3>Livraison</h3><p>' + (!s.missing && s.ht >= FRANCO ? '<b>Livraison offerte</b> (franco de port atteint).' : '<b>Franco de port à partir de 5 000 € HT</b> : livraison offerte.') + '<br>Disponibilités et délai confirmés par votre commercial à réception du bon.</p></div></div>' +
       '<div class="p-sign"><div>Bon pour accord · date, signature et cachet du client</div><div>Réservé à Marque en Gros · validation de la commande</div></div>' +
+      '<div class="p-line"><span><b>Règlement</b> : paiement comptant à la commande · ' + cb(pay === 'virement') + ' virement bancaire &nbsp; ' + cb(pay === 'cb') + ' carte bancaire (CB)</span></div>' +
+      '<div class="p-line"><span><b>Livraison</b> : ' + (!s.missing && s.ht >= FRANCO ? '<b>Livraison offerte</b> (franco de port atteint)' : '<b>Franco de port dès 5 000 € HT</b>') + ' · disponibilités et délai confirmés par votre commercial à réception du bon.' + '</span></div>' +
       '<div class="p-legal"><span>Marque en Gros · 13 rue Spontini · 75116 Paris<br>' + (test ? 'Document de démonstration : aucun engagement, tarifs et coordonnées fictifs.' : 'Vente aux professionnels uniquement.') + '</span><span style="text-align:right">' + esc(orderNo) + '<br>Page 1</span></div>' +
       '</div></div>';
     return h;
   }
 
+  function cb(on) { return '<i class="cbx' + (on ? ' on' : '') + '"></i>'; }
+
   function viewDone() {
-    var d = '<div class="ok noprint"><a class="ico" href="Collection.dc.html" title="Retour aux collections" aria-label="Retour aux collections"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg></a>' +
-      '<div class="tick">✓</div><h1>Merci pour votre commande</h1><p class="sub" style="font-size:16px;color:#14171C;max-width:520px;margin:0 auto 10px">Votre commande va être traitée et vous recevrez un e-mail de confirmation pour le règlement.</p>' +
-      '<p class="sub" style="margin-bottom:30px">Bon de commande <b>' + esc(sent.no) + '</b> · ' + sent.packs + ' packs · ' + sent.pieces + ' pièces' + (sent.test ? '<br>Envoi marqué « TEST » : l\'équipe commerciale le voit sans le traiter.' : '') + '</p>' +
-      '<button class="btn" style="max-width:360px;margin:0 auto" data-a="print">Imprimer / enregistrer le bon de commande</button></div>';
+    var d = '<div class="ok noprint"><div class="mail" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><i>✓</i></div>' +
+      '<h1>Merci pour votre commande</h1>' +
+      '<p class="msg">Votre commande va être traitée.<br>Vous recevrez un e-mail de confirmation avec les informations de règlement <b>sous 48 heures</b>.</p>' +
+      '<button class="btn pbtn" data-a="print"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M6 14h12v7H6z"/></svg>Imprimer mon bon de commande</button></div>';
     var o = viewOrder();
-    return d + o.slice(o.indexOf('<div class="pw">'));
+    return d + '<div class="printonly">' + o.slice(o.indexOf('<div class="pw">')) + '</div>';
   }
 
   function render() {
@@ -265,7 +290,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       return;
     }
     app.innerHTML = sent ? viewDone() : step === 1 ? viewCart() : viewOrder();
-    document.body.className = (sent || step === 2) ? 'doc' : '';
+    document.body.className = (!sent && step === 2) ? 'doc' : '';
     fit();
     document.getElementById('testbar').style.display = (M.demo && M.demo()) ? 'block' : 'none';
   }
