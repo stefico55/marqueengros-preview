@@ -71,6 +71,23 @@
         return { ok: true, confirmed: false };
       });
     },
+    resetPassword: function (email) {
+      var back = encodeURIComponent(location.origin + location.pathname);
+      return call('/auth/v1/recover?redirect_to=' + back, { method: 'POST', headers: head(), body: JSON.stringify({ email: email }) }).then(function (r) {
+        return r.ok ? { ok: true } : { ok: false, error: r.body && r.body.error_code === 'over_email_send_rate_limit' ? 'rate' : 'other' };
+      });
+    },
+    recoveryToken: function () {
+      var h = (location.hash || '').replace(/^#/, ''), q = {};
+      h.split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
+      if (q.type === 'recovery' && q.access_token) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} return q.access_token; }
+      return null;
+    },
+    updatePassword: function (token, password) {
+      return call('/auth/v1/user', { method: 'PUT', headers: head(token), body: JSON.stringify({ password: password }) }).then(function (r) {
+        return r.ok ? { ok: true } : { ok: false, error: r.body && r.body.error_code === 'weak_password' ? 'weak' : 'other' };
+      });
+    },
     signOut: function () {
       var s = read();
       write(null); prices = null;
