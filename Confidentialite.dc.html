@@ -324,6 +324,22 @@ form [role="status"]{padding:16px!important;gap:12px!important}
 aside[style*="position: sticky"]{position:static!important;gap:10px!important}
 aside[style*="position: sticky"]>div{padding:14px!important}
 }
+.nl-a{display:none}
+@media (max-width:768px){
+.nl-btn{width:48px!important;padding:0!important;font-size:22px!important;display:flex!important;align-items:center;justify-content:center}
+.nl-btn .nl-t{display:none}.nl-btn .nl-a{display:inline}
+footer .meg-wrap>div{padding-top:22px!important;padding-bottom:22px!important;gap:20px!important}
+footer .meg-wrap>div[style*="repeat(3, 1fr)"]{padding:0!important;grid-template-columns:minmax(0,1fr)!important}
+footer .meg-wrap>div[style*="repeat(3, 1fr)"]>div>span{white-space:nowrap}
+footer .meg-wrap>div[style*="repeat(3, 1fr)"]>div+div{border-top:1px solid #2A2F36}
+footer .meg-wrap>div[style*="repeat(3, 1fr)"]>div{padding:14px 0!important;border-left:0!important}
+footer .meg-wrap>div[style*="1.5fr"]{row-gap:18px!important}
+footer ul{gap:0!important}footer li{min-height:0!important;margin:0!important}footer .meg-fl{padding:5px 0!important;display:inline-block!important;min-height:0!important;line-height:1.2}
+footer h3{margin-bottom:6px!important}
+footer nav:nth-of-type(3),footer nav:nth-of-type(4){grid-column:1/-1}
+footer nav:nth-of-type(3) ul,footer nav:nth-of-type(4) ul{display:block!important;columns:2;column-gap:16px}
+footer ul{gap:0!important}footer li{min-height:0!important;margin:0!important}footer .meg-fl{padding:5px 0!important;display:inline-block!important;min-height:0!important;line-height:1.2}
+}
 </style>
 </helmet>
 <div style="font-family: Inter, sans-serif; color: #0E1116; background: #FFFFFF; min-height: 100vh">
@@ -512,7 +528,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
           <sc-if value="{{nlForm}}" hint-placeholder-val="{{ true }}">
             <div style="display: flex; gap: 8px">
               <input type="email" autocomplete="email" aria-label="{{tx.nlPh}}" placeholder="{{tx.nlPh}}" style="flex: 1; min-width: 0; height: 48px; padding: 0 16px; background: #343A43; border: 1px solid #5B626C; border-radius: 2px; color: #FFFFFF; font-family: Inter, sans-serif; font-size: 14px; outline: none">
-              <button type="button" onClick="{{nlSubmit}}" style="flex: none; height: 48px; padding: 0 24px; background: #FFFFFF; color: #0E1116; border: 0; border-radius: 2px; cursor: pointer; font-family: Inter, sans-serif; font-weight: 700; font-size: 14px">{{tx.nlB}}</button>
+              <button type="button" class="nl-btn" aria-label="{{tx.nlB}}" onClick="{{nlSubmit}}" style="flex: none; height: 48px; padding: 0 24px; background: #FFFFFF; color: #0E1116; border: 0; border-radius: 2px; cursor: pointer; font-family: Inter, sans-serif; font-weight: 700; font-size: 14px"><span class="nl-t">{{tx.nlB}}</span><span class="nl-a" aria-hidden="true">→</span></button>
             </div>
             <span style="font-size: 12px; color: #8A919B">{{nlHint}}</span>
           </sc-if>
