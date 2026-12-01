@@ -560,7 +560,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
         </sc-for>
       </div>
       <div class="m-links">
-        <a class="m-row" href="Collection.dc.html?s=outlet">Outlet<span>→</span></a>
+        <a class="m-row" href="Collection.dc.html?s=outlet" style="color:#FF3B30!important;font-weight:900!important">Outlet<span>→</span></a>
         <a class="m-row" href="Contact.dc.html">{{tx.mbK}}<span>→</span></a>
         <a class="m-row m-cta" href="Compte-Pro.dc.html">{{tx.mbO}}<span>→</span></a>
       </div>
@@ -623,7 +623,7 @@ class Component extends DCLogic {
       mk('marques', 'Marques', 'font-weight: 600', true),
       mk('vetements', 'Vêtements', 'font-weight: 600', true),
       mk('collections', 'Collections', 'font-weight: 600', true),
-      mk('outlet', 'Outlet', 'font-weight: 900; color: ' + accent, false)
+      mk('outlet', 'Outlet', 'font-weight: 900; font-size: 12px; letter-spacing: 0.1em; color: #FF3B30', false)
     ];
     const sel = this.state.sel;
     const flip = (k) => this.setState({ sel: { ...sel, [k]: sel[k] ? 0 : 1 } });
