@@ -138,6 +138,14 @@ a{color:#0E1116}
 @media (prefers-reduced-motion: reduce){.meg-track{animation:none}.meg-card .meg-ph,.meg-card .meg-go{transition:none}}
 .kp-card .kp-ph{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .kp-card:hover .kp-ph{transform:scale(1.03)}
+.kp-gate .kp-card:nth-child(n+4){filter:blur(9px);pointer-events:none;user-select:none;opacity:.85}
+@media (max-width:768px){.kp-gate .kp-card:nth-child(3){filter:blur(9px);pointer-events:none;user-select:none;opacity:.85}.kp-pick{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.kp-pop{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:8px;align-items:flex-start;width:min(360px,calc(100vw - 32px));padding:18px 20px 20px;background:#0E1116;color:#fff;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.kp-pop strong{font:900 20px/1.1 'Inter Tight',sans-serif;letter-spacing:-.02em;text-transform:uppercase}
+.kp-pop span{font-size:14px;line-height:1.45;color:#D6DAE0}
+.kp-pop a{margin-top:6px;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;background:#fff;color:#0E1116;text-decoration:none;font-weight:700;font-size:14px;border-radius:2px}
+.kp-pop-x{position:absolute;top:6px;right:8px;width:32px;height:32px;border:0;background:none;color:#fff;font-size:22px;cursor:pointer}
+
 .kp-chip{transition:background .15s,color .15s,border-color .15s}
 .kp-chip:hover{border-color:#0E1116}
 .kp-sw{transition:transform .15s}
@@ -482,6 +490,22 @@ aside[style*="position: sticky"]>div{padding:14px!important}
         <span style="font-size: 15px; color: #545B66">{{tx.pvis}}</span>
       </div>
 
+      <sc-if value="{{showBack}}" hint-placeholder-val="{{ false }}"><a href="{{backHref}}" style="display: inline-block; margin-bottom: 24px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #0E1116; text-decoration: none; font-weight: 600">{{backLabel}}</a></sc-if>
+      <sc-if value="{{showPicker}}" hint-placeholder-val="{{ false }}">
+        <h2 style="margin: 0 0 28px; font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: clamp(22px, 2vw, 28px); letter-spacing: -0.03em; text-transform: uppercase">{{pickTitle}}</h2>
+        <div class="kp-pick" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 16px">
+          <sc-for list="{{pickCards}}" as="b" hint-placeholder-count="3">
+            <a class="meg-card" href="{{b.href}}" aria-label="{{b.name}}" style="position: relative; overflow: hidden; aspect-ratio: 3 / 4; border-radius: 2px; background: #1B1F24; color: #FFFFFF; text-decoration: none; display: block">
+              <img class="meg-ph" src="{{b.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+              <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 17, 22, 0.05) 0%, rgba(14, 17, 22, 0.1) 45%, rgba(14, 17, 22, 0.72) 100%)"></span>
+              <span style="position: absolute; left: 0; right: 0; bottom: 0; height: 33%; display: flex; align-items: center; justify-content: center">
+                <img src="{{b.logo}}" alt="{{b.name}}" style="height: {{b.tv}}; max-width: 62%; width: auto; object-fit: contain; display: block">
+              </span>
+            </a>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{showFilters}}" hint-placeholder-val="{{ false }}">
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding: 0; margin-bottom: 32px">
         <div role="group" aria-label="Marques" class="m-chips" style="display: flex; flex-wrap: wrap; gap: 8px; width: 100%">
           <sc-for list="{{brandChips}}" as="bt" hint-placeholder-count="6">
@@ -499,8 +523,9 @@ aside[style*="position: sticky"]>div{padding:14px!important}
           </sc-for>
         </div>
       </div>
-
-      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 28px">
+      </sc-if>
+      <sc-if value="{{showGrid}}" hint-placeholder-val="{{ true }}">
+      <div class="{{gateCls}}" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 28px">
         <sc-for list="{{cards}}" as="m" hint-placeholder-count="8">
           <article class="kp-card" style="position: relative; display: flex; flex-direction: column; gap: 20px">
             <a href="{{m.href}}" onClick="{{m.go}}" aria-label="{{m.name}}" style="position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; background: #F2F3F4; border-radius: 2px">
@@ -512,6 +537,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
             <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px">
             <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
               <h3 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: 17.6px; letter-spacing: -0.03em; line-height: 1; text-transform: uppercase"><a href="{{m.href}}" onClick="{{m.go}}" style="color: inherit; text-decoration: none">{{m.name}}</a></h3>
+              <span style="{{m.tagStyle}}">Outlet</span>
               <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B727C">{{m.brand}} · {{m.type}}</span>
               <div style="{{m.priceStyle}}"><span style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 15px; color: #0E1116">{{m.priceLine}}</span><span style="font-size: 12px; color: #6B727C">{{m.priceSub}}</span></div>
               <span style="{{m.availStyle}}">{{m.avail}}</span>
@@ -530,6 +556,15 @@ aside[style*="position: sticky"]>div{padding:14px!important}
         <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 56px">
           <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B727C">{{shownLabel}}</span>
           <button type="button" onClick="{{showMore}}" style="min-height: 48px; padding: 0 36px; border: 1px solid #0E1116; border-radius: 2px; background: #FFFFFF; color: #0E1116; font-family: Inter, sans-serif; font-weight: 600; font-size: 14px; cursor: pointer">{{moreLabel}}</button>
+        </div>
+      </sc-if>
+      </sc-if>
+      <sc-if value="{{gateOpen}}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="{{gateTitle}}" class="kp-pop">
+          <button type="button" onClick="{{gateClose}}" aria-label="×" class="kp-pop-x">×</button>
+          <strong>{{gateTitle}}</strong>
+          <span>{{gateText}}</span>
+          <a href="Compte-Pro.dc.html">{{gateBtn}}</a>
         </div>
       </sc-if>
     </div>
@@ -559,7 +594,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
           <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B7BDC6">{{tx.k30}}</p>
           <address style="margin: 0; font-style: normal; font-size: 14px; line-height: 1.7; color: #FFFFFF">{{tx.k31}}<br>{{tx.k32}}<br>France<br><a class="meg-fl" href="mailto:info@marqueengros.com" style="color: #FFFFFF">info@marqueengros.com</a><br><a class="meg-fl" href="tel:+33768582114" style="color: #FFFFFF">+33 7 68 58 21 14</a></address>
         </div>
-        <nav aria-label="{{tx.k16}}"><h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A919B; margin: 0 0 18px; font-weight: 500">{{tx.k16}}</h3><ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 11px"><li><a class="meg-fl" href="Marque-PoloTeam.dc.html">{{tx.k38}}</a></li><li><a class="meg-fl" href="Marque-Blaggio.dc.html">{{tx.k37}}</a></li><li><a class="meg-fl" href="Marque-Redskins.dc.html">{{tx.k35}}</a></li><li><a class="meg-fl" href="Marque-Kaporal.dc.html">{{tx.k33}}</a></li><li><a class="meg-fl" href="Marque-Ellesse.dc.html">{{tx.k34}}</a></li></ul></nav>
+        <nav aria-label="{{tx.k16}}"><h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A919B; margin: 0 0 18px; font-weight: 500">{{tx.k16}}</h3><ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 11px"><li><a class="meg-fl" href="Marque-PoloTeam.dc.html">{{tx.k38}}</a></li><li><a class="meg-fl" href="Marque-Blaggio.dc.html">{{tx.k37}}</a></li><li><a class="meg-fl" href="Collection.dc.html?s=outlet">Outlet</a></li><li><a class="meg-fl" href="Marque-Kaporal.dc.html">{{tx.k33}}</a></li><li><a class="meg-fl" href="Marque-Ellesse.dc.html">{{tx.k34}}</a></li></ul></nav>
         <nav aria-label="{{tx.k39}}"><h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A919B; margin: 0 0 18px; font-weight: 500">{{tx.k39}}</h3><ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 11px"><li><a class="meg-fl" href="Collection.dc.html">{{tx.k40}}</a></li><li><a class="meg-fl" href="Collection.dc.html?s=hiver">{{tx.k12}}</a></li><li><a class="meg-fl" href="Collection.dc.html?s=ete">{{tx.k13}}</a></li><li><a class="meg-fl" href="Contact.dc.html">{{tx.k41}}</a></li></ul></nav>
         <nav aria-label="{{tx.k42}}"><h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A919B; margin: 0 0 18px; font-weight: 500">{{tx.k42}}</h3><ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 11px"><li><a class="meg-fl" href="Collection.dc.html?t=Blouson">{{tx.k43}}</a></li><li><a class="meg-fl" href="Collection.dc.html?t=Gilet">{{tx.k44}}</a></li><li><a class="meg-fl" href="Collection.dc.html?t=Veste">{{tx.k45}}</a></li><li><a class="meg-fl" href="Collection.dc.html?t=Sweat">{{tx.k46}}</a></li><li><a class="meg-fl" href="Collection.dc.html?t=Pull">{{tx.k47}}</a></li><li><a class="meg-fl" href="Collection.dc.html?t=Polo">{{tx.k48}}</a></li><li><a class="meg-fl" href="Collection.dc.html?t=T-shirt">{{tx.k50}}</a></li><li><a class="meg-fl" href="Collection.dc.html?t=Jogging">{{tx.fJ}}</a></li><li><a class="meg-fl" href="Collection.dc.html?t=Ensemble">{{tx.fEn}}</a></li><li><a class="meg-fl" href="Collection.dc.html?t=Pantalon">{{tx.fPa}}</a></li><li><a class="meg-fl" href="Collection.dc.html?t=Jean">{{tx.fJe}}</a></li><li><a class="meg-fl" href="Collection.dc.html?t=Bermuda">{{tx.fBe}}</a></li><li><a class="meg-fl" href="Collection.dc.html?t=Chemise">{{tx.fCh}}</a></li><li><a class="meg-fl" href="Collection.dc.html?t=Basket">{{tx.fB}}</a></li></ul></nav>
         <nav aria-label="{{tx.k51}}"><h3 style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A919B; margin: 0 0 18px; font-weight: 500">{{tx.k51}}</h3><ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 11px"><li><a class="meg-fl" href="Compte-Pro.dc.html">{{tx.k52}}</a></li><li><a class="meg-fl" href="Compte-Pro.dc.html">{{tx.k1}}</a></li><li><a class="meg-fl" href="Collection.dc.html">{{tx.k6}}</a></li><li><a class="meg-fl" href="CGV.dc.html">{{tx.k53}}</a></li><li><a class="meg-fl" href="Livraison.dc.html">{{tx.k54}}</a></li><li><a class="meg-fl" href="Contact.dc.html">{{tx.k55}}</a></li></ul></nav>
@@ -611,6 +646,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
         </sc-for>
       </div>
       <div class="m-links">
+        <a class="m-row" href="Collection.dc.html?s=outlet">Outlet<span>→</span></a>
         <a class="m-row" href="Contact.dc.html">{{tx.mbK}}<span>→</span></a>
         <a class="m-row m-cta" href="Compte-Pro.dc.html">{{tx.mbO}}<span>→</span></a>
       </div>
@@ -624,7 +660,7 @@ class Component extends DCLogic {
     super(props);
     this.state = { lang: 'fr', picked: [], menu: null, ftype: 'Tous', fcol: null, fbrand: null, hov: {}, cur: {}, season: 'tous' };
     try { if (window.MEGSEL) this.state.picked = window.MEGSEL.hydrate(this.state.picked); } catch (e) {}
-    try { const q = new URLSearchParams(location.search).get('s'); if (q === 'ete' || q === 'hiver') { this.state.season = q; } } catch (e) {}
+    try { const q = new URLSearchParams(location.search).get('s'); if (q === 'ete' || q === 'hiver' || q === 'outlet') { this.state.season = q; } } catch (e) {}
     try { const qb = new URLSearchParams(location.search).get('b'); if (qb) this.state.fbrand = qb; } catch (e) {}
     try { if (localStorage.getItem('meg-lang') === 'en') this.state.lang = 'en'; } catch (e) {}
     try { const qt = new URLSearchParams(location.search).get('t'); if (qt) this.state.ftype = qt; } catch (e) {}
@@ -649,7 +685,6 @@ class Component extends DCLogic {
     const logos = [
       { name: 'Polo Team', href: 'Marque-PoloTeam.dc.html', logo: B + 'c3e450ec0e93ee3b3c81f47e5e07bfe6', mh: '26px' },
       { name: 'Maison Blaggio', href: 'Marque-Blaggio.dc.html', logo: B + '695eac237aacbcf8ec05fc2b0c573d64', mh: '46px' },
-      { name: 'REDSKINS', href: 'Marque-Redskins.dc.html', logo: B + 'b69aa15cecf1983e600936b3c6699afe', mh: '44px' },
       { name: 'Kaporal', href: 'Marque-Kaporal.dc.html', logo: B + '360f583b507949507cd7fee3122f9801', mh: '26px' },
       { name: 'Ellesse', href: 'Marque-Ellesse.dc.html', logo: B + 'e8e733f213fdbc28647f30076fd8d461', mh: '40px' }
     ];
@@ -674,7 +709,7 @@ class Component extends DCLogic {
     const mk = (id, label, extra, hasMenu) => ({
       label: T(label) + (hasMenu ? ' ▾' : ''),
       expanded: hasMenu ? String(menu === id) : 'false',
-      open: (e) => { let mx = null; try { const r = e && e.currentTarget && e.currentTarget.getBoundingClientRect(); if (r) mx = Math.round(r.left); } catch (x) {} this.setState(hasMenu && id === 'marques' && mx !== null ? { menu: id, mx: mx } : { menu: hasMenu ? id : null }); },
+      open: (e) => { if (id === 'outlet') { try { location.href = 'Collection.dc.html?s=outlet'; } catch (x) {} return; } let mx = null; try { const r = e && e.currentTarget && e.currentTarget.getBoundingClientRect(); if (r) mx = Math.round(r.left); } catch (x) {} this.setState(hasMenu && id === 'marques' && mx !== null ? { menu: id, mx: mx } : { menu: hasMenu ? id : null }); },
       style: navBase + (menu === id ? 'border-bottom-color: #FFFFFF; ' : '') + extra
     });
     const nav = [
@@ -684,17 +719,17 @@ class Component extends DCLogic {
       mk('outlet', 'Outlet', 'font-weight: 900; color: ' + accent, false)
     ];
     const { picked, ftype, fcol, cur, hov } = this.state;
-    const season = this.state.season === 'ete' ? 'ete' : (this.state.season === 'hiver' ? 'hiver' : 'tous');
+    const season = this.state.season === 'ete' ? 'ete' : (this.state.season === 'hiver' ? 'hiver' : (this.state.season === 'outlet' ? 'outlet' : 'tous'));
     const fbrand = this.state.fbrand && BRANDS[this.state.fbrand] ? this.state.fbrand : null;
-    const inSeason = ALL_MODELS.filter((m) => season === 'tous' || m.season === 'all' || m.season === season);
+    const inSeason = ALL_MODELS.filter((m) => season === 'outlet' ? m.b === 'RD' : (m.b !== 'RD' && (season === 'tous' || m.season === 'all' || m.season === season)));
     const MODELS = inSeason.filter((m) => !fbrand || m.b === fbrand);
     const seasonChips = [['tous', T('Toutes saisons')], ['hiver', T('Hiver')], ['ete', T('Été 27')]].map((x) => ({
       label: x[1], pressed: String(season === x[0]),
-      pick: () => { const pool = ALL_MODELS.filter((m) => (x[0] === 'tous' || m.season === 'all' || m.season === x[0]) && (!fbrand || m.b === fbrand)); this.setState({ season: x[0], ftype: (ftype !== 'Tous' && !pool.some((m) => m.type === ftype)) ? 'Tous' : ftype, fcol: null, hov: {} }); },
+      pick: () => { const pool = ALL_MODELS.filter((m) => m.b !== 'RD' && (x[0] === 'tous' || m.season === 'all' || m.season === x[0]) && (!fbrand || m.b === fbrand)); this.setState({ season: x[0], fbrand: null, ftype: (ftype !== 'Tous' && !pool.some((m) => m.type === ftype)) ? 'Tous' : ftype, fcol: null, hov: {} }); },
       style: 'padding: 10px 18px; border-radius: 2px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0.01em; border: 1px solid ' + (season === x[0] ? accent : '#D3D6DA') + '; background: ' + (season === x[0] ? accent : '#FFFFFF') + '; color: ' + (season === x[0] ? '#FFFFFF' : '#0E1116') + ';'
     }));
-    const availTxt = season !== 'hiver' ? T('Collection Été 27') : '';
-    const availStyle = season !== 'hiver' ? "font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.04em; font-weight: 600; color: #B45309" : 'display: none';
+    const availTxt = season === 'ete' ? T('Collection Été 27') : '';
+    const availStyle = season === 'ete' ? "font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.04em; font-weight: 600; color: #B45309" : 'display: none';
     const swBase = 'flex: none; width: 22px; height: 22px; border-radius: 50%; padding: 0; cursor: pointer; box-sizing: border-box; ';
     const swStyle = (hex, on, sm) => (sm ? swBase.replace(/22px/g, '15px') : swBase) + 'background: ' + hex + '; border: 1px solid rgba(14,17,22,0.25); ' + (on ? 'box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px #0E1116;' : '');
     const tcount = {}; MODELS.forEach((m) => { tcount[m.type] = (tcount[m.type] || 0) + 1; });
@@ -711,7 +746,7 @@ class Component extends DCLogic {
       };
     });
     const bpool = inSeason.filter((m) => ftype === 'Tous' || m.type === ftype);
-    const brandChips = [{ code: null, label: T('Toutes les marques'), n: bpool.length }].concat(['PT', 'MB', 'RD', 'KP', 'EL'].map((c) => ({ code: c, label: BRANDS[c].n, n: bpool.filter((m) => m.b === c).length }))).map((b) => {
+    const brandChips = [{ code: null, label: T('Toutes les marques'), n: bpool.length }].concat(['PT', 'MB', 'KP', 'EL'].map((c) => ({ code: c, label: BRANDS[c].n, n: bpool.filter((m) => m.b === c).length }))).map((b) => {
       const on = fbrand === b.code; const off = b.code && b.n === 0;
       return {
         label: b.label + ' (' + b.n + ')', pressed: String(on),
@@ -746,7 +781,7 @@ class Component extends DCLogic {
       return { priceStyle: 'display: flex; flex-direction: column; gap: 3px; margin-top: 8px', priceLine: f(p[0]) + (en ? ' excl. VAT / ' : ' HT / ') + u, priceSub: n ? ((en ? 'Pack of ' : 'Pack de ') + n + ' · ' + f(p[0] * n)) : '' };
     };
     const sig = [season, fbrand || '', ftype, fcol || ''].join('|');
-    const limit = this.state.limSig === sig ? this.state.lim : 24;
+    const limit = (season === 'ete' && !(window.MEG && window.MEG.hasSession && window.MEG.hasSession())) ? 9 : (this.state.limSig === sig ? this.state.lim : 24);
     const visible = shown.slice(0, limit);
     const cards = visible.map((m) => {
       const ck = fcol && m.cols.some((c) => c.k === fcol) ? fcol : (cur[m.key] && m.cols.some((c) => c.k === cur[m.key]) ? cur[m.key] : defK(m));
@@ -755,7 +790,7 @@ class Component extends DCLogic {
       const ref = m.key + '-' + ck;
       const on = picked.includes(ref);
       return {
-        name: m.name, ...cardPrice(m.name, c.pcs, (m.b === 'EL' ? 'paire' : 'pièce')), brand: BRANDS[m.b].n, href: (m.b === 'EL' ? 'Fiche-Ellesse-' + m.ok + '.dc.html' : BRANDS[m.b].href), go: (e) => { if (BRANDS[m.b].href === '#') { try { e.preventDefault(); } catch (x) {} return; } try { localStorage.setItem('meg-season', season); localStorage.setItem(BRANDS[m.b].st, JSON.stringify({ mk: m.ok, ck: ck, t: Date.now() })); } catch (x) {} }, type: T(m.type), avail: m.season === 'ete' ? T('Collection Été 27') : '', availStyle: m.season === 'ete' ? "font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.04em; font-weight: 600; color: #B45309" : 'display: none', sub: m.sub,
+        tagStyle: m.b === 'RD' ? "display: inline-block; align-self: flex-start; padding: 3px 8px; background: " + accent + "; color: #FFFFFF; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 2px" : 'display: none', name: m.name, ...cardPrice(m.name, c.pcs, (m.b === 'EL' ? 'paire' : 'pièce')), brand: BRANDS[m.b].n, href: (m.b === 'EL' ? 'Fiche-Ellesse-' + m.ok + '.dc.html' : BRANDS[m.b].href), go: (e) => { if (BRANDS[m.b].href === '#') { try { e.preventDefault(); } catch (x) {} return; } try { localStorage.setItem('meg-season', season); localStorage.setItem(BRANDS[m.b].st, JSON.stringify({ mk: m.ok, ck: ck, t: Date.now() })); } catch (x) {} }, type: T(m.type), avail: m.season === 'ete' ? T('Collection Été 27') : '', availStyle: m.season === 'ete' ? "font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.04em; font-weight: 600; color: #B45309" : 'display: none', sub: m.sub,
         vnote: (m.pk && c.k !== m.pk) ? (en ? 'Photo: ' + m.cols.find((z) => z.k === m.pk).n + ' colourway' : 'Visuel : coloris ' + m.cols.find((z) => z.k === m.pk).n) : '',
         colCount: colN(m.cols.length),
         img: cs.img, colName: c.n, code: c.code,
@@ -774,6 +809,16 @@ class Component extends DCLogic {
         }))
       };
     });
+
+    const logoOf = (n) => logos.find((l) => l.name === n) || {};
+    const pickList = season === 'ete' ? [['PT', 'Polo Team'], ['MB', 'Maison Blaggio']] : [['PT', 'Polo Team'], ['MB', 'Maison Blaggio'], ['KP', 'Kaporal']];
+    const showPicker = (season === 'ete' || season === 'hiver') && !fbrand;
+    const showGrid = !showPicker;
+    const showFilters = showGrid && (season === 'tous');
+    const pickCards = showPicker ? pickList.map((x) => { const l = logoOf(x[1]); return { href: 'Collection.dc.html?s=' + season + '&b=' + x[0], name: x[1], img: l.img, logo: l.logo, tv: l.th || '60px' }; }) : [];
+    const loggedPro = !!(MGc && MGc.hasSession && MGc.hasSession());
+    const gate = showGrid && season === 'ete' && !loggedPro;
+    const gateOpen = gate && !this.state.gateOff;
     const SEL_BRAND = '';
     const findRef = (ref) => { let mm = null, cc = null; ALL_MODELS.forEach((x) => x.cols.forEach((y) => { if (x.key + '-' + y.k === ref) { mm = x; cc = y; } })); return mm ? { mm, cc } : null; };
     let selRows = picked.map((ref) => { const f = findRef(ref); return f && { key: ref, n: 1, pcs: f.cc.pcs || 12, img: f.cc.img, name: f.mm.name, brand: BRANDS[f.mm.b].n.toUpperCase(), colour: f.cc.n, rm: () => this.setState({ picked: picked.filter((z) => z !== ref) }) }; }).filter(Boolean);
@@ -796,11 +841,19 @@ class Component extends DCLogic {
       nlSubmit: (e) => { let v = ''; try { v = e.currentTarget.parentNode.querySelector('input').value.trim(); } catch (x) {} if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { this.setState({ nlErr: true }); return; } if (this.state.nlBusy) return; this.setState({ nlErr: false, nlBusy: true }); (window.MEGFORM ? window.MEGFORM.send('newsletter', { email: v, lang: en ? 'en' : 'fr', page: location.pathname }) : Promise.resolve({ ok: false })).then((r) => this.setState(r.ok ? { nlDone: true, nlBusy: false } : { nlErr: 'send', nlBusy: false })); },
       menuMarques: menu === 'marques', marquesPos: 'display: flex; flex-direction: column; align-items: flex-start; gap: 14px; width: max-content; margin-left: ' + ((this.state.mx || 480) + 10) + 'px', menuCollections: menu === 'collections', menuVetements: menu === 'vetements',
       seasonChips, brandChips, typeChips, colourChips, cards,
-      hasMore: shown.length > limit,
+      showPicker, showGrid, showFilters, pickCards, gateCls: gate ? 'kp-grid kp-gate' : 'kp-grid', gateOpen,
+      pickTitle: season === 'ete' ? (en ? 'Choose a brand — Summer 27' : 'Choisissez une marque — Été 27') : (en ? 'Choose a brand — Winter' : 'Choisissez une marque — Hiver'),
+      backLabel: en ? '← All brands' : '← Toutes les marques', backHref: 'Collection.dc.html?s=' + season,
+      showBack: (season === 'ete' || season === 'hiver') && !!fbrand,
+      gateTitle: en ? 'Open your trade account' : 'Ouvrez votre compte pro',
+      gateText: en ? 'Free and quick. Access every style, prices and packs.' : 'Gratuit et rapide. Accédez à tous les modèles, aux prix et aux packs.',
+      gateBtn: en ? 'Open my trade account' : 'Ouvrir mon compte pro',
+      gateClose: () => this.setState({ gateOff: true }),
+      hasMore: shown.length > limit && !gate,
       shownLabel: visible.length + (en ? ' of ' : ' sur ') + shown.length + (en ? ' styles' : ' modèles'),
       moreLabel: en ? 'Show more styles' : 'Afficher plus de modèles',
       showMore: () => this.setState({ limSig: sig, lim: limit + 24 }),
-      heroTitle: season === 'ete' ? T('Collection Été 27') : (season === 'hiver' ? T('Collection Hiver') : T('Catalogue')), heroSub: season === 'tous' ? T('Toutes les marques, Polo Team, Maison Blaggio, Redskins, Kaporal et Ellesse : tous les produits, vendus par packs aux professionnels.') : season === 'ete' ? T('Toutes les marques, Polo Team, Maison Blaggio, Redskins, Kaporal et Ellesse : la collection Printemps-Été 27, vendue par packs aux professionnels.') : T('Toutes les marques, Polo Team, Maison Blaggio, Redskins, Kaporal et Ellesse : la collection Automne-Hiver, vendue par packs aux professionnels.'), bcMid: T('Collections'),
+      heroTitle: season === 'outlet' ? 'Outlet' : season === 'ete' ? T('Collection Été 27') : (season === 'hiver' ? T('Collection Hiver') : T('Catalogue')), heroSub: season === 'tous' ? T('Toutes les marques, Polo Team, Maison Blaggio, Redskins, Kaporal et Ellesse : tous les produits, vendus par packs aux professionnels.') : season === 'ete' ? T('Toutes les marques, Polo Team, Maison Blaggio, Redskins, Kaporal et Ellesse : la collection Printemps-Été 27, vendue par packs aux professionnels.') : T('Toutes les marques, Polo Team, Maison Blaggio, Redskins, Kaporal et Ellesse : la collection Automne-Hiver, vendue par packs aux professionnels.'), bcMid: T('Collections'),
       hasColourFilter: !!fcol,
       resetColour: () => this.setState({ fcol: null }),
       countLabel: shown.length + (en ? (shown.length > 1 ? ' styles' : ' style') : (shown.length > 1 ? ' modèles' : ' modèle')),

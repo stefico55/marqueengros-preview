@@ -30,7 +30,7 @@ BR = {  # code: nom, slug, fiche, clé localStorage
     'EL': ('Ellesse', 'ellesse', 'Fiche-Ellesse.dc.html', 'ellesse'),
 }
 # Statut de Maison des Marques par marque (fourni par le client le 30/11/2026). Redskins : non précisé -> aucune mention.
-STATUS = {'KP': ('Distributeur licencié Kaporal', 'Licensed Kaporal distributor'), 'EL': ('Distributeur licencié Ellesse', 'Licensed Ellesse distributor'),
+STATUS = {'RD': ('Outlet', 'Outlet'), 'KP': ('Distributeur licencié Kaporal', 'Licensed Kaporal distributor'), 'EL': ('Distributeur licencié Ellesse', 'Licensed Ellesse distributor'),
           'MB': ('Marque Maison des Marques', 'A Maison des Marques brand'), 'PT': ('Marque Maison des Marques', 'A Maison des Marques brand')}
 # type: (slug FR, pluriel FR, singulier FR, slug EN, pluriel EN, singulier EN, genre)
 TY = OrderedDict([
