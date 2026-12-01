@@ -143,10 +143,10 @@ a{color:#0E1116}
 @keyframes kpIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
 .kp-pop{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:90;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;width:min(520px,calc(100vw - 32px));padding:48px 40px 40px;background:#D3201B;color:#fff;border-radius:6px;box-shadow:0 30px 90px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12) inset;animation:kpIn .35s ease-out}
 .kp-pop:before{content:"";width:44px;height:3px;background:#fff;opacity:.85;margin-bottom:6px}
-.kp-pop strong{font:900 clamp(28px,4vw,38px)/1 'Inter Tight',sans-serif;letter-spacing:-.03em;text-transform:uppercase}
+.kp-pop strong{font:900 clamp(28px,4vw,38px)/1.05 'Inter Tight',sans-serif;letter-spacing:-.02em;word-spacing:.12em;color:#fff;text-transform:uppercase}
 .kp-pop span{font-size:17px;line-height:1.5;color:#FFE3E1;max-width:380px}
-.kp-pop a{margin-top:12px;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 40px;background:#fff;color:#D3201B;text-decoration:none;font:800 15px 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.kp-pop a:hover{background:#0E1116;color:#fff}
+.kp-pop a{margin-top:12px;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 40px;background:#fff;color:#D3201B!important;text-decoration:none;font:800 15px 'Inter Tight',sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.kp-pop a:hover{background:#0E1116;color:#fff!important}
 .kp-pop-x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:none;color:#fff;font-size:28px;line-height:1;cursor:pointer}
 @media (max-width:768px){.kp-pop{padding:44px 24px 32px}.kp-pop a{width:100%}}
 
@@ -858,7 +858,7 @@ class Component extends DCLogic {
       shownLabel: visible.length + (en ? ' of ' : ' sur ') + shown.length + (en ? ' styles' : ' modèles'),
       moreLabel: en ? 'Show more styles' : 'Afficher plus de modèles',
       showMore: () => this.setState({ limSig: sig, lim: limit + 24 }),
-      heroTitle: season === 'outlet' ? 'Outlet' : season === 'ete' ? T('Collection Été 27') : (season === 'hiver' ? T('Collection Hiver') : T('Catalogue')), heroSub: season === 'tous' ? T('Toutes les marques, Polo Team, Maison Blaggio, Redskins, Kaporal et Ellesse : tous les produits, vendus par packs aux professionnels.') : season === 'ete' ? T('Toutes les marques, Polo Team, Maison Blaggio, Redskins, Kaporal et Ellesse : la collection Printemps-Été 27, vendue par packs aux professionnels.') : T('Toutes les marques, Polo Team, Maison Blaggio, Redskins, Kaporal et Ellesse : la collection Automne-Hiver, vendue par packs aux professionnels.'), bcMid: T('Collections'),
+      heroTitle: season === 'outlet' ? 'Outlet' : season === 'ete' ? T('Collection Été 27') : (season === 'hiver' ? T('Collection Hiver') : T('Catalogue')), heroSub: season === 'tous' ? T('Toutes les marques, Polo Team, Maison Blaggio, Kaporal et Ellesse : tous les produits, vendus par packs aux professionnels.') : season === 'ete' ? T('Toutes les marques, Polo Team, Maison Blaggio, Kaporal et Ellesse : la collection Printemps-Été 27, vendue par packs aux professionnels.') : T('Toutes les marques, Polo Team, Maison Blaggio, Kaporal et Ellesse : la collection Automne-Hiver, vendue par packs aux professionnels.'), bcMid: T('Collections'),
       hasColourFilter: !!fcol,
       resetColour: () => this.setState({ fcol: null }),
       countLabel: shown.length + (en ? (shown.length > 1 ? ' styles' : ' style') : (shown.length > 1 ? ' modèles' : ' modèle')),
