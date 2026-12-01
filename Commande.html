@@ -58,6 +58,11 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
 .pay small{display:block;color:#7A818B;font-size:12px;margin-top:2px}
 .ok{text-align:center;padding:30px 10px}
 .ok .tick{width:64px;height:64px;border-radius:50%;border:2px solid #2E9E4F;color:#2E9E4F;display:inline-flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:14px}
+.bar{display:flex;gap:10px;max-width:210mm;margin:0 auto 18px;padding:0 0}
+.bar .btn{margin-top:0;width:auto;flex:0 0 auto;padding:13px 22px}
+.bar .btn.red{margin-left:auto;flex:1 1 auto;max-width:320px}
+.btn.red{background:#D3201B;color:#fff}
+.btn.red:hover{background:#B81A16}
 .err{color:#C0392B;font-size:13.5px;margin-top:10px;text-align:center}
 
 /* ===== Bon de commande : feuille A4 portrait ===== */
@@ -105,6 +110,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
  .amt{grid-column:2;text-align:left;margin-top:-4px}
  .cli,.pay{grid-template-columns:1fr}
  .steps{font-size:10px}
+ .bar{flex-wrap:wrap;padding:0}.bar .btn{flex:1 1 40%;padding:13px 10px}.bar .btn.red{order:-1;flex:1 1 100%;max-width:none;margin-left:0}
  .top a.back .lg{display:none}.top{padding:12px 14px}.top a.back{font-size:12px;white-space:nowrap}.top img{height:28px}
  body.doc .wrap{padding:16px 0 60px}
  body.doc .steps,body.doc .noprint{margin-left:16px;margin-right:16px}
@@ -203,7 +209,12 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     orderNo = orderNo || mkNo();
     var test = !!(M.demo && M.demo());
     var chk = function (on, t) { return '<div class="chk ' + (on ? 'on' : 'off') + '"><i></i><span>' + t + '</span></div>'; };
-    var h = stepsHtml() + '<div class="pw"><div class="paper" id="paper">' + (test ? '<div class="wm">TEST</div>' : '') +
+    var h = stepsHtml() + '<div class="bar noprint">' +
+      '<button class="btn ghost" data-a="back">← Modifier</button>' +
+      '<button class="btn ghost" data-a="print">Imprimer / PDF</button>' +
+      '<button class="btn red" data-a="send"' + (sending ? ' disabled' : '') + '>' + (sending ? 'Envoi en cours…' : 'Valider ma commande') + '</button></div>' +
+      (error ? '<div class="err noprint" style="margin:-6px 0 14px">' + esc(error) + '</div>' : '') +
+      '<div class="pw"><div class="paper" id="paper">' + (test ? '<div class="wm">TEST</div>' : '') +
       '<div class="p-head"><div><img src="/assets/logo-marque-en-gros-blanc.svg" alt="Marque en Gros"><div class="p-seller">13 rue Spontini · 75116 Paris<br>+33 7 68 58 21 14 · info@marqueengros.com<br>Vente réservée aux professionnels</div></div>' +
       '<div class="p-doc"><div class="p-kicker">Bon de commande</div><div class="p-no">' + esc(orderNo) + '</div><div class="p-date">Émis le ' + today() + '</div></div></div>' +
       '<div class="p-rule"></div>' +
@@ -222,17 +233,12 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       '<div class="p-card"><h3>Expédition</h3><p>Disponibilités, frais de transport et délai confirmés par votre commercial à réception du bon.</p></div></div>' +
       '<div class="p-sign"><div>Bon pour accord · date, signature et cachet du client</div><div>Réservé à Marque en Gros · validation de la commande</div></div>' +
       '<div class="p-legal"><span>Marque en Gros · 13 rue Spontini · 75116 Paris<br>' + (test ? 'Document de démonstration : aucun engagement, tarifs et coordonnées fictifs.' : 'Vente aux professionnels uniquement.') + '</span><span style="text-align:right">' + esc(orderNo) + '<br>Page 1</span></div>' +
-      '</div></div>' +
-      '<div class="noprint" style="max-width:520px;margin:22px auto 0;padding:0 16px">' +
-      '<button class="btn" data-a="send"' + (sending ? ' disabled' : '') + '>' + (sending ? 'Envoi en cours…' : 'Valider et envoyer ma commande') + '</button>' +
-      '<button class="btn ghost" data-a="print">Imprimer / enregistrer en PDF</button>' +
-      '<button class="btn ghost" data-a="back">← Modifier mon panier</button>' +
-      (error ? '<div class="err">' + esc(error) + '</div>' : '') + '</div>';
+      '</div></div>';
     return h;
   }
 
   function viewDone() {
-    return stepsHtml() + '<div class="ok"><div class="tick">✓</div><h1>Commande bien reçue</h1><p class="sub">Bon de commande <b>' + esc(sent.no) + '</b> · ' + sent.packs + ' packs · ' + sent.pieces + ' pièces' + (sent.test ? '<br>Envoi marqué « TEST » : l\'équipe commerciale le voit sans le traiter.' : '<br>Un commercial vous confirme disponibilités et transport sous 1 jour ouvré.') + '</p>' +
+    return stepsHtml() + '<div class="ok"><div class="tick">✓</div><h1>Merci pour votre commande</h1><p class="sub" style="font-size:16px;color:#14171C">Votre commande va être traitée et vous recevrez un e-mail de confirmation pour le règlement.</p><p class="sub">Bon de commande <b>' + esc(sent.no) + '</b> · ' + sent.packs + ' packs · ' + sent.pieces + ' pièces' + (sent.test ? '<br>Envoi marqué « TEST » : l\'équipe commerciale le voit sans le traiter.' : '') + '</p>' +
       '<div style="max-width:420px;margin:0 auto"><button class="btn" data-a="print">Imprimer / enregistrer le bon de commande</button><a class="btn ghost" href="Collection.dc.html">Retour aux collections</a><button class="btn ghost" data-a="reset">Vider ma sélection</button></div></div>' +
       '<div style="display:none" class="print-only"></div>';
   }
