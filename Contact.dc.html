@@ -341,6 +341,78 @@ footer nav:nth-of-type(3) ul,footer nav:nth-of-type(4) ul{display:block!importan
 footer ul{gap:0!important}footer li{min-height:0!important;margin:0!important}footer .meg-fl{padding:5px 0!important;display:inline-block!important;min-height:0!important;line-height:1.2}
 }
 .m-row-sel{color:#fff!important}
+
+.ct-sec{padding:56px 0 96px}
+.ct-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:56px;align-items:start}
+.ct-info{display:flex;flex-direction:column;border-top:1px solid #0E1116}
+.ct-quick,.ct-where{display:contents}
+.ct-card{padding:20px 0;border-bottom:1px solid #ECEDEF;display:flex;flex-direction:column;gap:6px;color:#0E1116;text-decoration:none}
+.ct-l{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#545B66}
+.ct-big{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.02em}
+.ct-mid{font-size:16px;border-bottom:1px solid #C9CDD2;align-self:flex-start}
+.ct-cta{display:none}
+.ct-txt{font-size:16px;line-height:1.5}
+.ct-map{font-size:13px;color:#D3201B;text-decoration:underline;text-underline-offset:3px;align-self:flex-start;margin-top:2px}
+.ct-formcard{border:1px solid #E3E5E8;border-radius:2px;background:#fff}
+.ct-formhead{padding:24px 28px 20px;border-bottom:1px solid #ECEDEF}
+.ct-formhead h2{margin:0;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:22px;letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.ct-formhead p{margin:8px 0 0;font-size:14px;color:#6B727C}
+.ct-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;padding:28px}
+.ct-f{display:flex;flex-direction:column;gap:7px}
+.ct-s1{grid-column:span 1}.ct-s2{grid-column:span 2}
+.ct-f input,.ct-f select,.ct-f textarea{border:1px solid #C9CDD2;border-radius:2px;font:inherit;font-size:15px;color:#0E1116;background:#fff;box-sizing:border-box;width:100%}
+.ct-f input,.ct-f select{height:48px;padding:0 14px}
+.ct-f textarea{padding:12px 14px;resize:vertical;min-height:140px}
+.ct-f input:focus,.ct-f select:focus,.ct-f textarea:focus{outline:2px solid #0E1116;outline-offset:1px;border-color:#0E1116}
+.ct-more{display:none}
+.ct-act{grid-column:span 2;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ct-send{height:52px;padding:0 28px;background:#0E1116;color:#fff;border:0;border-radius:2px;font-weight:600;font-size:15px;cursor:pointer}
+.ct-note{font-size:13px;color:#6B727C}
+.ct-err{grid-column:span 2;margin:0;font-size:14px;color:#B01C09}.ct-err:empty{display:none}
+.ct-ok{padding:48px 28px;display:flex;flex-direction:column;gap:10px}
+.ct-ok b{font-family:'Inter Tight',sans-serif;font-size:22px;letter-spacing:-.02em;text-transform:uppercase}
+.ct-ok span{font-size:15px;line-height:1.6;color:#545B66}
+.ct-call2{display:none}
+@media (min-width:769px){.ct-form>*{order:0!important}}
+@media (max-width:768px){
+.ct-hero{padding:26px 0 24px!important}.ct-hero .meg-wrap{gap:10px!important}
+.ct-hero h1{font-size:32px!important}.ct-hero p{font-size:15px!important;line-height:1.5!important}
+.ct-sec{padding:18px 0 40px}
+.ct-grid{display:flex;flex-direction:column;gap:14px}
+.ct-info{display:contents;border:0}
+.ct-quick{display:flex;flex-direction:column;gap:10px;order:1;width:100%}
+.ct-card{display:flex!important;flex-direction:column!important}
+.ct-addr,.ct-sale{flex-direction:row!important}
+.ct-where{display:flex;flex-direction:column;gap:10px;order:3;width:100%}
+.ct-formcard{order:2;border-radius:14px;border-color:#E3E5E8;box-shadow:0 6px 24px rgba(14,17,22,.06)}
+.ct-card{border:1px solid #E3E5E8;border-radius:14px;padding:14px 16px;gap:4px;background:#fff}
+.ct-call{background:#0E1116;border-color:#0E1116;color:#fff}.ct-call .ct-l{color:#B7BDC6}
+.ct-mail{background:#F2F3F4}
+.ct-l{font-family:Inter,sans-serif;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none}
+.ct-big{font-size:24px;letter-spacing:-.01em;line-height:1.15;display:block}
+.ct-mid{font-size:17px;border:0;line-height:1.3;font-weight:700;display:block;align-self:flex-start}
+.ct-cta{display:flex;align-items:center;justify-content:center;margin-top:8px;height:44px;border-radius:10px;font-weight:700;font-size:15px}
+.ct-call .ct-cta{background:#D3201B;color:#fff}.ct-mail .ct-cta{background:#0E1116;color:#fff}
+.ct-addr,.ct-sale{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+.ct-addr .ct-l,.ct-sale .ct-l{flex:0 0 100%}
+.ct-txt{font-size:15px;flex:1}
+.ct-map{height:44px;display:inline-flex;align-items:center;padding:0 14px;border:1px solid #C9CDD2;border-radius:10px;text-decoration:none;color:#0E1116;font-weight:600;font-size:14px;margin:0;align-self:center}
+.ct-formhead{padding:18px 18px 14px}.ct-formhead h2{font-size:22px}
+.ct-form{display:flex;flex-direction:column;gap:14px;padding:18px}
+.ct-l.ct-l{font-size:14px}
+.ct-f .ct-l{color:#0E1116}
+.ct-f input,.ct-f select,.ct-f textarea{font-size:16px!important;border-radius:10px;border-color:#C9CDD2}
+.ct-f input,.ct-f select{height:54px;padding:0 14px}
+.ct-f textarea{min-height:120px}
+.ct-o{display:none}
+.ct-form.on .ct-o{display:flex}
+.ct-more{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border:1px dashed #9AA0A8;border-radius:10px;background:#F7F8F9;color:#0E1116;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.ct-act{flex-direction:column;align-items:stretch;gap:10px}
+.ct-send{height:58px;border-radius:12px;background:#D3201B;font-size:17px;font-weight:700;width:100%}
+.ct-note{text-align:center;font-size:13px}
+.ct-ok{padding:32px 18px;gap:12px}
+.ct-call2{display:flex;align-items:center;justify-content:center;height:54px;border-radius:12px;background:#0E1116;color:#fff;text-decoration:none;font-weight:700;margin-top:6px}
+}
 </style>
 </helmet>
 <div style="font-family: Inter, sans-serif; color: #0E1116; background: #FFFFFF; min-height: 100vh">
@@ -478,11 +550,11 @@ footer ul{gap:0!important}footer li{min-height:0!important;margin:0!important}fo
 
 <main id="contenu" style="display: contents">
   <div class="m-bc meg-wrap" style="padding-top: 14px; padding-bottom: 14px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #8A9099; display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
-    <a class="meg-link" href="Main.dc.html" style="color: #8A9099; text-decoration: none">{{tx.k15}}</a><span>/</span><span style="color: #545B66">{{tx.k16}}</span>
+    <a class="meg-link" href="Main.dc.html" style="color: #8A9099; text-decoration: none">{{tx.k15}}</a><span>/</span><span style="color: #545B66">{{cx.bc}}</span>
   </div>
 
 
-  <section aria-labelledby="ct-h" style="background: #F2F3F4; border-bottom: 1px solid #E3E5E8; padding: 56px 0 52px">
+  <section class="ct-hero" aria-labelledby="ct-h" style="background: #F2F3F4; border-bottom: 1px solid #E3E5E8; padding: 56px 0 52px">
     <div class="meg-wrap" style="display: flex; flex-direction: column; gap: 18px">
       <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B727C">{{cx.eyebrow}}</span>
       <h1 id="ct-h" style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: clamp(36px, 4vw, 56px); line-height: 0.96; letter-spacing: -0.045em; text-transform: uppercase">{{cx.h1a}}<br>{{cx.h1b}}</h1>
@@ -490,35 +562,40 @@ footer ul{gap:0!important}footer li{min-height:0!important;margin:0!important}fo
     </div>
   </section>
 
-  <section aria-label="{{cx.eyebrow}}" style="padding: 56px 0 96px">
-    <div class="meg-wrap" style="display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 56px; align-items: start">
-      <div style="display: flex; flex-direction: column; border-top: 1px solid #0E1116">
-        <div style="padding: 20px 0; border-bottom: 1px solid #ECEDEF; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #545B66">{{cx.phoneL}}</span><a class="meg-fl" href="tel:+33768582114" style="font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em; color: #0E1116; text-decoration: none">+33 7 68 58 21 14</a></div>
-        <div style="padding: 20px 0; border-bottom: 1px solid #ECEDEF; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #545B66">{{cx.mailL}}</span><a class="meg-fl" href="mailto:info@marqueengros.com" style="font-size: 16px; color: #0E1116; text-decoration: none; border-bottom: 1px solid #0E1116; align-self: flex-start">info@marqueengros.com</a></div>
-        <div id="showroom" style="padding: 20px 0; border-bottom: 1px solid #ECEDEF; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #545B66">{{cx.addrL}}</span><span style="font-size: 16px; line-height: 1.5"><b>Showroom</b><br>{{tx.k220}}<br>{{tx.k221}}</span></div>
-        <div style="padding: 20px 0; border-bottom: 1px solid #ECEDEF; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #545B66">{{cx.saleL}}</span><span style="font-size: 16px; line-height: 1.5"><b>{{tx.k0}}</b><br>{{tx.k0b}}</span></div>
+  <section aria-label="{{cx.eyebrow}}" class="ct-sec">
+    <div class="meg-wrap ct-grid">
+      <div class="ct-info">
+        <div class="ct-quick">
+          <a class="ct-card ct-call" href="tel:+33768582114"><span class="ct-l">{{cx.phoneL}}</span><span class="ct-big">+33 7 68 58 21 14</span><span class="ct-cta">{{cx.callCta}}</span></a>
+          <a class="ct-card ct-mail" href="mailto:info@marqueengros.com"><span class="ct-l">{{cx.mailL}}</span><span class="ct-mid">info@marqueengros.com</span><span class="ct-cta">{{cx.mailCta}}</span></a>
+        </div>
+        <div class="ct-where">
+          <div id="showroom" class="ct-card ct-addr"><span class="ct-l">{{cx.addrL}}</span><span class="ct-txt"><b>Showroom</b><br>{{tx.k220}}<br>{{tx.k221}}</span><a class="ct-map" href="https://www.google.com/maps/search/?api=1&amp;query=13+rue+Spontini+75116+Paris" target="_blank" rel="noopener">{{cx.mapCta}}</a></div>
+          <div class="ct-card ct-sale"><span class="ct-l">{{cx.saleL}}</span><span class="ct-txt"><b>{{tx.k0}}</b><br>{{tx.k0b}}</span></div>
+        </div>
       </div>
 
-      <div style="border: 1px solid #E3E5E8; border-radius: 2px; background: #FFFFFF">
-        <div style="padding: 24px 28px 20px; border-bottom: 1px solid #ECEDEF"><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; text-transform: uppercase; line-height: 1">{{cx.formT}}</h2></div>
+      <div class="ct-formcard">
+        <div class="ct-formhead"><h2>{{cx.formT}}</h2><p>{{cx.formSub}}</p></div>
         <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
-          <form onSubmit="{{submitC}}" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; padding: 28px">
-            <label style="grid-column: span 1; display: flex; flex-direction: column; gap: 7px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #545B66">{{cx.name}}</span><input type="text" name="name" style="height: 48px; padding: 0 14px; border: 1px solid #C9CDD2; border-radius: 2px; font: inherit; font-size: 15px; color: #0E1116; background: #FFFFFF"></label>
-            <label style="grid-column: span 1; display: flex; flex-direction: column; gap: 7px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #545B66">{{cx.company}}</span><input type="text" name="company" style="height: 48px; padding: 0 14px; border: 1px solid #C9CDD2; border-radius: 2px; font: inherit; font-size: 15px; color: #0E1116; background: #FFFFFF"></label>
-            <label style="grid-column: span 1; display: flex; flex-direction: column; gap: 7px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #545B66">{{cx.email}}</span><input type="email" name="email" style="height: 48px; padding: 0 14px; border: 1px solid #C9CDD2; border-radius: 2px; font: inherit; font-size: 15px; color: #0E1116; background: #FFFFFF"></label>
-            <label style="grid-column: span 1; display: flex; flex-direction: column; gap: 7px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #545B66">{{cx.phone}}</span><input type="tel" name="phone" style="height: 48px; padding: 0 14px; border: 1px solid #C9CDD2; border-radius: 2px; font: inherit; font-size: 15px; color: #0E1116; background: #FFFFFF"></label>
-            <label style="grid-column: span 1; display: flex; flex-direction: column; gap: 7px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #545B66">{{cx.siret}}</span><input type="text" name="siret" placeholder="{{cx.siretP}}" style="height: 48px; padding: 0 14px; border: 1px solid #C9CDD2; border-radius: 2px; font: inherit; font-size: 15px; color: #0E1116; background: #FFFFFF"></label>
-            <label style="grid-column: span 1; display: flex; flex-direction: column; gap: 7px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #545B66">{{cx.tva}}</span><input type="text" name="tva" placeholder="{{cx.tvaP}}" style="height: 48px; padding: 0 14px; border: 1px solid #C9CDD2; border-radius: 2px; font: inherit; font-size: 15px; color: #0E1116; background: #FFFFFF"></label>
-            <label style="grid-column: span 2; display: flex; flex-direction: column; gap: 7px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #545B66">{{cx.actT}}</span><select name="activity" style="height: 48px; padding: 0 14px; border: 1px solid #C9CDD2; border-radius: 2px; font: inherit; font-size: 15px; color: #0E1116; background: #FFFFFF"><option value="">{{cx.actP}}</option><sc-for list="{{acts}}" as="a" hint-placeholder-count="3"><option value="{{a}}">{{a}}</option></sc-for></select></label>
-            <label style="grid-column: span 2; display: flex; flex-direction: column; gap: 7px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #545B66">{{cx.subject}}</span><input type="text" name="subject" style="height: 48px; padding: 0 14px; border: 1px solid #C9CDD2; border-radius: 2px; font: inherit; font-size: 15px; color: #0E1116; background: #FFFFFF"></label>
-            <label style="grid-column: span 2; display: flex; flex-direction: column; gap: 7px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #545B66">{{cx.message}}</span><textarea name="message" rows="6" style="padding: 12px 14px; border: 1px solid #C9CDD2; border-radius: 2px; font: inherit; font-size: 15px; color: #0E1116; resize: vertical"></textarea></label>
-            <div style="grid-column: span 2; display: flex; align-items: center; gap: 16px; flex-wrap: wrap"><button type="submit" style="height: 52px; padding: 0 28px; background: #0E1116; color: #FFFFFF; border: 0; border-radius: 2px; font-weight: 600; font-size: 15px; cursor: pointer">{{cx.send}}</button><span style="font-size: 13px; color: #6B727C">{{cx.note}}</span></div>
+          <form class="ct-form {{moreCls}}" onSubmit="{{submitC}}" novalidate>
+            <label class="ct-f ct-s1" style="order:1"><span class="ct-l">{{cx.name}}</span><input type="text" name="name" autocomplete="name" enterkeyhint="next"></label>
+            <label class="ct-f ct-s1 ct-o" style="order:5"><span class="ct-l">{{cx.company}}</span><input type="text" name="company" autocomplete="organization" enterkeyhint="next"></label>
+            <label class="ct-f ct-s1" style="order:2"><span class="ct-l">{{cx.email}}</span><input type="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="{{cx.emailP}}"></label>
+            <label class="ct-f ct-s1 ct-o" style="order:6"><span class="ct-l">{{cx.phone}}</span><input type="tel" name="phone" inputmode="tel" autocomplete="tel" enterkeyhint="next"></label>
+            <label class="ct-f ct-s1 ct-o" style="order:8"><span class="ct-l">{{cx.siret}}</span><input type="text" name="siret" inputmode="numeric" autocomplete="off" placeholder="{{cx.siretP}}"></label>
+            <label class="ct-f ct-s1 ct-o" style="order:9"><span class="ct-l">{{cx.tva}}</span><input type="text" name="tva" autocapitalize="characters" autocomplete="off" placeholder="{{cx.tvaP}}"></label>
+            <label class="ct-f ct-s2 ct-o" style="order:7"><span class="ct-l">{{cx.actT}}</span><select name="activity" autocomplete="off"><option value="">{{cx.actP}}</option><sc-for list="{{acts}}" as="a" hint-placeholder-count="3"><option value="{{a}}">{{a}}</option></sc-for></select></label>
+            <label class="ct-f ct-s2 ct-o" style="order:10"><span class="ct-l">{{cx.subject}}</span><input type="text" name="subject" autocomplete="off" enterkeyhint="next"></label>
+            <label class="ct-f ct-s2" style="order:3"><span class="ct-l">{{cx.message}}</span><textarea name="message" rows="5" placeholder="{{cx.messageP}}"></textarea></label>
+            <button type="button" class="ct-more" style="order:4" onClick="{{toggleMore}}" aria-expanded="{{moreExp}}">{{moreLbl}}</button>
+            <div class="ct-act" style="order:11"><button type="submit" class="ct-send">{{cx.send}}</button><span class="ct-note">{{cx.note}}</span></div>
             <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
-            <p role="alert" style="grid-column: span 2; margin: 0; font-size: 14px; color: #B01C09">{{formErr}}</p>
+            <p role="alert" class="ct-err" style="order:12">{{formErr}}</p>
           </form>
         </sc-if>
         <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
-          <div style="padding: 48px 28px; display: flex; flex-direction: column; gap: 10px"><b style="font-family: 'Inter Tight', sans-serif; font-size: 22px; letter-spacing: -0.02em; text-transform: uppercase">{{cx.thanksT}}</b><span style="font-size: 15px; line-height: 1.6; color: #545B66">{{cx.thanks}}</span></div>
+          <div class="ct-ok"><b>{{cx.thanksT}}</b><span>{{cx.thanks}}</span><a class="ct-call2" href="tel:+33768582114">{{cx.thanksCall}}</a></div>
         </sc-if>
       </div>
     </div>
@@ -619,6 +696,7 @@ class Component extends DCLogic {
     const setLang = (l) => { this.setState({ lang: l }); try { localStorage.setItem('meg-lang', l); } catch (e) {} };
     const tgl = (on) => 'background: none; border: 0; padding: 0; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; ' + (on ? 'font-weight: 700; text-decoration: underline; text-underline-offset: 4px' : 'opacity: 0.7');
     const cx = {siret: "SIRET", siretP: T("14 chiffres"), tva: T("N° de TVA intracommunautaire"), tvaP: T("FR 00 000000000"), actT: T("Type d’activité"), actP: T("Sélectionnez votre activité"), mailL: T("E-mail"), eyebrow: T("Contact"), h1a: T("Parlons de"), h1b: T("votre commande"), intro: T("Une question sur un article, un tarif ou une livraison à l’export ? Écrivez-nous ou appelez-nous : un commercial vous répond."), phoneL: T("Service client"), addrL: T("Adresse"), saleL: T("Vente"), formT: T("Écrivez-nous"), name: T("Nom et prénom"), company: T("Société"), email: T("E-mail professionnel"), phone: T("Téléphone"), subject: T("Objet"), message: T("Message"), send: T("Envoyer ma demande"), note: T("Réservé aux professionnels."), thanksT: T("Message envoyé"), thanks: T("Merci, votre demande est bien enregistrée. Un commercial vous recontacte.")};
+    Object.assign(cx, en ? {bc:'Contact', phoneL:'Call us', mailL:'E-mail', callCta:'Call now', mailCta:'Send an e-mail', mapCta:'Directions', addrL:'Showroom', saleL:'Trade only', formT:'Send us your request', formSub:'Prices, availability, delivery or export: tell us what you need.', emailP:'name@company.com', messageP:'Brands, items, quantities, delivery…', more:'Add my company details (optional)', less:'Hide company details', note:'A dedicated sales rep replies on business days. Trade professionals only.', thanksT:'Request received', thanks:'Thank you. A sales rep will get back to you shortly by e-mail or phone.', thanksCall:'Call +33 7 68 58 21 14', intro:'Prices, availability, delivery in France or export: a dedicated sales rep answers you.', h1a:'Let’s talk about', h1b:'your order', name:'Full name', company:'Company', email:'Business e-mail', phone:'Phone', subject:'Subject', message:'Your message'} : {bc:'Contact', phoneL:'Appelez-nous', mailL:'Écrivez-nous', callCta:'Appeler maintenant', mailCta:'Envoyer un e-mail', mapCta:'Itinéraire', addrL:'Showroom', saleL:'Vente', formT:'Envoyez-nous votre demande', formSub:'Tarifs, disponibilités, livraison ou export : dites-nous ce dont vous avez besoin.', emailP:'prenom@societe.fr', messageP:'Marques, articles, quantités, livraison…', more:'Ajouter ma société, SIRET… (facultatif)', less:'Masquer les infos société', note:'Un commercial dédié vous répond en jours ouvrés. Réservé aux professionnels.', thanksT:'Demande bien reçue', thanks:'Merci. Un commercial vous recontacte très vite par e-mail ou par téléphone.', thanksCall:'Appeler le +33 7 68 58 21 14', intro:'Tarifs, disponibilités, livraison en France ou à l’export : un commercial dédié vous répond.', h1a:'Parlons de', h1b:'votre commande', name:'Nom et prénom', company:'Société', email:'E-mail professionnel', phone:'Téléphone', subject:'Objet de la demande', message:'Votre message'});
     const tx = { fKp: T("Kaporal"), fMb: T("Maison Blaggio"), fJ: T("Joggings"), fPa: T("Pantalons"), fJe: T("Jeans"), fBe: T("Bermudas"), fCh: T("Chemises"), fEn: T("Ensembles"), fPo: T("Polaires"), fB: T("Sneakers"), mbNav: T("Navigation"), mbH: T("Accueil"), mbC: T("Catalogue"), mbS: T("Ma sélection"), mbA: T("Compte pro"), mbMenu: T("Menu"), mbX: T("Fermer"), mbB: T("Marques"), mbV: T("Vêtements"), mbK: T("Contact"), mbL: T("Langue"), mbO: T("Ouvrir un compte pro"), mbCurH: "false", mbCurC: (this.state.menu === "m" || false) ? "page" : "false", mbCurS: this.state.menu === "selection" ? "page" : "false", mbCurA: "false", fol: T("Suivez-nous"), nlT: T("Newsletter"), nlP: T("Recevez les nouveautés et arrivages en avant-première."), nlPh: T("Votre e-mail professionnel"), nlB: T("S’inscrire"), nlOk: T("Merci, votre inscription est enregistrée."), k0: T("Vente réservée aux professionnels"), k0b: T("France et export"), k1: T("Connexion"), k2: T("FR"), k3: T("EN"), k4: T("Marque en Gros"), k5: T("Ouvrir mon compte pro"), k6: T("Ma sélection"), k7: T("Votre sélection est vide."), k8: T("Ajoutez des packs depuis le catalogue, un commercial vous rappellera pour finaliser."), k9: T("Un commercial vous rappelle pour finaliser votre sélection."), k10: T("Toutes les marques →"), k11: T("Nouvelles collections"), k12: T("Hiver"), k13: T("Été 27"), k14: T("Disponible immédiatement"), k15: T("Accueil"), k16: T("Ouverture de compte pro"), k17: T("Espace pro · Réservé aux professionnels"), k18: T("Ouvrez votre"), k19: T("compte pro."), k20: T("Accédez aux tarifs grossiste et composez votre sélection par packs. Remplissez ce dossier une seule fois : nous validons votre compte sous 48 h ouvrées et un commercial vous rappelle."), k21: T("Votre dossier"), k22: T("Société, contact, justificatifs."), k23: T("Validation"), k24: T("Contrôle sous 48 h ouvrées."), k25: T("Accès aux tarifs"), k26: T("Sélection, puis rappel commercial."), k27: T("Votre entreprise"), k28: T("Les informations légales de votre société, telles qu’elles figurent sur votre Kbis."), k29: T("Raison sociale"), k30: T("Enseigne / nom commercial"), k31: T("Forme juridique"), k32: T("Sélectionner"), k33: T("SAS"), k34: T("SASU"), k35: T("SARL"), k36: T("EURL"), k37: T("SA"), k38: T("SNC"), k39: T("EI / micro-entreprise"), k40: T("Association"), k41: T("Société étrangère"), k42: T("Autre"), k43: T("SIRET"), k44: T("N° de TVA intracommunautaire"), k45: T("Code NAF / APE"), k46: T("Date de création"), k47: T("Site web"), k48: T("Instagram / réseaux sociaux"), k49: T("Effectif"), k50: T("250 et plus"), k51: T("Chiffre d’affaires annuel"), k52: T("Moins de 100 000 €"), k53: T("Plus de 10 M€"), k54: T("Type d’activité"), k55: T("Plusieurs choix possibles."), k56: T("Nombre de points de vente"), k57: T("Ancienneté de l’activité"), k58: T("Moins d’un an"), k59: T("1 à 3 ans"), k60: T("3 à 10 ans"), k61: T("Plus de 10 ans"), k62: T("Adresses & livraison"), k63: T("Facturation, livraison et, si besoin, informations export."), k64: T("Adresse de facturation"), k65: T("Complément d’adresse"), k66: T("Code postal"), k67: T("Ville"), k68: T("Pays"), k69: T("Sélectionner un pays"), k70: T("France"), k71: T("Belgique"), k72: T("Luxembourg"), k73: T("Suisse"), k74: T("Allemagne"), k75: T("Espagne"), k76: T("Italie"), k77: T("Portugal"), k78: T("Pays-Bas"), k79: T("Royaume-Uni"), k80: T("Irlande"), k81: T("Pologne"), k82: T("Roumanie"), k83: T("Grèce"), k84: T("Maroc"), k85: T("Algérie"), k86: T("Tunisie"), k87: T("Sénégal"), k88: T("Côte d’Ivoire"), k89: T("Cameroun"), k90: T("Liban"), k91: T("Émirats arabes unis"), k92: T("Turquie"), k93: T("Canada"), k94: T("États-Unis"), k95: T("Autre pays"), k96: T("Zone de livraison principale"), k97: T("Détermine les informations demandées ci-dessous (TVA, douane)."), k98: T("Nom du destinataire / entrepôt"), k99: T("Adresse de livraison"), k100: T("Complément"), k101: T("Téléphone sur place"), k102: T("Horaires de réception"), k103: T("Informations export"), k104: T("N° EORI"), k105: T("Incoterm souhaité"), k106: T("EXW — départ usine"), k107: T("FCA — transporteur désigné"), k108: T("DAP — rendu lieu de destination"), k109: T("DDP — rendu droits acquittés"), k110: T("Transitaire / transporteur"), k111: T("Contact principal"), k112: T("La personne qui passera les commandes et que notre commercial rappellera."), k113: T("Civilité"), k114: T("Madame"), k115: T("Monsieur"), k116: T("Non précisé"), k117: T("Fonction"), k118: T("Prénom"), k119: T("Nom"), k120: T("E-mail professionnel"), k121: T("Téléphone fixe"), k122: T("Mobile"), k123: T("Langue de contact"), k124: T("Meilleur moment pour vous rappeler"), k125: T("Peu importe"), k126: T("Matin (9h – 12h)"), k127: T("Après-midi (14h – 18h)"), k128: T("Canal de contact préféré"), k129: T("Pour les échanges de suivi."), k130: T("Contact comptabilité"), k131: T("Facturation, relances et paiements. Laissez vide si identique au contact principal."), k132: T("Prénom et nom"), k133: T("E-mail de facturation"), k134: T("Téléphone"), k135: T("Contact livraison / réception"), k136: T("Vos besoins d’achat"), k137: T("Pour préparer une première sélection adaptée à votre clientèle."), k138: T("Marques qui vous intéressent"), k139: T("Catégories recherchées"), k140: T("Budget d’achat annuel estimé"), k141: T("Moins de 10 000 €"), k142: T("Plus de 300 000 €"), k143: T("Fréquence d’achat"), k144: T("Ponctuelle"), k145: T("Une fois par saison"), k146: T("Mensuelle"), k147: T("Hebdomadaire"), k148: T("Première commande souhaitée"), k149: T("Dès que possible"), k150: T("Dans le mois"), k151: T("Pour la prochaine saison"), k152: T("Je découvre pour le moment"), k153: T("Clientèle principale"), k154: T("Homme 18-30 ans"), k155: T("Homme 30-50 ans"), k156: T("Homme 50 ans et plus"), k157: T("Mixte"), k158: T("Professionnels / corporate"), k159: T("Pays de revente"), k160: T("Si vous revendez hors de France."), k161: T("Précisions sur votre projet"), k162: T("Conditions de règlement souhaitées"), k163: T("Aucun paiement en ligne : la validation et les conditions sont fixées avec votre commercial."), k164: T("Mode de règlement souhaité"), k165: T("Délai de paiement souhaité"), k166: T("À la commande"), k167: T("À réception"), k168: T("30 jours"), k169: T("45 jours"), k170: T("60 jours"), k171: T("Encours demandé"), k172: T("Aucun (paiement avant expédition)"), k173: T("Jusqu’à 5 000 €"), k174: T("Plus de 50 000 €"), k175: T("Banque (facultatif)"), k176: T("Documents justificatifs"), k177: T("Obligatoires pour valider votre statut de professionnel. PDF, JPG ou PNG, 5 Mo maximum."), k178: T("Extrait Kbis"), k179: T("De moins de 3 mois (ou équivalent hors France)"), k180: T("Pièce d’identité du dirigeant"), k181: T("Recto/verso, en cours de validité"), k182: T("Attestation de TVA / justificatif fiscal"), k183: T("Pour les sociétés hors France"), k184: T("RIB"), k185: T("Facultatif, utile pour accélérer les premières conditions"), k186: T("Photos de la boutique ou capture du site"), k187: T("Facultatif, aide notre commercial à cibler la sélection"), k188: T("Autre document"), k189: T("Carte de revendeur, licence, statuts…"), k190: T("Pour finir"), k191: T("Quelques informations complémentaires et vos consentements."), k192: T("Comment nous avez-vous connus ?"), k193: T("Recommandation"), k194: T("Salon professionnel"), k195: T("Recherche sur internet"), k196: T("Réseaux sociaux"), k197: T("Un commercial"), k198: T("Nom de la personne qui vous recommande"), k199: T("Envoyer ma demande d’ouverture de compte"), k200: T("Les champs marqués"), k201: T("sont obligatoires. Aucun paiement n’est demandé à cette étape."), k202: T("Demande bien reçue"), k203: T("Merci. Nous contrôlons votre dossier sous 48 h ouvrées. Vous recevez ensuite vos accès par e-mail, et un commercial vous rappelle pour préparer votre première sélection."), k204: T("Ce que vous obtenez"), k205: T("• Les tarifs grossiste de toutes nos marques"), k206: T("• Une sélection par packs, enregistrée dans votre compte"), k207: T("• Un commercial dédié qui vous rappelle"), k208: T("• Livraison en France et à l’export"), k209: T("Une question ?"), k210: T("Notre équipe vous répond du lundi au vendredi."), k211: T("13 rue Spontini, 75116 Paris"), k212: T("Vos données servent uniquement à l’étude de votre dossier et à la relation commerciale. Vous pouvez les modifier ou les supprimer à tout moment."), k213: T("Vente par packs"), k214: T("Prix grossiste, réservés aux professionnels"), k215: T("France & export"), k216: T("Livraison en France et à l’international"), k217: T("Un commercial dédié"), k218: T("Vous composez, nous vous rappelons"), k219: T("Grossiste de vêtements et sneakers de marque pour homme. Réservé aux professionnels."), k220: T("13 rue Spontini"), k221: T("75116 Paris"), k222: T("Marques"), k223: T("Kaporal"), k224: T("Ellesse"), k225: T("REDSKINS"), k227: T("Maison Blaggio"), k228: T("Polo Team"), k229: T("Collections"), k230: T("Nouveautés"), k231: T("Outlet"), k232: T("Vêtements"), k233: T("Blousons & vestes"), k234: T("Gilets"), k235: T("Vestes"), k236: T("Sweats"), k237: T("Pulls"), k238: T("Polos"), k239: T("Sneakers"), k240: T("T-shirts"), k241: T("Espace pro"), k242: T("Ouvrir un compte pro"), k243: T("Conditions de vente"), k244: T("Livraison & export"), k245: T("Contact"), k246: T("© 2026 Marque en Gros. Tous droits réservés."), k247: T("Mentions légales"), k248: T("CGV"), k249: T("Confidentialité"), k250: T("Cookies"), k251: T("Navigation principale"), k252: T("Rechercher"), k253: T("Retirer de ma sélection"), k254: T("Formulaire d’ouverture de compte"), k255: T("Ex. : Boutique Martin SAS"), k256: T("Ex. : Martin Sport"), k257: T("14 chiffres"), k258: T("FR 00 000000000"), k259: T("Ex. : 4771Z"), k260: T("https://"), k261: T("@votre_boutique"), k262: T("Ex. : 3"), k263: T("Numéro et rue"), k264: T("Bâtiment, étage, BP…"), k265: T("Ex. : lun-ven 9h-17h"), k266: T("Ex. : FR12345678901234"), k267: T("Nom et contact"), k268: T("Ex. : Gérant, Acheteur"), k269: T("prenom@societe.com"), k270: T("Ex. : Comptable"), k271: T("compta@societe.com"), k272: T("Nom du responsable réception"), k273: T("Ex. : France, Maroc"), k274: T("Collections, volumes, contraintes de livraison, marques que vous ne trouvez pas…"), k275: T("Nom de votre banque"), k276: T("Si applicable"), k277: T("Informations"), k278: T("Prix visibles après connexion pro"), k279: T("vendu par pack complet"), pvis: T("Prix visibles après connexion pro"), sold: T("vendu par pack complet") };
     const B = '/_blob/';
     const accent = this.props.accent ?? '#D3201B';
@@ -675,7 +753,7 @@ class Component extends DCLogic {
     const favList = FV ? FV.list() : [];
     const favItems = favList.map((f) => ({ img: f.img, brand: f.brand, name: f.name, detail: f.colour || '', href: f.href, go: () => { try { if (f.st) localStorage.setItem(f.st, JSON.stringify({ mk: f.mk, ck: f.ck, t: Date.now() })); } catch (x) {} }, rm: () => { FV.remove(f.ref); this.setState({ favTick: Date.now() }); } }));
     return {
-      tx, cx, submitC: (e) => {
+      tx, cx, moreCls: this.state.more ? 'on' : '', moreExp: String(!!this.state.more), moreLbl: this.state.more ? cx.less : cx.more, toggleMore: () => this.setState({ more: !this.state.more }), submitC: (e) => {
         try { e && e.preventDefault && e.preventDefault(); } catch (x) {}
         const fm = e && e.currentTarget; const g = (n) => { try { return (fm.elements[n].value || '').trim(); } catch (x) { return ''; } };
         if (g('website')) return;
