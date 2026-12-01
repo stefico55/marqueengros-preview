@@ -141,7 +141,7 @@ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 /* header */
 .m-hdr header{grid-template-columns:auto 1fr!important;min-height:56px!important;gap:8px!important}
 .m-hdr header>span:first-child{display:none!important}
-.m-hdr header>a{justify-self:start!important}.m-hdr header>a img{height:18px!important}
+.m-hdr header>a{justify-self:start!important}.m-hdr header>a img{height:24px!important}
 .m-hdr header>div>a[href="Compte-Pro.dc.html"]{display:none!important}
 .m-hdr header>div>a[style*="background: #FFFFFF"],.m-hdr header>div>a[style*="margin-left: 8px"]{display:none!important}
 .m-hdr header>div>button,.m-hdr header>div>a{width:44px!important;height:44px!important}
@@ -236,7 +236,7 @@ body{padding-bottom:0!important;overflow-x:clip;touch-action:pan-y pinch-zoom}
 /* header: burger left */
 .m-hdr header{grid-template-columns:44px 1fr auto!important;min-height:52px!important;gap:4px!important;padding-left:6px!important;padding-right:8px!important}
 .m-burger{display:flex!important;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:0;color:#fff;cursor:pointer;padding:0}
-.m-hdr header>a{justify-self:start!important}.m-hdr header>a img{height:16px!important}
+.m-hdr header>a{justify-self:start!important}.m-hdr header>a img{height:22px!important}
 .m-hdr header>div>button,.m-hdr header>div>a{width:40px!important;height:44px!important}
 .m-hdr header>div>button:first-child{display:none!important}
 .m-hdr header>div>.m-fav,.m-hdr header>div>.m-bag,.m-hdr header>div>.m-loc{display:none!important}
@@ -327,7 +327,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
   <div class="m-hdr" onMouseLeave="{{closeMenu}}" style="position: sticky; top: 0; z-index: 50; background: #0E1116; color: #FFFFFF; border-bottom: 1px solid #2A2F36">
     <header class="meg-wrap" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; min-height: 76px">
       <button type="button" class="m-burger" onClick="{{mOpen}}" aria-label="{{tx.mbMenu}}" aria-expanded="{{mMenu}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
-      <a href="Main.dc.html" aria-label="Marque en Gros" style="justify-self: center; text-decoration: none; line-height: 0; display: block"><img src="/assets/logo-marque-en-gros-blanc.svg" alt="Marque en Gros" height="26" style="height:26px;width:auto;display:block"></a>
+      <a href="Main.dc.html" aria-label="Marque en Gros" style="justify-self: center; text-decoration: none; line-height: 0; display: block"><img src="/assets/logo-marque-en-gros-blanc.svg" alt="Marque en Gros" height="38" style="height:38px;width:auto;display:block"></a>
       <div style="justify-self: end; display: flex; align-items: center; gap: 0">
         <button type="button" aria-label="{{tx.k252}}" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #FFFFFF"><span style="position: relative; display: block; line-height: 0"><svg width="21.8" height="21.8" viewBox="54 78 64 64" fill="currentColor" aria-hidden="true" style="display:block;overflow:visible"><path fill-rule="nonzero" d="M114.5,134c-3,4.2-5.9,6.4-8.5,3.7l-13.1-13.1c-2.9-2.9-2.9-6.3-4.9-5.1-3.6,2.4-10.9,3.8-15.7,2.3-9.2-2.8-14.8-10.5-15.1-19.4s5.6-17.6,14.8-20.3,13.2-.6,18.3,3.5c8.4,6.8,10,16.9,5.2,26.7s1.8,1.5,5.7,5.5l11.8,11.9C113.7,130.4,115,133.3,114.5,134ZM74.3,119.4c6.8,1.3,12.8-1.5,16.4-5.5s5.7-11.2,3.7-17.3c-3.1-9.6-13.2-14.4-22.1-11.7-9.2,2.8-14.7,12.3-12.1,21.8S67.3,118,74.3,119.4ZM111.4,134.5c.5-.5-.2-2.7-.8-3.2l-13.4-13c-.5-.4-2.8.3-3.1.8l-.9,1.4c-.2.3.4.9,1.1,1.6l13.5,13.5C108.3,136,110.7,135.1,111.4,134.5Z"/></svg></span></button>
         <a href="Contact.dc.html#showroom" aria-label="{{locLabel}}" title="{{locLabel}}" class="m-loc" style="width: 34px; height: 34px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #FFFFFF; padding: 0; text-decoration: none; position: relative; flex: none"><span style="position: relative; display: block; line-height: 0"><svg width="14.3" height="22.4" viewBox="196 78 42 66" fill="currentColor" aria-hidden="true" style="display:block;overflow:visible"><path fill-rule="nonzero" d="M225,121.4l-7.5,11.2-1.8,1c-10.5-14-23.1-35.1-11.6-47.4,3.6-4,8.5-5.7,14-5.2,10.9,1.2,17.2,12.2,14.4,22.5S228.7,115.9,225,121.4ZM225.3,114.8l3.5-8.2c2.9-6.8,2-15.1-3.5-19.7-5.7-4.7-13.6-4.4-18.7.8-10.1,10.1.3,28.9,9.8,41.6C219.7,124.6,222.9,120.5,225.3,114.8ZM203.6,125c.4-.3,2.2,1.2,1.9,1.5l-1.7,1.5c-.8.8-2.5,2.8-2.7,3.9-.7,3.7,13.3,10.5,28.5,3.9,1.2-.5,3.6-3.9,2.7-4.7l-4.3-4c-.2-.3-.8-1.1-.9-1.5-.2-.4,1.2-1.4,1.7-1.2,1.5.7,4.3,2.9,5.4,4.4,1.8,2.5.6,6.8-2,8.4-3.6,2.4-7.8,4.1-12.1,4.1h-7.2c-4.3,0-8.5-1.9-11.9-4.2s-3.7-7-1.1-9.1L203.6,125ZM222.4,106.2c-3.9,2.9-9.9,2.4-13.3-.7s-3.7-6-3.2-9.5,4.9-8.2,8.7-8.7,9.3,2.1,11.3,6.3S226.1,103.5,222.4,106.2ZM213,90.5c-4.6,2.2-5.7,7.3-3.3,11.3s6.3,4.6,10.1,2.6,5.4-6.3,3.5-10.2S217.4,88.4,213,90.5Z"/></svg></span></a>
@@ -482,7 +482,7 @@ aside[style*="position: sticky"]>div{padding:14px!important}
       </div>
       <div style="display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; gap: 40px; padding: 56px 0 56px">
         <div style="display: flex; flex-direction: column; gap: 20px; max-width: 300px">
-          <span style="display:block;line-height:0"><img src="/assets/logo-marque-en-gros-blanc.svg" alt="Marque en Gros" height="24" style="height:24px;width:auto;display:block"></span>
+          <span style="display:block;line-height:0"><img src="/assets/logo-marque-en-gros-blanc.svg" alt="Marque en Gros" height="34" style="height:34px;width:auto;display:block"></span>
           <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #B7BDC6">{{tx.k219}}</p>
           <address style="margin: 0; font-style: normal; font-size: 14px; line-height: 1.7; color: #FFFFFF">{{tx.k220}}<br>{{tx.k221}}<br>France<br><a class="meg-fl" href="mailto:info@marqueengros.com" style="color: #FFFFFF">info@marqueengros.com</a><br><a class="meg-fl" href="tel:+33768582114" style="color: #FFFFFF">+33 7 68 58 21 14</a></address>
         </div>
