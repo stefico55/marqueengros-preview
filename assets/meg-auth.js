@@ -128,14 +128,28 @@
 
   /* Panneau « Ma sélection » : pour un pro validé, le bouton mène à la commande. */
   function patch() {
+    document.documentElement.classList.toggle('meg-pro', M.hasSession() && M.status() !== 'pending');
     if (M.status() !== 'ok') return;
     var en = /^en/i.test(document.documentElement.lang || '');
     var as = document.querySelectorAll('.m-selwrap a[href="Compte-Pro.dc.html"]');
     for (var i = 0; i < as.length; i++) {
-      var a = as[i]; a.setAttribute('href', 'Commande.html'); a.textContent = en ? 'Place my order' : 'Passer commande';
-      var n = a.nextElementSibling; if (n && n.tagName === 'SPAN') n.textContent = en ? 'You can review your purchase order before confirming.' : 'Vous relisez votre bon de commande avant de valider.';
+      var a = as[i]; a.setAttribute('href', 'Commande.html'); a.textContent = en ? 'Confirm my selection' : 'Valider ma sélection';
+      var n = a.nextElementSibling; if (n && n.tagName === 'SPAN') n.textContent = en ? 'You review your purchase order before sending it.' : 'Vous relisez votre bon de commande avant de l\'envoyer.';
     }
   }
+  /* Panneau « Ma sélection » / « Mes favoris » : tiroir latéral pleine hauteur sur ordinateur ; compte déjà ouvert : plus de bouton « Ouvrir mon compte pro ». */
+  var st = document.createElement('style');
+  st.textContent = '@keyframes megSlide{from{transform:translateX(100%)}to{transform:none}}@keyframes megFade{from{opacity:0}to{opacity:1}}' +
+    '@media(min-width:769px){body:has(.m-selwrap) .m-hdr{z-index:400!important}.m-selwrap{max-width:none!important;width:auto!important;padding:0!important;position:fixed!important;inset:0!important;top:0!important;bottom:0!important;left:0!important;right:0!important;z-index:300!important;background:rgba(6,8,11,.55);pointer-events:auto!important;animation:megFade .2s ease}' +
+    '.m-selwrap>div{width:440px!important;max-width:100vw;height:100%;margin:0 0 0 auto!important;display:flex;flex-direction:column;border:0!important;border-left:1px solid #2A2F36!important;box-shadow:-24px 0 60px rgba(0,0,0,.5)!important;animation:megSlide .3s cubic-bezier(.2,.8,.2,1)}' +
+    '.m-selwrap>div>div:first-child{padding:24px 24px 18px!important}' +
+    '.m-selwrap .m-selx{display:inline-flex!important;align-items:center;justify-content:center;width:36px;height:36px;border:0;background:transparent;color:#fff;font-size:26px;cursor:pointer;order:3}' +
+    '.m-selwrap [style*="max-height: 340px"]{max-height:none!important;flex:1 1 auto;overflow-y:auto}' +
+    '.m-selwrap>div>div:last-child{margin-top:auto;padding:18px 24px 26px!important;border-top:1px solid #2A2F36}}' +
+    'html.meg-pro .m-hdr header>div>a[href="Compte-Pro.dc.html"]:not(.m-usr),html.meg-pro .m-cta{display:none!important}';
+  document.head.appendChild(st);
+  document.addEventListener('click', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('m-selwrap')) { var x = t.querySelector('.m-selx'); if (x) x.click(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var x = document.querySelector('.m-selwrap .m-selx'); if (x) x.click(); } });
   function boot() {
     if (real.hasSession() && M.status() === 'loading') real.loadPrices().then(patch);
     patch();

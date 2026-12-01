@@ -746,7 +746,7 @@ class Component extends DCLogic {
       const f = (n) => (en ? '€' + n.toFixed(2) : n.toFixed(2).replace('.', ',') + ' €');
       const u = en ? (unit === 'paire' ? 'pair' : 'piece') : unit;
       const n = Number(pcs) > 0 ? Number(pcs) : 0;
-      return { priceStyle: 'display: flex; flex-direction: column; gap: 3px; margin-top: 8px', priceLine: f(p[0]) + (en ? ' excl. VAT / ' : ' HT / ') + u, priceSub: n ? ((en ? 'Pack of ' : 'Pack de ') + n + ' · ' + f(p[0] * n)) : '' };
+      return { priceStyle: 'display: flex; flex-direction: column; gap: 3px; margin-top: 8px', priceLine: f(p[0]) + (en ? ' excl. VAT / ' : ' HT / ') + u, priceSub: n ? ((en ? 'Pack of ' : 'Pack de ') + n + ' · ' + f(p[0] * n) + (en ? ' excl. VAT' : ' HT')) : '' };
     };
     const cards = shown.flatMap((m) => m.cols.filter((cc) => !fcol || cc.k === fcol).map((cc) => ({ m, cc }))).map(({ m, cc }) => {
       const ck = cc.k;

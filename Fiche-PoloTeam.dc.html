@@ -731,13 +731,13 @@ class Component extends DCLogic {
       return {
         packLine: '',
         priceBoxStyle: 'display: block; border: 1px solid #D9DCE0; border-radius: 2px; overflow: hidden',
-        priceHeroLabel: pcs ? (en ? 'Full pack · ' + pcs + ' pieces' : 'Pack complet · ' + pcs + ' pièces') : (en ? 'Wholesale price' : 'Prix grossiste'),
+        priceHeroLabel: pcs ? (en ? 'Full pack · ' + pcs + ' pieces' : 'Pack complet · ' + pcs + ' pièces') : (en ? 'Wholesale price excl. VAT' : 'Prix grossiste HT'),
         priceHero: pcs ? f(p[0] * pcs) : f(p[0]),
-        priceHeroSub: pcs ? (en ? 'wholesale price' : 'prix grossiste') : (en ? 'per piece' : 'la pièce'),
+        priceHeroSub: pcs ? (en ? 'wholesale price excl. VAT' : 'prix grossiste HT') : (en ? 'per piece excl. VAT' : 'la pièce HT'),
         priceMain: pcs ? f(p[0]) : '',
-        priceUnit: pcs ? (en ? '/ piece' : '/ pièce') : '',
+        priceUnit: pcs ? (en ? '/ piece excl. VAT' : '/ pièce HT') : '',
         priceRrp: (en ? 'Recommended retail ' : 'Prix public conseillé ') + f(p[1]),
-        priceMargin: (en ? 'Indicative margin ' : 'Marge indicative ') + cf
+        priceMargin: ''
       };
     };
     const I18N = {
@@ -795,8 +795,10 @@ class Component extends DCLogic {
     const cv = (this.state.hk && m.cols.find((x) => x.k === this.state.hk)) || c;
     const ref = m.key + '-' + c.k;
     const on = Object.prototype.hasOwnProperty.call(picked, ref);
-    const q = on ? picked[ref] : qty;
-    const setQ = (n) => (on ? this.setState({ picked: { ...picked, [ref]: n } }) : this.setState({ qty: n }));
+    const qd = this.state.qd || {};
+    const q = on ? (qd[ref] != null ? qd[ref] : picked[ref]) : qty;
+    const dirty = on && q !== picked[ref];
+    const setQ = (n) => (on ? this.setState({ qd: { ...qd, [ref]: n } }) : this.setState({ qty: n }));
     const total = Object.keys(picked).reduce((t, k) => t + picked[k], 0);
     const swBase = 'flex: none; width: 26px; height: 26px; border-radius: 50%; padding: 0; cursor: pointer; box-sizing: border-box; ';
     const swatches = m.cols.map((x) => ({
@@ -862,10 +864,10 @@ class Component extends DCLogic {
       dec: () => setQ(Math.max(1, q - 1)),
       inc: () => setQ(Math.min(99, q + 1)),
       on: String(on),
-      btnLabel: on ? T('✓ Dans ma sélection') : T('Ajouter à ma sélection'),
-      btnStyle: btnBase + (on ? 'background: #FFFFFF; color: #0E1116; border: 1px solid #0E1116' : 'background: #0E1116; color: #FFFFFF; border: 1px solid #0E1116'),
+      btnLabel: on ? (dirty ? (en ? 'Update my selection' : 'Mettre à jour ma sélection') : T('✓ Dans ma sélection')) : T('Ajouter à ma sélection'),
+      btnStyle: btnBase + (on && !dirty ? 'background: #FFFFFF; color: #0E1116; border: 1px solid #0E1116' : 'background: #0E1116; color: #FFFFFF; border: 1px solid #0E1116'),
       toggle: () => {
-        if (on) { const n = { ...picked }; delete n[ref]; this.setState({ picked: n }); }
+        if (on) { if (dirty) { const z = { ...qd }; delete z[ref]; this.setState({ picked: { ...picked, [ref]: q }, qd: z, menu: 'selection' }); } else this.setState({ menu: 'selection' }); }
         else this.setState({ picked: { ...picked, [ref]: qty } });
       }
     };
