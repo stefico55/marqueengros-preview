@@ -64,7 +64,7 @@
 
   var CSS = [
     '.m-hdr>header.mgs-on{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px}',
-    '.m-hdr .m-navrow{background:#343941;border-top:0!important;box-shadow:0 0 0 100vmax #343941;clip-path:inset(0 -100vmax)}',
+    '.m-hdr .m-navrow{background:#4B515B;border-top:0!important;box-shadow:0 0 0 100vmax #4B515B;clip-path:inset(0 -100vmax)}',
     '.m-hdr>header.mgs-on>a:not(.mgs-x){grid-column:2;grid-row:1;justify-self:center!important}',
     '.m-hdr>header.mgs-on>div:last-child{grid-column:3;grid-row:1;justify-self:end;flex:none}',
     '.m-hdr>header.mgs-on>div:last-child>button:first-child{display:none!important}',
