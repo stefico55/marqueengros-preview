@@ -109,8 +109,8 @@
   function on() { try { return localStorage.getItem(DK) === '1'; } catch (e) { return false; } }
   var M = window.MEG; if (!M) return;
   var real = { email: M.email, hasSession: M.hasSession, status: M.status, priceMap: M.priceMap, loadPrices: M.loadPrices, signOut: M.signOut };
-  var CLIENT = { email: 'demo@marqueengros.test', name: 'Julie Martin', company: 'Textiles Azur (CLIENT TEST)', phone: '01 23 45 67 89', siret: '123 456 789 00012', tva: 'FR12 123456789',
-    address: '12 avenue de la République', zip: '06400', city: 'Cannes', country: 'France' };
+  var CLIENT = { email: 'demo@marqueengros.test', name: 'Julie Martin', company: 'Textiles Azur (CLIENT TEST)', phone: '04 93 00 00 00', mobile: '06 12 34 56 78', siret: '123 456 789 00012', tva: 'FR12 123456789',
+    address: '12 avenue de la République', zip: '06400', city: 'Cannes', baddress: '8 rue des Entrepreneurs', bzip: '06600', bcity: 'Antibes', country: 'France' };
   function h(k) { var x = 7; for (var i = 0; i < k.length; i++) x = (x * 31 + k.charCodeAt(i)) % 100003; return x; }
   var demoPrices = (typeof Proxy === 'function') ? new Proxy({}, {
     get: function (t, k) { if (typeof k !== 'string') return undefined; var w = 12 + (h(k) % 17) + 0.9; return [w, Math.round(w * 2.4) - 0.1]; },

@@ -96,7 +96,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
 .p-no{font:800 17px/1.2 'Inter Tight',sans-serif;letter-spacing:.02em;margin-top:3px}
 .p-date{font:500 11px 'IBM Plex Mono',monospace;color:#555C66;margin-top:3px}
 .p-rule{height:1px;background:#D5D8DC;margin:16px 0 18px}
-.p-cards{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.p-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}.p-card.w{grid-column:span 2}
 .p-card{border:1px solid #D5D8DC;padding:11px 13px}
 .p-card h3{margin:0 0 6px;font:600 9.5px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#7A818B}
 .p-card p{margin:0}
@@ -213,8 +213,8 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
   }
   function ensureClient() {
     if (client) return client;
-    var d = M.demo && M.demo() ? M.demoClient() : null;
-    client = d ? JSON.parse(JSON.stringify(d)) : { email: M.email() || '', name: '', company: '', phone: '', siret: '', tva: '', address: '', zip: '', city: '', country: 'France' };
+    client = window.MEGACC ? JSON.parse(JSON.stringify(window.MEGACC.client())) : { email: M.email() || '', name: '', company: '', phone: '', mobile: '', siret: '', tva: '', address: '', zip: '', city: '', baddress: '', bzip: '', bcity: '', country: 'France' };
+    if (!client.country) client.country = 'France';
     return client;
   }
   function stepsHtml() {
@@ -232,8 +232,9 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
         '<div class="amt"><b>' + (l.total == null ? 'Prix sur demande' : eur(l.total) + ' HT') + '</b><small>' + l.pieces + ' pièces</small></div></div>';
     });
     h += '<div class="box" style="margin-top:26px"><h2>Vos informations</h2><div class="cli">' +
-      f('company', 'Société', c.company, 1) + f('name', 'Contact', c.name) + f('phone', 'Téléphone', c.phone) + f('email', 'E-mail', c.email, 1) + f('siret', 'SIRET', c.siret) + f('tva', 'N° TVA intracom.', c.tva) +
-      f('address', 'Adresse de livraison', c.address, 1) + f('zip', 'Code postal', c.zip) + f('city', 'Ville', c.city) + '</div></div>' +
+      f('company', 'Société', c.company, 1) + f('name', 'Contact', c.name) + f('email', 'E-mail', c.email) + f('phone', 'Téléphone fixe', c.phone) + f('mobile', 'Téléphone mobile', c.mobile) + f('siret', 'SIRET', c.siret) + f('tva', 'N° TVA intracom.', c.tva) +
+      '<div class="full"><label class="l">Adresse de livraison</label></div>' + f('address', 'Adresse', c.address, 1) + f('zip', 'Code postal', c.zip) + f('city', 'Ville', c.city) +
+      '<div class="full"><label class="l">Adresse de facturation</label></div>' + f('baddress', 'Adresse', c.baddress, 1) + f('bzip', 'Code postal', c.bzip) + f('bcity', 'Ville', c.bcity) + '</div></div>' +
       '<div class="box" style="margin-top:16px"><h2>Règlement · paiement comptant</h2><div class="pay">' +
       '<label class="' + (pay === 'virement' ? 'on' : '') + '"><input type="radio" name="pay" data-a="pay" data-k="virement"' + (pay === 'virement' ? ' checked' : '') + '><span>Virement bancaire<small>Coordonnées bancaires envoyées avec la confirmation</small></span></label>' +
       '<label class="' + (pay === 'cb' ? 'on' : '') + '"><input type="radio" name="pay" data-a="pay" data-k="cb"' + (pay === 'cb' ? ' checked' : '') + '><span>Carte bancaire (CB)<small>Lien de paiement sécurisé envoyé par e-mail</small></span></label>' +
@@ -267,8 +268,9 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       '<div class="p-head"><div class="p-seller">13 rue Spontini · 75116 Paris<br>+33 7 68 58 21 14 · info@marqueengros.com<br>Vente réservée aux professionnels</div>' +
       '<div class="p-doc"><div class="p-kicker">N° de commande</div><div class="p-no">' + esc(orderNo) + '</div><div class="p-date">Émis le ' + today() + '</div></div></div>' +
       '<div class="p-rule"></div>' +
-      '<div class="p-cards"><div class="p-card"><h3>Client · facturation et livraison</h3><p><b>' + esc(c.company) + '</b><br>' + esc(c.name) + '<br>' + esc(c.address) + '<br>' + esc(c.zip) + ' ' + esc(c.city) + (c.country ? ' · ' + esc(c.country) : '') + '</p></div>' +
-      '<div class="p-card"><h3>Identification</h3><p>SIRET : ' + esc(c.siret) + '<br>TVA : ' + esc(c.tva) + '<br>Tél. : ' + esc(c.phone) + '<br>' + esc(c.email) + '</p></div></div>' +
+      '<div class="p-cards"><div class="p-card"><h3>Adresse de facturation</h3><p><b>' + esc(c.company) + '</b><br>' + esc(c.baddress || c.address) + '<br>' + esc(c.bzip || c.zip) + ' ' + esc(c.bcity || c.city) + (c.country ? ' · ' + esc(c.country) : '') + '</p></div>' +
+      '<div class="p-card"><h3>Adresse de livraison</h3><p><b>' + esc(c.company) + '</b><br>' + esc(c.address) + '<br>' + esc(c.zip) + ' ' + esc(c.city) + (c.country ? ' · ' + esc(c.country) : '') + '</p></div>' +
+      '<div class="p-card w"><h3>Identification</h3><p>' + esc(c.name) + ' · SIRET : ' + esc(c.siret) + ' · TVA : ' + esc(c.tva) + '<br>' + (c.phone ? 'Tél. ' + esc(c.phone) + ' · ' : '') + (c.mobile ? 'Mobile ' + esc(c.mobile) + ' · ' : '') + esc(c.email) + '</p></div></div>' +
       '<div class="p-sec">Détail de la commande</div>' +
       '<table><thead><tr><th style="width:44px"></th><th>Désignation</th><th class="r">Packs</th><th class="r">Pièces</th><th class="r">PU HT</th><th class="r">Total HT</th></tr></thead><tbody>';
     ls.forEach(function (l) {
@@ -320,7 +322,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     var ls = lines(), s = sums(ls), c = ensureClient(), test = !!(M.demo && M.demo());
     sending = true; error = ''; render();
     var body = ['BON DE COMMANDE ' + orderNo + (test ? '  [TEST]' : ''), '',
-      'Client : ' + c.company + ' · ' + c.name, 'SIRET ' + c.siret + ' · TVA ' + c.tva, 'Livraison : ' + c.address + ', ' + c.zip + ' ' + c.city, 'Tél. ' + c.phone, 'Livraison : ' + (lateInfo(ls).any ? (lateInfo(ls).all ? 'à partir du ' + lateInfo(ls).date + ' (collection Été 27)' : 'articles Été 27 à partir du ' + lateInfo(ls).date + ', autres articles dès confirmation') + ' · ' : '') + (!s.missing && s.ht >= FRANCO ? 'offerte (franco atteint)' : 'franco dès 5 000 € HT') + '\nRèglement : paiement comptant par ' + (pay === 'cb' ? 'carte bancaire (CB)' : 'virement bancaire'), '', 'LIGNES'];
+      'Client : ' + c.company + ' · ' + c.name, 'SIRET ' + c.siret + ' · TVA ' + c.tva, 'Adresse de livraison : ' + c.address + ', ' + c.zip + ' ' + c.city, 'Adresse de facturation : ' + (c.baddress || c.address) + ', ' + (c.bzip || c.zip) + ' ' + (c.bcity || c.city), 'Tél. ' + c.phone + (c.mobile ? ' · Mobile ' + c.mobile : ''), 'Livraison : ' + (lateInfo(ls).any ? (lateInfo(ls).all ? 'à partir du ' + lateInfo(ls).date + ' (collection Été 27)' : 'articles Été 27 à partir du ' + lateInfo(ls).date + ', autres articles dès confirmation') + ' · ' : '') + (!s.missing && s.ht >= FRANCO ? 'offerte (franco atteint)' : 'franco dès 5 000 € HT') + '\nRèglement : paiement comptant par ' + (pay === 'cb' ? 'carte bancaire (CB)' : 'virement bancaire'), '', 'LIGNES'];
     ls.forEach(function (l) { body.push('- ' + l.brand + ' ' + l.name + (l.colour ? ' (' + l.colour + ')' : '') + (isLate(l) ? ' [livraison à partir du ' + fdate(l.ship) + ']' : '') + ' : ' + l.n + ' pack(s) x ' + l.pcs + ' = ' + l.pieces + ' pièces' + (l.total == null ? '' : ' · ' + l.total.toFixed(2) + ' € HT')); });
     body.push('', 'TOTAL : ' + s.packs + ' packs · ' + s.pieces + ' pièces' + (s.missing ? '' : ' · ' + s.ht.toFixed(2) + ' € HT / ' + s.ttc.toFixed(2) + ' € TTC'));
     window.MEGFORM.send('contact', {
@@ -328,7 +330,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       subject: (test ? 'TEST – ' : '') + 'Commande ' + orderNo, message: body.join('\n')
     }).then(function (r) {
       sending = false;
-      if (r.ok) { try { window.MEGACC && window.MEGACC.addOrder({ ref: orderNo, date: new Date().toISOString().slice(0, 10), status: 'En traitement', test: test, ht: s.missing ? null : s.ht, ttc: s.missing ? null : s.ttc, invoice: '', lines: ls.map(function (l) { return { brand: l.brand, name: l.name, colour: l.colour, n: l.n, pcs: l.pcs, pieces: l.pieces, total: l.total }; }) }); } catch (x) {} frozen = ls; sent = { no: orderNo, packs: s.packs, pieces: s.pieces, test: test }; step = 3; save({ rows: {} }); }
+      if (r.ok) { try { window.MEGACC && window.MEGACC.addOrder({ ref: orderNo, date: new Date().toISOString().slice(0, 10), status: 'En traitement', test: test, ht: s.missing ? null : s.ht, ttc: s.missing ? null : s.ttc, invoice: '', lines: ls.map(function (l) { return { img: l.img, unit: l.unit, brand: l.brand, name: l.name, colour: l.colour, n: l.n, pcs: l.pcs, pieces: l.pieces, total: l.total }; }) }); } catch (x) {} frozen = ls; sent = { no: orderNo, packs: s.packs, pieces: s.pieces, test: test }; step = 3; save({ rows: {} }); }
       else error = 'L\'envoi a échoué. Réessayez ou appelez-nous : votre bon de commande est conservé.';
       render(); window.scrollTo(0, 0);
     });
