@@ -348,6 +348,17 @@ footer nav:nth-of-type(3) ul,footer nav:nth-of-type(4) ul{display:block!importan
 footer ul{gap:0!important}footer li{min-height:0!important;margin:0!important}footer .meg-fl{padding:5px 0!important;display:inline-block!important;min-height:0!important;line-height:1.2}
 }
 .m-row-sel{color:#fff!important}
+
+.m-selx{display:none}
+@media (max-width:768px){
+.m-selwrap{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;z-index:200!important;padding:0!important;pointer-events:auto!important;background:#0E1116;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.m-selwrap>div{width:100%!important;min-height:100%;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;box-sizing:border-box;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.m-selwrap [style*="max-height: 340px"]{max-height:none!important;overflow:visible!important}
+.m-selwrap>div>div:first-child{position:sticky;top:0;background:#0E1116;z-index:2;align-items:center!important;gap:12px}
+.m-selwrap>div>div:first-child>span:last-of-type{margin-left:auto}
+.m-selx{display:flex;align-items:center;justify-content:center;order:3;flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:transparent;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+body:has(.m-selwrap) .m-buy,body:has(.m-selwrap) .m-tabs{display:none!important}
+}
 </style>
 </helmet>
 <div style="font-family: Inter, sans-serif; color: #0E1116; background: #FFFFFF; min-height: 100vh">
@@ -386,7 +397,7 @@ footer ul{gap:0!important}footer li{min-height:0!important;margin:0!important}fo
     <sc-if value="{{menuSelection}}" hint-placeholder-val="{{ false }}">
       <div class="meg-wrap m-selwrap" style="position: absolute; left: 0; right: 0; top: 100%; pointer-events: none">
         <div style="pointer-events: auto; margin-left: auto; width: 420px; max-width: 100%; background: #0E1116; border: 1px solid #2A2F36; border-top: 0; box-shadow: 0 24px 40px rgba(0, 0, 0, 0.5)">
-          <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 18px 20px 14px; border-bottom: 1px solid #2A2F36">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 18px 20px 14px; border-bottom: 1px solid #2A2F36"><button type="button" class="m-selx" onClick="{{closeMenu}}" aria-label="×">×</button>
             <span style="font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.01em; text-transform: uppercase">{{tx.k6}}</span>
             <span style="font-size: 13px; color: #B7BDC6">{{selLabel}}</span>
           </div>
@@ -418,7 +429,7 @@ footer ul{gap:0!important}footer li{min-height:0!important;margin:0!important}fo
     <sc-if value="{{menuFav}}" hint-placeholder-val="{{ false }}">
       <div class="meg-wrap m-selwrap" style="position: absolute; left: 0; right: 0; top: 100%; pointer-events: none">
         <div style="pointer-events: auto; margin-left: auto; width: 420px; max-width: 100%; background: #0E1116; border: 1px solid #2A2F36; border-top: 0; box-shadow: 0 24px 40px rgba(0, 0, 0, 0.5)">
-          <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 18px 20px 14px; border-bottom: 1px solid #2A2F36">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 18px 20px 14px; border-bottom: 1px solid #2A2F36"><button type="button" class="m-selx" onClick="{{closeMenu}}" aria-label="×">×</button>
             <span style="font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 17px; letter-spacing: 0.01em; text-transform: uppercase; color: #FFFFFF">{{favTitle}}</span>
             <span style="font-size: 13px; color: #B7BDC6">{{favCount}} · <a href="Favoris.dc.html" style="color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px">{{favAll}}</a></span>
           </div>
