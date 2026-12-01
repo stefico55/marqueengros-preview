@@ -856,7 +856,7 @@ class Component extends DCLogic {
     const showGrid = !showPicker;
     const showFilters = showGrid && (season === 'tous');
     const pickCards = showPicker ? pickList.map((x) => { const l = logoOf(x[1]); return { href: 'Collection.dc.html?s=' + season + '&b=' + x[0], name: x[1], img: l.img, logo: l.logo, tv: l.th || '60px' }; }) : [];
-    const loggedPro = !!(MGc && MGc.hasSession && MGc.hasSession());
+    const loggedPro = !!(MGc && MGc.hasSession && MGc.hasSession() && (MGc.status() === 'ok' || MGc.status() === 'loading'));
     const gate = showGrid && season === 'ete' && !loggedPro;
     const gateOpen = gate && !this.state.gateOff;
     const SEL_BRAND = '';
