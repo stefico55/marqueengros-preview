@@ -744,13 +744,13 @@ class Component extends DCLogic {
     const availStyle = season === 'ete' ? "font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.04em; font-weight: 600; color: #B45309" : 'display: none';
     const swBase = 'flex: none; width: 22px; height: 22px; border-radius: 50%; padding: 0; cursor: pointer; box-sizing: border-box; ';
     const swStyle = (hex, on, sm) => (sm ? swBase.replace(/22px/g, '15px') : swBase) + 'background: ' + hex + '; border: 1px solid rgba(14,17,22,0.25); ' + (on ? 'box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px #0E1116;' : '');
-    const typeNames = season === 'ete' ? ['Tous', 'Polo', 'T-shirt', 'Chemise', 'Ensemble', 'Pantalon'] : ['Tous', 'Sweat', 'Pull', 'Polo', 'T-shirt', 'Gilet', 'Veste', 'Jogging'];
+    const typeNames = season === 'ete' ? ['Tous', 'Polo', 'T-shirt', 'Chemise', 'Ensemble', 'Pantalon'] : ['Tous', 'Sweat', 'Pull', 'Polo', 'T-shirt', 'Gilet', 'Blouson / Veste', 'Jogging'];
     const typeLabels = { Tous: T('Tous'), Sweat: T('Sweats'), Pull: T('Pulls'), Polo: T('Polos'), 'T-shirt': T('T-shirts'), Gilet: T('Gilets'), 'Blouson / Veste': T('Blousons & vestes'), Jogging: T('Joggings'), Chemise: T('Chemises'), Ensemble: T('Ensembles'), Pantalon: T('Pantalons') };
-    const typeChips = typeNames.map((t) => {
+    const typeChips = typeNames.filter((t) => t === 'Tous' || MODELS.some((m) => m.type === t)).map((t) => {
       const n = t === 'Tous' ? MODELS.length : MODELS.filter((m) => m.type === t).length;
       const on = ftype === t;
       return {
-        label: typeLabels[t] + ' (' + n + ')',
+        label: (typeLabels[t] || T(t)) + ' (' + n + ')',
         pressed: String(on),
         pick: () => this.setState({ ftype: t }),
         style: 'padding: 10px 16px; border-radius: 2px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; border: 1px solid ' + (on ? '#0E1116' : '#D3D6DA') + '; background: ' + (on ? '#0E1116' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#0E1116')

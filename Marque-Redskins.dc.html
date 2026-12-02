@@ -721,13 +721,13 @@ class Component extends DCLogic {
     const { picked, ftype, fcol, cur, hov } = this.state;
     const swBase = 'flex: none; width: 22px; height: 22px; border-radius: 50%; padding: 0; cursor: pointer; box-sizing: border-box; ';
     const swStyle = (hex, on, sm) => (sm ? swBase.replace(/22px/g, '15px') : swBase) + 'background: ' + hex + '; border: 1px solid rgba(14,17,22,0.25); ' + (on ? 'box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px #0E1116;' : '');
-    const typeNames = ['Tous', 'T-shirt', 'Veste', 'Ensemble'];
+    const typeNames = ['Tous', 'T-shirt', 'Blouson / Veste', 'Ensemble'];
     const typeLabels = { Tous: T('Tous'), 'T-shirt': T('T-shirts'), 'Blouson / Veste': T('Blousons & vestes'), Ensemble: T('Ensembles') };
-    const typeChips = typeNames.map((t) => {
+    const typeChips = typeNames.filter((t) => t === 'Tous' || MODELS.some((m) => m.type === t)).map((t) => {
       const n = MODELS.filter((m) => t === 'Tous' || m.type === t).reduce((a, m) => a + m.cols.length, 0);
       const on = ftype === t;
       return {
-        label: typeLabels[t] + ' (' + n + ')',
+        label: (typeLabels[t] || T(t)) + ' (' + n + ')',
         pressed: String(on),
         pick: () => this.setState({ ftype: t }),
         style: 'padding: 10px 16px; border-radius: 2px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; border: 1px solid ' + (on ? '#0E1116' : '#D3D6DA') + '; background: ' + (on ? '#0E1116' : '#FFFFFF') + '; color: ' + (on ? '#FFFFFF' : '#0E1116')

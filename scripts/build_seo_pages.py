@@ -494,7 +494,8 @@ exec(open('scripts/blog_part.py', encoding='utf-8').read())
 # ---------- sitemap ----------
 STATIC = [('/', '/en/'), ('/collections', '/en/collections'), ('/marques/kaporal', '/en/brands/kaporal'), ('/marques/redskins', '/en/brands/redskins'),
           ('/marques/maison-blaggio', '/en/brands/maison-blaggio'), ('/marques/polo-team', '/en/brands/polo-team'), ('/marques/ellesse', '/en/brands/ellesse'),
-          ('/contact', '/en/contact'), ('/compte-pro', '/en/trade-account'), ('/mentions-legales', '/en/mentions-legales'),
+          ('/contact', '/en/contact'),  # /compte-pro est en noindex : pas dans le sitemap
+          ('/mentions-legales', '/en/mentions-legales'),
           ('/cgv', '/en/terms'), ('/confidentialite', '/en/privacy'), ('/livraison', '/en/delivery')]
 STATIC += [('/blog', '/en/blog'), ('/marques-du-marche', '/en/market-brands')] + [('/blog/' + a['slug'][0], '/en/blog/' + a['slug'][1]) for a in BC.ARTICLES]
 pairs = [(SITE + a, SITE + b) for a, b in STATIC] + [(url_cat(t, 'fr'), url_cat(t, 'en')) for t in TY] + [(url_prod(m, 'fr'), url_prod(m, 'en')) for m in models]
