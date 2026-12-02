@@ -12,6 +12,16 @@ Fait :
  4. injecte <base href="/"> dans les pages .dc.html pour que leurs chemins relatifs fonctionnent en URL propre (/marques/kaporal, /en/contact…).
 Ensuite : committer, pousser, vérifier https://marqueengros.com/robots.txt, soumettre le sitemap (Search Console, Bing).
 """
+# --- GARDE-FOU (02/12/2026) -------------------------------------------------------------------
+# Le site est en ligne depuis le 01/12/2026. Ce script servait UNE fois, à la bascule : relancé tel
+# quel, il repasserait Compte-Pro en « index », changerait les balises robots des fiches et
+# relancerait build_seo_pages.py, qui est en retard sur les pages publiées.
+import sys as _sys
+if '--force' not in _sys.argv:
+    _sys.exit("go_live.py : le site est déjà en ligne, ce script ne doit plus être lancé (voir l'en-tête). "
+              "Pour les routes : python3 scripts/build_vercel_routes.py")
+_sys.argv.remove('--force')
+# ----------------------------------------------------------------------------------------------
 import glob, os, re, subprocess, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHECK = '--check' in sys.argv

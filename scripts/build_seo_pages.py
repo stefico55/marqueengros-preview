@@ -11,6 +11,17 @@ Sorties (à committer) :
   seo/sitemap.xml, seo/llms-full.txt
 Les routes propres sont déclarées dans vercel.json (script scripts/build_vercel_routes.py).
 """
+# --- GARDE-FOU (02/12/2026) -------------------------------------------------------------------
+# Cette version du générateur est EN RETARD sur les pages publiées : elle ne connaît pas le type
+# « Blouson / Veste » (KeyError) et produit un ancien en-tête (logo en texte). Lancée telle quelle,
+# elle SUPPRIME les pages de produits/ et categories/ avant de planter.
+# Avant de la relancer : la remettre à niveau (comparer sa sortie aux fichiers en place), puis
+# retirer ce garde-fou. Les liens et le sitemap ont été corrigés directement dans les fichiers.
+import sys as _sys
+if '--force' not in _sys.argv:
+    _sys.exit("build_seo_pages.py : générateur en retard sur les pages publiées, voir le garde-fou en tête de fichier.")
+_sys.argv.remove('--force')
+# ----------------------------------------------------------------------------------------------
 import argparse, glob, html, json, os, re, unicodedata
 from collections import OrderedDict, defaultdict
 
@@ -248,7 +259,7 @@ for _c in BR:
 
 def L(path):
     """Pré-lancement : les pages « app » (.dc.html) ne sont pas encore servies en URL propre -> lien direct vers le fichier. En --index : URL propre."""
-    if ARGS.index: return path
+    return path  # les URL propres sont en ligne depuis le 02/12/2026 : toujours des liens propres
     base, q = (path.split('?') + [''])[:2]
     return ('/' + DCMAP[base] + ('?' + q if q else '')) if base in DCMAP else path
 
@@ -404,7 +415,7 @@ def build_product(m, lang):
 <section class="blk faq"><h2>{u["faq"]}</h2>{fq_html}</section>
 {rel}
 </main>
-<script>document.addEventListener("click",function(ev){{var a=ev.target.closest&&ev.target.closest("a");if(!a)return;try{{if(/\\.dc\\.html/.test(a.getAttribute("href")||""))localStorage.setItem("meg-lang","{lang}")}}catch(x){{}}if(!a.dataset.lk)return;try{{localStorage.setItem("meg-go-"+a.dataset.lk,JSON.stringify({{mk:a.dataset.mk,ck:a.dataset.ck,t:Date.now()}}));localStorage.setItem("meg-lang",a.dataset.lang)}}catch(x){{}}}});</script>
+<script>document.addEventListener("click",function(ev){{var a=ev.target.closest&&ev.target.closest("a");if(!a)return;try{{localStorage.setItem("meg-lang","{lang}")}}catch(x){{}}if(!a.dataset.lk)return;try{{localStorage.setItem("meg-go-"+a.dataset.lk,JSON.stringify({{mk:a.dataset.mk,ck:a.dataset.ck,t:Date.now()}}));localStorage.setItem("meg-lang",a.dataset.lang)}}catch(x){{}}}});</script>
 ''' + chrome_bottom(lang)
     return head(lang, title, desc, canon, fr, en, abs_img(c0['img']), ld(pg)) + body
 
@@ -468,7 +479,7 @@ def build_cat(t, lang):
 {sec}
 <section class="blk"><h2>{'Autres familles' if lang=='fr' else 'Other categories'}</h2><div class="chips">{others}</div></section>
 </main>
-<script>document.addEventListener("click",function(ev){{var a=ev.target.closest&&ev.target.closest("a");if(!a)return;try{{if(/\\.dc\\.html/.test(a.getAttribute("href")||""))localStorage.setItem("meg-lang","{lang}")}}catch(x){{}}}});</script>
+<script>document.addEventListener("click",function(ev){{var a=ev.target.closest&&ev.target.closest("a");if(!a)return;try{{localStorage.setItem("meg-lang","{lang}")}}catch(x){{}}}});</script>
 ''' + chrome_bottom(lang)
     return head(lang, title, desc, canon, fr, en, abs_img(first[0]['cols'][0]['img']), ld(pg)) + body
 

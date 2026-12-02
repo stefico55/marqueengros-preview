@@ -1,6 +1,6 @@
 /* Finitions mobile : zones tactiles >= 24 px (WCAG 2.2 AA) */
 @media (max-width:768px){
-  a[href="Main.dc.html"]{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px}
+  a[href="Main.dc.html"],a[data-dc="Main.dc.html"]{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px}
   .meg-fl,.meg-link{display:inline-flex!important;align-items:center;min-height:32px}
   a[href^="Fiche-"]{display:inline-block;padding-block:5px}
   a[href="Compte-Pro.dc.html"],a[href^="tel:"],a[href^="mailto:"]{display:inline-block;padding-block:5px}
