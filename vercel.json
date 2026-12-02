@@ -962,59 +962,59 @@
     },
     {
       "source": "/en",
-      "destination": "/Main.dc.html"
+      "destination": "/en-pages/Main.dc.html"
     },
     {
       "source": "/en/",
-      "destination": "/Main.dc.html"
+      "destination": "/en-pages/Main.dc.html"
     },
     {
       "source": "/en/collections",
-      "destination": "/Collection.dc.html"
+      "destination": "/en-pages/Collection.dc.html"
     },
     {
       "source": "/en/contact",
-      "destination": "/Contact.dc.html"
+      "destination": "/en-pages/Contact.dc.html"
     },
     {
       "source": "/en/trade-account",
-      "destination": "/Compte-Pro.dc.html"
+      "destination": "/en-pages/Compte-Pro.dc.html"
     },
     {
       "source": "/en/mentions-legales",
-      "destination": "/Mentions-Legales.dc.html"
+      "destination": "/en-pages/Mentions-Legales.dc.html"
     },
     {
       "source": "/en/terms",
-      "destination": "/CGV.dc.html"
+      "destination": "/en-pages/CGV.dc.html"
     },
     {
       "source": "/en/privacy",
-      "destination": "/Confidentialite.dc.html"
+      "destination": "/en-pages/Confidentialite.dc.html"
     },
     {
       "source": "/en/delivery",
-      "destination": "/Livraison.dc.html"
+      "destination": "/en-pages/Livraison.dc.html"
     },
     {
       "source": "/en/brands/kaporal",
-      "destination": "/Marque-Kaporal.dc.html"
+      "destination": "/en-pages/Marque-Kaporal.dc.html"
     },
     {
       "source": "/en/brands/redskins",
-      "destination": "/Marque-Redskins.dc.html"
+      "destination": "/en-pages/Marque-Redskins.dc.html"
     },
     {
       "source": "/en/brands/maison-blaggio",
-      "destination": "/Marque-Blaggio.dc.html"
+      "destination": "/en-pages/Marque-Blaggio.dc.html"
     },
     {
       "source": "/en/brands/polo-team",
-      "destination": "/Marque-PoloTeam.dc.html"
+      "destination": "/en-pages/Marque-PoloTeam.dc.html"
     },
     {
       "source": "/en/brands/ellesse",
-      "destination": "/Marque-Ellesse.dc.html"
+      "destination": "/en-pages/Marque-Ellesse.dc.html"
     }
   ],
   "redirects": [
@@ -1213,5 +1213,6 @@
       "destination": "/marques/ellesse",
       "permanent": true
     }
-  ]
+  ],
+  "buildCommand": "node scripts/build-en-pages.mjs"
 }

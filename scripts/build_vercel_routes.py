@@ -74,7 +74,11 @@ new = [
 FICHE = {'kaporal': 'Fiche-Produit', 'redskins': 'Fiche-Redskins', 'polo-team': 'Fiche-PoloTeam', 'maison-blaggio': 'Fiche-Blaggio', 'ellesse': 'Fiche-Ellesse'}
 fiches = [{'source': f'/marques/{b}/produit', 'destination': f'/{f}.dc.html'} for b, f in FICHE.items()]
 v['rewrites'] = KEEP + new[:6] + fiches + new[6:]
-v['rewrites'] = v['rewrites'] + [{'source': k, 'destination': f'/{d}.dc.html'} for k, d in {**DC, **EN}.items()]
+v['rewrites'] = v['rewrites'] + [{'source': k, 'destination': f'/{d}.dc.html'} for k, d in DC.items()]
+# Les URL /en/… servent la copie anglaise de la page (en-tête SEO en anglais), générée à chaque déploiement
+# par scripts/build-en-pages.mjs dans en-pages/ (dossier jamais enregistré dans le dépôt).
+v['rewrites'] += [{'source': k, 'destination': f'/en-pages/{d}.dc.html'} for k, d in EN.items()]
+v['buildCommand'] = 'node scripts/build-en-pages.mjs'
 if '--live' in sys.argv:
     v['headers'] = [h for h in v.get('headers', []) if not (h.get('source') == '/(.*)' and any(x['key'] == 'X-Robots-Tag' for x in h['headers']))]
 v['redirects'] = [{'source': a, 'destination': b, 'permanent': True} for a, b in REDIRECTS]
