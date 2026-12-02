@@ -79,6 +79,8 @@ v['rewrites'] = v['rewrites'] + [{'source': k, 'destination': f'/{d}.dc.html'} f
 # par scripts/build-en-pages.mjs dans en-pages/ (dossier jamais enregistré dans le dépôt).
 v['rewrites'] += [{'source': k, 'destination': f'/en-pages/{d}.dc.html'} for k, d in EN.items()]
 v['buildCommand'] = 'node scripts/build-en-pages.mjs'
+# Avec une commande de build, Vercel cherche un dossier « public » : on lui indique que le site est à la racine.
+v['outputDirectory'] = '.'
 if '--live' in sys.argv:
     v['headers'] = [h for h in v.get('headers', []) if not (h.get('source') == '/(.*)' and any(x['key'] == 'X-Robots-Tag' for x in h['headers']))]
 v['redirects'] = [{'source': a, 'destination': b, 'permanent': True} for a, b in REDIRECTS]

@@ -1214,5 +1214,6 @@
       "permanent": true
     }
   ],
-  "buildCommand": "node scripts/build-en-pages.mjs"
+  "buildCommand": "node scripts/build-en-pages.mjs",
+  "outputDirectory": "."
 }
