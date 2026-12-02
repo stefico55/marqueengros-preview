@@ -1139,17 +1139,17 @@
       "permanent": true
     },
     {
-      "source": "/produit/:path*",
+      "source": "/produit(.*)",
       "destination": "/collections",
       "permanent": true
     },
     {
-      "source": "/category/:path*",
+      "source": "/category(.*)",
       "destination": "/collections",
       "permanent": true
     },
     {
-      "source": "/politique-de-confidentialite/:path*",
+      "source": "/politique-de-confidentialite(.*)",
       "destination": "/confidentialite",
       "permanent": true
     },

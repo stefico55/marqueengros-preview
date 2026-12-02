@@ -46,8 +46,9 @@ REDIRECTS = [
     ('/produit/pantalon-(.*)', '/vetements/pantalons'), ('/produit/(doudoune|blouson|parka)-(.*)', '/vetements/blousons'),
     ('/produit/(veste)-(.*)', '/vetements/vestes'), ('/produit/(sweat|hoodie)-(.*)', '/vetements/sweats'),
     ('/produit/(polo)-(.*)', '/vetements/polos'), ('/produit/(t-shirt|tee-shirt|tshirt)-(.*)', '/vetements/t-shirts'),
-    ('/produit/:path*', '/collections'), ('/category/:path*', '/collections'),
-    ('/politique-de-confidentialite/:path*', '/confidentialite'),
+    # (.*) et non :path* : les URL WordPress finissent par une barre oblique, que :path* ne capte pas sur Vercel
+    ('/produit(.*)', '/collections'), ('/category(.*)', '/collections'),
+    ('/politique-de-confidentialite(.*)', '/confidentialite'),
     # 3. Fichiers .dc.html -> URL propre (une seule adresse par page)
     ('/Main.dc.html', '/'),
 ] + [(f'/{d}.dc.html', k) for k, d in DC.items() if d not in NO_DC_REDIRECT]
