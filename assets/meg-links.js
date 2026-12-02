@@ -65,6 +65,16 @@
     var en = english();
     var as = document.querySelectorAll('a[href*=".dc.html"], a[data-dc]');
     for (var i = 0; i < as.length; i++) fix(as[i], en);
+    // liens vers les pages statiques (blog, marques du marché) : adresse et libellé de la langue affichée
+    var st = document.querySelectorAll('a[data-meg-en]');
+    for (var j = 0; j < st.length; j++) {
+      var b = st[j];
+      if (!b.getAttribute('data-meg-fr')) { b.setAttribute('data-meg-fr', b.getAttribute('href')); b.setAttribute('data-meg-fr-label', b.textContent); }
+      var h = b.getAttribute(en ? 'data-meg-en' : 'data-meg-fr');
+      var t = (en && b.getAttribute('data-meg-en-label')) || b.getAttribute('data-meg-fr-label');
+      if (b.getAttribute('href') !== h) b.setAttribute('href', h);
+      if (b.textContent !== t) b.textContent = t;
+    }
     syncAddress(en);
   }
   function schedule() {

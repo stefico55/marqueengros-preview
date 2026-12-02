@@ -51,7 +51,10 @@ REDIRECTS = [
     ('/politique-de-confidentialite(.*)', '/confidentialite'),
     # 3. Fichiers .dc.html -> URL propre (une seule adresse par page)
     ('/Main.dc.html', '/'),
-] + [(f'/{d}.dc.html', k) for k, d in DC.items() if d not in NO_DC_REDIRECT]
+] + [(f'/{d}.dc.html', k) for k, d in DC.items() if d not in NO_DC_REDIRECT] + [
+    # 4. Barre oblique finale -> même adresse sans barre (sinon 404). /en/ est exclu : c'est l'adresse canonique de l'accueil anglais.
+    ('/((?!en/?$).+)/', '/$1'),
+]
 v = json.load(open('vercel.json'))
 KEEP = [r for r in v['rewrites'] if r['source'].startswith('/_blob/') or r['source'] == '/']
 cats = [('/vetements/', 'fr'), ('/en/clothing/', 'en')]

@@ -51,6 +51,9 @@ function toEnglish(html, page) {
   let head = html.slice(0, a), seo = html.slice(a, b), rest = html.slice(b);
 
   head = setAttr(head, /(<html[^>]*\blang=")[^"]*(")/, 'en', 'html lang');
+  // Liens de pied de page vers les pages statiques (blog, marques du marché) : adresse et libellé anglais dès le HTML servi.
+  rest = rest.replace(/<a class="meg-fl" href="([^"]+)" data-meg-en="([^"]+)"( data-meg-en-label="([^"]+)")?>([^<]*)<\/a>/g,
+    (m, fr, enHref, lab, enLabel, label) => `<a class="meg-fl" href="${enHref}" data-meg-fr="${fr}" data-meg-fr-label="${label}" data-meg-en="${enHref}"${lab || ''}>${enLabel || label}</a>`);
   head = setAttr(head, /(<title>)[^<]*(<\/title>)/, title, 'title');
 
   seo = setAttr(seo, /(<meta name="description" content=")[^"]*(")/, desc, 'description');

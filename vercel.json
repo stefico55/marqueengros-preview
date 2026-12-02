@@ -1212,6 +1212,11 @@
       "source": "/Marque-Ellesse.dc.html",
       "destination": "/marques/ellesse",
       "permanent": true
+    },
+    {
+      "source": "/((?!en/?$).+)/",
+      "destination": "/$1",
+      "permanent": true
     }
   ],
   "buildCommand": "node scripts/build-en-pages.mjs",
