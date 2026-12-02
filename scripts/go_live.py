@@ -16,12 +16,19 @@ import glob, os, re, subprocess, sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CHECK = '--check' in sys.argv
 NOINDEX_PAGES = ('Fiche-', 'Favoris')
+# En-tête des pages .dc.html servies en URL propre (/marques/kaporal, /en/contact…) :
+#  - <base href="/"> : les chemins relatifs (assets, liens) restent valables quelle que soit l'URL ;
+#  - une URL /en/… affiche la version anglaise ;
+#  - les ancres internes (#catalogue) restent sur la page malgré la balise base.
+HEAD = ('<base href="/">\n<script>(function(){try{if(/^\\/en(\\/|$)/.test(location.pathname))localStorage.setItem("meg-lang","en")}catch(e){}'
+        'document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest(\'a[href^="#"]\');if(!a)return;'
+        'var h=a.getAttribute("href");e.preventDefault();if(h.length>1){var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView({behavior:"smooth"})}})})()</script>')
 changed = []
 for f in sorted(glob.glob('*.dc.html')):
     t = o = open(f, encoding='utf-8').read()
     val = 'noindex, follow' if f.startswith(NOINDEX_PAGES) else 'index, follow, max-image-preview:large'
     t = re.sub(r'<meta name="robots" content="[^"]*">(<!--[^>]*PRÉ-LANCEMENT[^>]*-->)?', f'<meta name="robots" content="{val}">', t)
-    if '<base ' not in t: t = t.replace('<head>', '<head>\n<base href="/">', 1)
+    if '<base ' not in t: t = t.replace('<head>', '<head>\n' + HEAD, 1)
     if t != o:
         changed.append((f, val))
         if not CHECK: open(f, 'w', encoding='utf-8').write(t)

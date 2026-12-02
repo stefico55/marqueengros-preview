@@ -907,6 +907,114 @@
     {
       "source": "/en/market-brands",
       "destination": "/marches/en.html"
+    },
+    {
+      "source": "/collections",
+      "destination": "/Collection.dc.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/Contact.dc.html"
+    },
+    {
+      "source": "/compte-pro",
+      "destination": "/Compte-Pro.dc.html"
+    },
+    {
+      "source": "/mentions-legales",
+      "destination": "/Mentions-Legales.dc.html"
+    },
+    {
+      "source": "/cgv",
+      "destination": "/CGV.dc.html"
+    },
+    {
+      "source": "/confidentialite",
+      "destination": "/Confidentialite.dc.html"
+    },
+    {
+      "source": "/livraison",
+      "destination": "/Livraison.dc.html"
+    },
+    {
+      "source": "/favoris",
+      "destination": "/Favoris.dc.html"
+    },
+    {
+      "source": "/marques/kaporal",
+      "destination": "/Marque-Kaporal.dc.html"
+    },
+    {
+      "source": "/marques/redskins",
+      "destination": "/Marque-Redskins.dc.html"
+    },
+    {
+      "source": "/marques/maison-blaggio",
+      "destination": "/Marque-Blaggio.dc.html"
+    },
+    {
+      "source": "/marques/polo-team",
+      "destination": "/Marque-PoloTeam.dc.html"
+    },
+    {
+      "source": "/marques/ellesse",
+      "destination": "/Marque-Ellesse.dc.html"
+    },
+    {
+      "source": "/en",
+      "destination": "/Main.dc.html"
+    },
+    {
+      "source": "/en/",
+      "destination": "/Main.dc.html"
+    },
+    {
+      "source": "/en/collections",
+      "destination": "/Collection.dc.html"
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/Contact.dc.html"
+    },
+    {
+      "source": "/en/trade-account",
+      "destination": "/Compte-Pro.dc.html"
+    },
+    {
+      "source": "/en/mentions-legales",
+      "destination": "/Mentions-Legales.dc.html"
+    },
+    {
+      "source": "/en/terms",
+      "destination": "/CGV.dc.html"
+    },
+    {
+      "source": "/en/privacy",
+      "destination": "/Confidentialite.dc.html"
+    },
+    {
+      "source": "/en/delivery",
+      "destination": "/Livraison.dc.html"
+    },
+    {
+      "source": "/en/brands/kaporal",
+      "destination": "/Marque-Kaporal.dc.html"
+    },
+    {
+      "source": "/en/brands/redskins",
+      "destination": "/Marque-Redskins.dc.html"
+    },
+    {
+      "source": "/en/brands/maison-blaggio",
+      "destination": "/Marque-Blaggio.dc.html"
+    },
+    {
+      "source": "/en/brands/polo-team",
+      "destination": "/Marque-PoloTeam.dc.html"
+    },
+    {
+      "source": "/en/brands/ellesse",
+      "destination": "/Marque-Ellesse.dc.html"
     }
   ],
   "redirects": [
@@ -922,7 +1030,7 @@
     },
     {
       "source": "/conditions-b2b",
-      "destination": "/compte-pro",
+      "destination": "/cgv",
       "permanent": true
     },
     {
@@ -951,8 +1059,158 @@
       "permanent": true
     },
     {
-      "source": "/lookbook/paragoose",
+      "source": "/lookbook/:marque",
       "destination": "/collections",
+      "permanent": true
+    },
+    {
+      "source": "/lookbook",
+      "destination": "/collections",
+      "permanent": true
+    },
+    {
+      "source": "/LOOKBOOK-POLO-TEAM-(.*)",
+      "destination": "/marques/polo-team",
+      "permanent": true
+    },
+    {
+      "source": "/LOOKBOOK-MAISON-BLAGGIO-(.*)",
+      "destination": "/marques/maison-blaggio",
+      "permanent": true
+    },
+    {
+      "source": "/LOOKBOOK-KAPORAL-(.*)",
+      "destination": "/marques/kaporal",
+      "permanent": true
+    },
+    {
+      "source": "/LOOKBOOK-REDSKINS-(.*)",
+      "destination": "/marques/redskins",
+      "permanent": true
+    },
+    {
+      "source": "/LOOKBOOK-ELLESSE-(.*)",
+      "destination": "/marques/ellesse",
+      "permanent": true
+    },
+    {
+      "source": "/LOOKBOOK-(.*)",
+      "destination": "/collections",
+      "permanent": true
+    },
+    {
+      "source": "/produit/(jeans|jean)-(.*)",
+      "destination": "/vetements/jeans",
+      "permanent": true
+    },
+    {
+      "source": "/produit/bermuda-(.*)",
+      "destination": "/vetements/bermudas",
+      "permanent": true
+    },
+    {
+      "source": "/produit/pantalon-(.*)",
+      "destination": "/vetements/pantalons",
+      "permanent": true
+    },
+    {
+      "source": "/produit/(doudoune|blouson|parka)-(.*)",
+      "destination": "/vetements/blousons",
+      "permanent": true
+    },
+    {
+      "source": "/produit/(veste)-(.*)",
+      "destination": "/vetements/vestes",
+      "permanent": true
+    },
+    {
+      "source": "/produit/(sweat|hoodie)-(.*)",
+      "destination": "/vetements/sweats",
+      "permanent": true
+    },
+    {
+      "source": "/produit/(polo)-(.*)",
+      "destination": "/vetements/polos",
+      "permanent": true
+    },
+    {
+      "source": "/produit/(t-shirt|tee-shirt|tshirt)-(.*)",
+      "destination": "/vetements/t-shirts",
+      "permanent": true
+    },
+    {
+      "source": "/produit/:path*",
+      "destination": "/collections",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/collections",
+      "permanent": true
+    },
+    {
+      "source": "/politique-de-confidentialite/:path*",
+      "destination": "/confidentialite",
+      "permanent": true
+    },
+    {
+      "source": "/Main.dc.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Collection.dc.html",
+      "destination": "/collections",
+      "permanent": true
+    },
+    {
+      "source": "/Contact.dc.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/Mentions-Legales.dc.html",
+      "destination": "/mentions-legales",
+      "permanent": true
+    },
+    {
+      "source": "/CGV.dc.html",
+      "destination": "/cgv",
+      "permanent": true
+    },
+    {
+      "source": "/Confidentialite.dc.html",
+      "destination": "/confidentialite",
+      "permanent": true
+    },
+    {
+      "source": "/Livraison.dc.html",
+      "destination": "/livraison",
+      "permanent": true
+    },
+    {
+      "source": "/Marque-Kaporal.dc.html",
+      "destination": "/marques/kaporal",
+      "permanent": true
+    },
+    {
+      "source": "/Marque-Redskins.dc.html",
+      "destination": "/marques/redskins",
+      "permanent": true
+    },
+    {
+      "source": "/Marque-Blaggio.dc.html",
+      "destination": "/marques/maison-blaggio",
+      "permanent": true
+    },
+    {
+      "source": "/Marque-PoloTeam.dc.html",
+      "destination": "/marques/polo-team",
+      "permanent": true
+    },
+    {
+      "source": "/Marque-Ellesse.dc.html",
+      "destination": "/marques/ellesse",
       "permanent": true
     }
   ]
