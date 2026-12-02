@@ -326,7 +326,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     ls.forEach(function (l) { body.push('- ' + l.brand + ' ' + l.name + (l.colour ? ' (' + l.colour + ')' : '') + (isLate(l) ? ' [livraison à partir du ' + fdate(l.ship) + ']' : '') + ' : ' + l.n + ' pack(s) x ' + l.pcs + ' = ' + l.pieces + ' pièces' + (l.total == null ? '' : ' · ' + l.total.toFixed(2) + ' € HT')); });
     body.push('', 'TOTAL : ' + s.packs + ' packs · ' + s.pieces + ' pièces' + (s.missing ? '' : ' · ' + s.ht.toFixed(2) + ' € HT / ' + s.ttc.toFixed(2) + ' € TTC'));
     window.MEGFORM.send('contact', {
-      email: c.email, name: c.name, company: c.company, phone: c.phone, siret: c.siret, tva: c.tva, lang: 'fr', page: 'Commande',
+      email: c.email, name: c.name, company: c.company, phone: c.phone, siret: c.siret, tva: c.tva, lang: (function(){try{return localStorage.getItem('meg-lang')==='en'?'en':'fr';}catch(e){return 'fr';}})(), page: 'Commande',
       subject: (test ? 'TEST – ' : '') + 'Commande ' + orderNo, message: body.join('\n')
     }).then(function (r) {
       sending = false;
