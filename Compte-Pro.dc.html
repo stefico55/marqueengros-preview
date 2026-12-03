@@ -814,7 +814,7 @@ class Component extends DCLogic {
         const em = g('lemail'), pw = (document.querySelector('[data-f="lpwd"]') || {}).value || '';
         if (!em || !pw) { this.setState({ loginErr: en ? 'Enter your email and password.' : 'Saisissez votre e-mail et votre mot de passe.' }); return; }
         M.signIn(em, pw).then((r) => {
-          if (r.ok) { this._pn = 0; this.setState({ loginErr: '', px: Date.now() }); }
+          if (r.ok) { this._pn = 0; this.setState({ loginErr: '', px: Date.now() }); try { if (!(this._meta && !this._meta.siret)) setTimeout(() => { location.href = en ? '/en' : '/'; }, 150); } catch (x) {} }
           else this.setState({ loginErr: r.error === 'email_not_confirmed' ? (en ? 'Please confirm your email first (check your inbox).' : 'Confirmez d’abord votre adresse e-mail (voir votre boîte de réception).') : (en ? 'Incorrect email or password.' : 'E-mail ou mot de passe incorrect.') });
         });
       },
