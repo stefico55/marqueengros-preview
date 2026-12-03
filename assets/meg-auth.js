@@ -88,6 +88,37 @@
         return r.ok ? { ok: true } : { ok: false, error: r.body && r.body.error_code === 'weak_password' ? 'weak' : 'other' };
       });
     },
+    // Connexion / inscription avec Google (Supabase Auth, fournisseur Google)
+    signInGoogle: function () {
+      var back = encodeURIComponent(location.origin + location.pathname);
+      location.href = URL + '/auth/v1/authorize?provider=google&redirect_to=' + back;
+    },
+    // Au retour de Google : la session arrive dans l'adresse (#access_token=...). On l'enregistre.
+    oauthSession: function () {
+      var h = (location.hash || '').replace(/^#/, ''), q = {};
+      h.split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
+      if (!q.access_token || q.type === 'recovery') return Promise.resolve(null);
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      var s = { access_token: q.access_token, refresh_token: q.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (parseInt(q.expires_in, 10) || 3600), email: null };
+      write(s); prices = null;
+      return call('/auth/v1/user', { headers: head(q.access_token) }).then(function (r) {
+        if (r.ok) { s.email = r.body.email; write(s); }
+        return { ok: r.ok };
+      });
+    },
+    // Informations du profil pro enregistrées sur le compte (SIRET, société...) ; null si pas de vraie session
+    profileMeta: function () {
+      return token().then(function (t) {
+        if (!t) return null;
+        return call('/auth/v1/user', { headers: head(t) }).then(function (r) { return r.ok ? (r.body.user_metadata || {}) : null; });
+      });
+    },
+    updateProfile: function (meta) {
+      return token().then(function (t) {
+        if (!t) return { ok: false };
+        return call('/auth/v1/user', { method: 'PUT', headers: head(t), body: JSON.stringify({ data: meta }) }).then(function (r) { return { ok: r.ok }; });
+      });
+    },
     signOut: function () {
       var s = read();
       write(null); prices = null;
