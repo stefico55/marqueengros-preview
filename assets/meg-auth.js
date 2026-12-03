@@ -212,6 +212,11 @@
       if (a && a.style.display !== 'none') { a.style.display = 'none'; a.setAttribute('data-meg-pre', '1'); }
     }
   }
+  /* Change le texte sans retirer les noeuds que React possède (évite « removeChild ») : on réécrit la valeur des noeuds texte existants. */
+  function setTxt(el, txt) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, first = null;
+    while ((n = w.nextNode())) { if (!n.nodeValue.trim()) continue; if (!first) { first = n; if (n.nodeValue !== txt) n.nodeValue = txt; } else if (n.nodeValue) n.nodeValue = ''; }
+  }
   function patch() {
     hidePre();
     var box = document.querySelector('.m-hdr header>div:last-child');
@@ -225,7 +230,7 @@
       var u = box.querySelector('a.m-usr');
       if (u && M.hasSession()) {
         var ini = M.initials();
-        if (u.getAttribute('data-ini') !== ini) { u.setAttribute('data-ini', ini); u.innerHTML = '<span class="meg-ini">' + ini + '</span>'; u.title = (en0 ? 'My account' : 'Mon compte') + (M.email() ? ' · ' + M.email() : ''); }
+        if (u.getAttribute('data-ini') !== ini) { u.setAttribute('data-ini', ini); u.title = (en0 ? 'My account' : 'Mon compte') + (M.email() ? ' · ' + M.email() : ''); }
       }
     }
     document.documentElement.classList.toggle('meg-pro', M.hasSession() && M.status() !== 'pending');
@@ -233,8 +238,8 @@
     var en = /^en/i.test(document.documentElement.lang || '');
     var as = document.querySelectorAll('.m-selwrap a[href="Compte-Pro.dc.html"]');
     for (var i = 0; i < as.length; i++) {
-      var a = as[i]; a.setAttribute('href', 'Commande.html'); a.textContent = en ? 'Confirm my selection' : 'Valider ma sélection';
-      var n = a.nextElementSibling; if (n && n.tagName === 'SPAN') n.textContent = en ? 'Free delivery from €5,000 excl. VAT · you review your order before sending it.' : 'Livraison offerte dès 5 000 € HT · vous relisez votre bon avant envoi.';
+      var a = as[i]; a.setAttribute('href', 'Commande.html'); setTxt(a, en ? 'Confirm my selection' : 'Valider ma sélection');
+      var n = a.nextElementSibling; if (n && n.tagName === 'SPAN') setTxt(n, en ? 'Free delivery from €5,000 excl. VAT · you review your order before sending it.' : 'Livraison offerte dès 5 000 € HT · vous relisez votre bon avant envoi.');
     }
   }
   /* Panneau « Ma sélection » / « Mes favoris » : tiroir latéral pleine hauteur sur ordinateur ; compte déjà ouvert : plus de bouton « Ouvrir mon compte pro ». */
@@ -249,7 +254,7 @@
     '.m-selwrap>div>div:last-child{margin-top:auto;padding:18px 24px 26px!important;border-top:1px solid #E3E5E8}}' +
     '.meg-tel{display:none;flex-direction:column;align-items:flex-end;justify-content:center;margin-right:16px;line-height:1.25;white-space:nowrap}.meg-tel a{color:#fff;text-decoration:none}.meg-tel a:first-child{font:700 12px/1.25 Inter,sans-serif;letter-spacing:.02em}.meg-tel a:last-child{font:500 12px/1.25 Inter,sans-serif;color:#C9CED6}.meg-tel a:hover{text-decoration:underline}' +
     '@media(min-width:1000px){.meg-tel{display:flex}}' +
-    '.m-hdr header>div:last-child>a.m-usr{order:9}.m-hdr a.m-usr .meg-ini{display:flex!important;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#fff;color:#14171C;font:800 13px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.02em}' +
+    '.m-hdr header>div:last-child>a.m-usr{order:9}.m-hdr a.m-usr[data-ini]{font-size:0!important}.m-hdr a.m-usr[data-ini]>*{display:none!important}.m-hdr a.m-usr[data-ini]::before{content:attr(data-ini);display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#fff;color:#14171C;font:800 13px/1 "Inter Tight",Inter,sans-serif;letter-spacing:.02em}' +
     'html.meg-pro .m-hdr header>div>a[href="Compte-Pro.dc.html"]:not(.m-usr),html.meg-pro .m-cta{display:none!important}';
   document.head.appendChild(st);
   document.addEventListener('click', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('m-selwrap')) { var x = t.querySelector('.m-selx'); if (x) x.click(); } });
