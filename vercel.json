@@ -1018,6 +1018,10 @@
     }
   ],
   "redirects": [
+    {"source": "/marques/maison-blaggio/jotro", "destination": "/marques/maison-blaggio", "permanent": true},
+    {"source": "/marques/maison-blaggio/jynro", "destination": "/marques/maison-blaggio", "permanent": true},
+    {"source": "/en/brands/maison-blaggio/jotro", "destination": "/en/brands/maison-blaggio", "permanent": true},
+    {"source": "/en/brands/maison-blaggio/jynro", "destination": "/en/brands/maison-blaggio", "permanent": true},
     {
       "source": "/licences",
       "destination": "/collections",
