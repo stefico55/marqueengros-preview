@@ -141,16 +141,22 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
  body.doc .wrap{padding:16px 0 60px}
  body.doc .steps,body.doc .noprint{margin-left:16px;margin-right:16px}
 }
-@page{size:A4 portrait;margin:0}
+@page{size:A4 portrait;margin:13mm 0 15mm;@bottom-right{content:"Page " counter(page) " / " counter(pages);font:500 9px 'IBM Plex Mono',monospace;color:#7A818B;margin-right:13mm}}
+@page :first{margin-top:0}
 @media print{
  .printonly{display:block!important}
  body,body.doc{background:#fff}
  .m-hdr,.top,.testbar,.steps,.noprint{display:none!important}
  .wrap,body.doc .wrap{padding:0!important;max-width:none}
- .paper{box-shadow:none;zoom:1!important;width:210mm;min-height:0;height:296mm;padding:12mm 13mm 10mm}
- .p-band{margin:-12mm -13mm 12px;padding:8mm 13mm}
+ .paper{display:block;box-shadow:none;zoom:1!important;width:210mm;min-height:0;height:auto;overflow:visible;padding:0 13mm}
+ .p-band{margin:0 -13mm 12px;padding:8mm 13mm}
  .pw{padding:0}
  html,body{height:auto}
+ .paper thead{display:table-header-group}
+ .paper tr,.p-card,.p-foot,.p-sign,.p-line,.p-legal{break-inside:avoid;page-break-inside:avoid}
+ .p-line{margin-top:0}
+ .p-legal{margin-top:10px}
+ .p-sign{margin-top:18px}
 }
 </style>
 <script src="/assets/meg-consent.js" defer></script>
@@ -283,7 +289,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       '<div class="p-sign"><div>Bon pour accord · date, signature et cachet du client</div><div>Réservé à Marque en Gros · validation de la commande</div></div>' +
       '<div class="p-line"><span><b>Règlement</b> : paiement comptant à la commande · ' + cb(pay === 'virement') + ' virement bancaire &nbsp; ' + cb(pay === 'cb') + ' carte bancaire (CB)</span></div>' +
       '<div class="p-line"><span><b>Livraison</b> : ' + (lateInfo(ls).any ? '<b class="late">' + lateTxt(lateInfo(ls)).replace(/<\/?b>/g, '') + '</b> · ' : '') + (!s.missing && s.ht >= FRANCO ? '<b>Livraison offerte</b> (franco de port atteint)' : '<b>Franco de port dès 5 000 € HT</b>') + ' · disponibilités et délai confirmés par votre commercial à réception du bon.' + '</span></div>' +
-      '<div class="p-legal"><span>Marque en Gros · 13 rue Spontini · 75116 Paris<br>' + (test ? 'Document de démonstration : aucun engagement, tarifs et coordonnées fictifs.' : 'Vente aux professionnels uniquement.') + '</span><span style="text-align:right">' + esc(orderNo) + '<br>Page 1</span></div>' +
+      '<div class="p-legal"><span>Marque en Gros · 13 rue Spontini · 75116 Paris<br>' + (test ? 'Document de démonstration : aucun engagement, tarifs et coordonnées fictifs.' : 'Vente aux professionnels uniquement.') + '</span><span style="text-align:right">' + esc(orderNo) + '</span></div>' +
       '</div></div>';
     return h;
   }
