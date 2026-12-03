@@ -151,7 +151,7 @@
   function clk(e) {
     var b = e.target.closest('[data-ac]'); if (!b || b.disabled) return;
     var a = b.getAttribute('data-ac'), r = b.getAttribute('data-r'), o = A.orders().filter(function (x) { return x.ref === r; })[0];
-    if (a === 'nav') { e.preventDefault(); sec = b.getAttribute('data-s'); editing = asking = false; try { history.replaceState(null, '', '#' + sec); } catch (x) {} render(); return; }
+    if (a === 'nav') { e.preventDefault(); sec = b.getAttribute('data-s'); editing = asking = false; try { history.replaceState(null, '', location.pathname + location.search + '#' + sec); } catch (x) {} render(); return; }
     if (a === 'copy') { try { navigator.clipboard.writeText(A.customerNo()); } catch (x) {} copied = true; render(); setTimeout(function () { copied = false; render(); }, 1800); return; }
     if (a === 'edit') { editing = true; render(); return; }
     if (a === 'cancel') { editing = asking = false; render(); return; }
