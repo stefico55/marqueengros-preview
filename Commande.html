@@ -80,6 +80,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
 .ico:hover{border-color:#14171C}
 .ok{position:relative}
 .late{color:#B45309!important;font-weight:600}
+.err-top{background:#FDECEA;border:1px solid #C0392B;color:#9B2C20;font-size:15px;font-weight:600;padding:14px 18px;margin:0 0 18px;text-align:center}
 .err{color:#C0392B;font-size:13.5px;margin-top:10px;text-align:center}
 
 /* ===== Bon de commande : feuille A4 portrait ===== */
@@ -251,7 +252,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       '<label class="' + (pay === 'cb' ? 'on' : '') + '"><input type="radio" name="pay" data-a="pay" data-k="cb"' + (pay === 'cb' ? ' checked' : '') + '><span>Carte bancaire (CB)<small>Lien de paiement sécurisé envoyé par e-mail</small></span></label>' +
       '</div></div></section>' +
       '<aside><div class="box"><h2>Récapitulatif</h2>' + recap(s, ls) +
-      '<button class="btn" data-a="next">Voir mon bon de commande</button><div class="note">Rien n\'est envoyé à cette étape.</div></div></aside></div>';
+      '<button class="btn" data-a="next">Valider</button><div class="note">Rien n\'est envoyé à cette étape.</div></div></aside></div>';
     return h;
   }
   function f(k, label, v, full) { return '<div class="' + (full ? 'full' : '') + '"><label class="l" for="f-' + k + '">' + label + '</label><input id="f-' + k + '" data-f="' + k + '" value="' + esc(v) + '" autocomplete="off"></div>'; }
@@ -366,7 +367,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       save(o); render();
     } else if (a === 'next') {
       readInputs();
-      if (!c0().email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c0().email) || !c0().company) { var bx = app.querySelector('.cli'); if (bx && !app.querySelector('.err')) bx.insertAdjacentHTML('afterend', '<div class="err">Merci de renseigner au minimum la société et un e-mail valide.</div>'); return; }
+      if (!c0().email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c0().email) || !c0().company) { var old = app.querySelector('.err-top'); if (old) old.remove(); app.insertAdjacentHTML('afterbegin', '<div class="err-top" role="alert">Merci de renseigner au minimum la société et un e-mail valide.</div>'); window.scrollTo({top:0,behavior:'smooth'}); return; }
       step = 2; render(); window.scrollTo(0, 0);
     } else if (a === 'back') { step = 1; render(); window.scrollTo(0, 0); }
     else if (a === 'print') window.print();
