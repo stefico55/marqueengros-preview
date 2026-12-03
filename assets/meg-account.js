@@ -23,7 +23,7 @@
     client: function () {
       var base = demo() && M.demoClient ? M.demoClient() : { email: M.email() || '', name: '', company: '', phone: '', mobile: '', siret: '', tva: '', address: '', zip: '', city: '', baddress: '', bzip: '', bcity: '', country: 'France' };
       var c = {}; for (var k in base) c[k] = base[k];
-      if (!demo() && prof) { ['name', 'company', 'siret', 'tva', 'phone', 'mobile', 'address', 'zip', 'city'].forEach(function (f) { if (prof[f] && !c[f]) c[f] = prof[f]; }); var ch = (prof.details && prof.details.champs) || {}; for (var q in ch) { if (/^(address|adresse)$/i.test(q) && !c.address) c.address = ch[q]; } }
+      if (!demo() && prof) { ['name', 'company', 'siret', 'tva', 'phone', 'mobile', 'address', 'zip', 'city'].forEach(function (f) { if (prof[f] && !c[f]) c[f] = prof[f]; }); var mp = { address: 'delivery_address', zip: 'delivery_zip', city: 'delivery_city', baddress: 'billing_address', bzip: 'billing_zip', bcity: 'billing_city', country: 'country' }; for (var mk in mp) { if (prof[mp[mk]] && (!c[mk] || mk === 'country')) c[mk] = prof[mp[mk]]; } var ch = (prof.details && prof.details.champs) || {}; for (var q in ch) { if (/^(address|adresse)$/i.test(q) && !c.address) c.address = ch[q]; } }
       var ed = edits()[(c.email || '').toLowerCase()] || {}; for (var j in ed) c[j] = ed[j];
       if (!c.baddress) { c.baddress = c.address; c.bzip = c.zip; c.bcity = c.city; }
       return c;
