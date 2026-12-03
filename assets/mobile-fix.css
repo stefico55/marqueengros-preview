@@ -10,3 +10,7 @@
 /* Cartes : arrondi très léger */
 .meg-card,.kp-card>a{border-radius:6px!important}
 .meg-card .meg-ph,.kp-card .kp-ph{border-radius:inherit}
+
+/* Prix et saisons : toujours sur une seule ligne */
+.m-chips button { white-space: nowrap; }
+@media (max-width: 768px) { .m-chips button { font-size: 13px; padding-left: 14px; padding-right: 14px; } }

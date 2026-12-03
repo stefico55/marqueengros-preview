@@ -559,7 +559,7 @@ body:has(.m-selwrap) .m-buy,body:has(.m-selwrap) .m-tabs{display:none!important}
             <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
               <h3 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: 17.6px; letter-spacing: 0.01em; line-height: 1; text-transform: uppercase"><a href="Fiche-PoloTeam.dc.html" onClick="{{m.go}}" style="color: inherit; text-decoration: none">{{m.name}}</a></h3>
               <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B727C">{{m.type}}</span>
-              <div style="{{m.priceStyle}}"><span style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 15px; color: #0E1116">{{m.priceLine}}</span><span style="font-size: 12px; color: #6B727C">{{m.priceSub}}</span></div>
+              <div style="{{m.priceStyle}}"><span style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 15px; color: #0E1116; white-space: nowrap">{{m.priceLine}}</span><span style="font-size: 12px; color: #6B727C; white-space: nowrap">{{m.priceSub}}</span></div>
               <span style="{{m.availStyle}}">{{m.avail}}</span>
               <span style="font-size: 11px; color: #8A9099">{{m.vnote}}</span>
             </div>
@@ -740,7 +740,7 @@ class Component extends DCLogic {
     const seasonChips = [['hiver', T('Hiver')], ['ete', T('Été 27')]].map((x) => ({
       label: x[1], pressed: String(season === x[0]),
       pick: () => { try { localStorage.setItem('meg-season', x[0]); } catch (e) {} this.setState({ season: x[0], ftype: 'Tous', fcol: null, hov: {} }); },
-      style: 'padding: 10px 18px; border-radius: 2px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0.01em; border: 1px solid ' + (season === x[0] ? accent : '#D3D6DA') + '; background: ' + (season === x[0] ? accent : '#FFFFFF') + '; color: ' + (season === x[0] ? '#FFFFFF' : '#0E1116') + ';'
+      style: 'padding: 10px 18px; border-radius: 2px; cursor: pointer; font: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; border: 1px solid ' + (season === x[0] ? accent : '#D3D6DA') + '; background: ' + (season === x[0] ? accent : '#FFFFFF') + '; color: ' + (season === x[0] ? '#FFFFFF' : '#0E1116') + ';'
     }));
     const availTxt = season === 'ete' ? T('Collection Été 27') : '';
     const availStyle = season === 'ete' ? "font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.04em; font-weight: 600; color: #B45309" : 'display: none';
