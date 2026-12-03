@@ -4,8 +4,8 @@
   if (!raw) return;
   var en = false; try { en = localStorage.getItem('meg-lang') === 'en' || /^\/en\//.test(location.pathname); } catch (e) {}
   var T = en
-    ? { h: 'Thank you for your order', p: 'Your order is being processed.<br>You will receive a confirmation e-mail with payment details and your order form (PDF) <b>within 48 hours</b>.', b: 'Continue browsing' }
-    : { h: 'Merci pour votre commande', p: 'Votre commande va être traitée.<br>Vous recevrez un e-mail de confirmation avec les informations de règlement et votre bon de commande (PDF) <b>sous 48 heures</b>.', b: 'Continuer ma visite' };
+    ? { h: 'Thank you for your order', p: 'Your order will be processed <b>within 48 hours</b>.', b: 'Continue browsing' }
+    : { h: 'Merci pour votre commande', p: 'Votre commande sera traitée <b>sous 48 heures</b>.', b: 'Continuer ma visite' };
   var css = document.createElement('style');
   css.textContent = '#meg-thanks{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,23,28,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:Inter,system-ui,sans-serif}' +
     '#meg-thanks .box{position:relative;background:#fff;color:#14171C;max-width:480px;width:100%;padding:44px 34px 34px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.35)}' +
