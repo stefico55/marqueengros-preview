@@ -136,7 +136,17 @@
     profileMeta: function () {
       return token().then(function (t) {
         if (!t) return null;
-        return call('/auth/v1/user', { headers: head(t) }).then(function (r) { return r.ok ? (r.body.user_metadata || {}) : null; });
+        return call('/auth/v1/user', { headers: head(t) }).then(function (r) {
+          if (r.ok) return r.body.user_metadata || {};
+          // Repli : si le jeton ne permet pas /auth/v1/user, on lit la fiche profil (RLS : la sienne uniquement).
+          return call('/rest/v1/profiles?select=company,siret,phone,full_name,details&limit=1', { headers: head(t) }).then(function (q) {
+            var row = q.ok && q.body && q.body[0]; if (!row) return null;
+            var d = (row.details && typeof row.details === 'object') ? row.details : {}, m = {};
+            for (var k in d) if (d[k] != null && typeof d[k] !== 'object') m[k] = d[k];
+            if (row.company) m.company = row.company; if (row.siret) m.siret = row.siret; if (row.phone) m.phone = row.phone; if (row.full_name) m.name = row.full_name;
+            return m;
+          });
+        });
       });
     },
     // Le compte a-t-il été validé par l'équipe (profiles.approved) ? false si inconnu.
