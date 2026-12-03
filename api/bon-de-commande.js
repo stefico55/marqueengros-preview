@@ -6,8 +6,10 @@ const CSS = require('./_bon-css.js');
 const ORIGIN = 'https://marqueengros.com';
 const FRANCO = 5000;
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const eur = (n) => Number(n).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
-const fdate = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+let EN = false;
+const t = (fr, en) => (EN ? en : fr);
+const eur = (n) => (EN ? '€' + Number(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : Number(n).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €');
+const fdate = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString(EN ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 const cb = (on) => '<i class="cbx' + (on ? ' on' : '') + '"></i>';
 const num = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
 const str = (v, n) => String(v == null ? '' : v).slice(0, n || 200);
@@ -22,6 +24,7 @@ function imgUrl(p) {
 }
 
 function buildHtml(o) {
+  EN = o.lang === 'en';
   const c = o.client || {};
   const lines = (Array.isArray(o.lines) ? o.lines : []).slice(0, 200);
   const test = !!o.test;
@@ -32,28 +35,28 @@ function buildHtml(o) {
     const total = num(l.total), unit = num(l.unit);
     const im = imgUrl(l.img);
     return '<tr><td>' + (im ? '<img src="' + esc(im) + '" alt="">' : '') + '</td><td><b>' + esc(str(l.name)) + '</b><div class="sm">' + esc(str(l.brand)) + (l.colour ? ' · ' + esc(str(l.colour)) : '') + '</div>' +
-      (l.ship ? '<div class="sm late">Livraison à partir du ' + esc(fdate(str(l.ship, 10))) + '</div>' : '') + '</td><td class="r">' + esc(num(l.n)) + '</td><td class="r">' + esc(num(l.pieces)) + '</td><td class="r">' + (unit == null ? '—' : eur(unit)) + '</td><td class="r"><b>' + (total == null ? 'sur demande' : eur(total)) + '</b></td></tr>';
+      (l.ship ? '<div class="sm late">' + t('Livraison à partir du ', 'Delivery from ') + esc(fdate(str(l.ship, 10))) + '</div>' : '') + '</td><td class="r">' + esc(num(l.n)) + '</td><td class="r">' + esc(num(l.pieces)) + '</td><td class="r">' + (unit == null ? '—' : eur(unit)) + '</td><td class="r"><b>' + (total == null ? 'sur demande' : eur(total)) + '</b></td></tr>';
   }).join('');
   const packs = num(o.packs) || 0, pieces = num(o.pieces) || 0;
   const franco = !missing && ht >= FRANCO;
-  return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>' + esc(str(o.no)) + '</title>' +
+  return '<!doctype html><html lang="' + (EN ? 'en' : 'fr') + '"><head><meta charset="utf-8"><title>' + esc(str(o.no)) + '</title>' +
     '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">' +
     '<style>' + CSS + '</style></head><body class="doc"><div class="wrap"><div class="pw"><div class="paper" id="paper">' +
     (test ? '<div class="wm">TEST</div>' : '') +
-    '<div class="p-band"><img src="' + ORIGIN + '/assets/logo-marque-en-gros-blanc.svg" alt="Marque en Gros"><span>Bon de commande</span></div>' +
-    '<div class="p-head"><div class="p-seller">13 rue Spontini · 75116 Paris<br>+33 7 68 58 21 14 · info@marqueengros.com<br>Vente réservée aux professionnels</div>' +
-    '<div class="p-doc"><div class="p-kicker">N° de commande</div><div class="p-no">' + esc(str(o.no)) + '</div><div class="p-date">Émis le ' + esc(str(o.date)) + '</div></div></div><div class="p-rule"></div>' +
-    '<div class="p-cards"><div class="p-card"><h3>Adresse de facturation</h3><p><b>' + esc(str(c.company)) + '</b><br>' + esc(str(c.baddress || c.address)) + '<br>' + esc(str(c.bzip || c.zip)) + ' ' + esc(str(c.bcity || c.city)) + (c.country ? ' · ' + esc(str(c.country)) : '') + '</p></div>' +
-    '<div class="p-card"><h3>Adresse de livraison</h3><p><b>' + esc(str(c.company)) + '</b><br>' + esc(str(c.address)) + '<br>' + esc(str(c.zip)) + ' ' + esc(str(c.city)) + (c.country ? ' · ' + esc(str(c.country)) : '') + '</p></div>' +
-    '<div class="p-card w"><h3>Identification</h3><p>' + esc(str(c.name)) + ' · SIRET : ' + esc(str(c.siret)) + ' · TVA : ' + esc(str(c.tva)) + '<br>' + (c.phone ? 'Tél. ' + esc(str(c.phone)) + ' · ' : '') + (c.mobile ? 'Mobile ' + esc(str(c.mobile)) + ' · ' : '') + esc(str(c.email)) + '</p></div></div>' +
-    '<div class="p-sec">Détail de la commande</div>' +
-    '<table><thead><tr><th style="width:44px"></th><th>Désignation</th><th class="r">Packs</th><th class="r">Pièces</th><th class="r">PU HT</th><th class="r">Total HT</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-    '<div class="p-foot"><div class="p-sum"><b>' + packs + ' pack' + (packs > 1 ? 's' : '') + '</b> · <b>' + pieces + ' pièces</b><br>Prix en euros, hors taxes, par pièce. Articles vendus par packs complets.</div>' +
-    '<div class="p-tot"><div><span>Total HT</span><span>' + (missing ? 'à confirmer' : eur(ht)) + '</span></div><div><span>TVA 20 %</span><span>' + (missing ? '—' : eur(tva != null ? tva : ht * 0.2)) + '</span></div><div class="g"><span>Total TTC</span><span>' + (missing ? '—' : eur(ttc != null ? ttc : ht * 1.2)) + '</span></div></div></div>' +
-    '<div class="p-sign"><div>Bon pour accord · date, signature et cachet du client</div><div>Réservé à Marque en Gros · validation de la commande</div></div>' +
-    '<div class="p-line"><span><b>Règlement</b> : paiement comptant à la commande · ' + cb(virement) + ' virement bancaire &nbsp; ' + cb(!virement) + ' carte bancaire (CB)</span></div>' +
-    '<div class="p-line"><span><b>Livraison</b> : ' + (o.late ? '<b class="late">' + esc(str(o.late, 400)) + '</b> · ' : '') + (franco ? '<b>Livraison offerte</b> (franco de port atteint)' : '<b>Franco de port dès 5 000 € HT</b>') + ' · disponibilités et délai confirmés par votre commercial à réception du bon.</span></div>' +
-    '<div class="p-legal"><span>Marque en Gros · 13 rue Spontini · 75116 Paris<br>' + (test ? 'Document de démonstration : aucun engagement, tarifs et coordonnées fictifs.' : 'Vente aux professionnels uniquement.') + '</span><span style="text-align:right">' + esc(str(o.no)) + '</span></div>' +
+    '<div class="p-band"><img src="' + ORIGIN + '/assets/logo-marque-en-gros-blanc.svg" alt="Marque en Gros"><span>' + t('Bon de commande', 'Purchase order') + '</span></div>' +
+    '<div class="p-head"><div class="p-seller">13 rue Spontini · 75116 Paris<br>+33 7 68 58 21 14 · info@marqueengros.com<br>' + t('Vente réservée aux professionnels', 'Trade customers only') + '</div>' +
+    '<div class="p-doc"><div class="p-kicker">' + t('N° de commande', 'Order no.') + '</div><div class="p-no">' + esc(str(o.no)) + '</div><div class="p-date">' + t('Émis le ', 'Issued on ') + esc(str(o.date)) + '</div></div></div><div class="p-rule"></div>' +
+    '<div class="p-cards"><div class="p-card"><h3>' + t('Adresse de facturation', 'Billing address') + '</h3><p><b>' + esc(str(c.company)) + '</b><br>' + esc(str(c.baddress || c.address)) + '<br>' + esc(str(c.bzip || c.zip)) + ' ' + esc(str(c.bcity || c.city)) + (c.country ? ' · ' + esc(str(c.country)) : '') + '</p></div>' +
+    '<div class="p-card"><h3>' + t('Adresse de livraison', 'Delivery address') + '</h3><p><b>' + esc(str(c.company)) + '</b><br>' + esc(str(c.address)) + '<br>' + esc(str(c.zip)) + ' ' + esc(str(c.city)) + (c.country ? ' · ' + esc(str(c.country)) : '') + '</p></div>' +
+    '<div class="p-card w"><h3>' + t('Identification', 'Customer') + '</h3><p>' + esc(str(c.name)) + ' · SIRET : ' + esc(str(c.siret)) + ' · TVA : ' + esc(str(c.tva)) + '<br>' + (c.phone ? t('Tél. ', 'Tel. ') + esc(str(c.phone)) + ' · ' : '') + (c.mobile ? 'Mobile ' + esc(str(c.mobile)) + ' · ' : '') + esc(str(c.email)) + '</p></div></div>' +
+    '<div class="p-sec">' + t('Détail de la commande', 'Order details') + '</div>' +
+    '<table><thead><tr><th style="width:44px"></th><th>' + t('Désignation', 'Item') + '</th><th class="r">Packs</th><th class="r">' + t('Pièces', 'Pieces') + '</th><th class="r">' + t('PU HT', 'Unit excl. VAT') + '</th><th class="r">' + t('Total HT', 'Total excl. VAT') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="p-foot"><div class="p-sum"><b>' + packs + ' pack' + (packs > 1 ? 's' : '') + '</b> · <b>' + pieces + t(' pièces', ' pieces') + '</b><br>' + t('Prix en euros, hors taxes, par pièce. Articles vendus par packs complets.', 'Prices in euros, excluding VAT, per piece. Items sold in full packs.') + '</div>' +
+    '<div class="p-tot"><div><span>' + t('Total HT', 'Total excl. VAT') + '</span><span>' + (missing ? t('à confirmer', 'to be confirmed') : eur(ht)) + '</span></div><div><span>' + t('TVA 20 %', 'VAT 20%') + '</span><span>' + (missing ? '—' : eur(tva != null ? tva : ht * 0.2)) + '</span></div><div class="g"><span>' + t('Total TTC', 'Total incl. VAT') + '</span><span>' + (missing ? '—' : eur(ttc != null ? ttc : ht * 1.2)) + '</span></div></div></div>' +
+    '<div class="p-sign"><div>' + t('Bon pour accord · date, signature et cachet du client', 'Agreed · date, signature and stamp of the customer') + '</div><div>' + t('Réservé à Marque en Gros · validation de la commande', 'Reserved for Marque en Gros · order validation') + '</div></div>' +
+    '<div class="p-line"><span><b>' + t('Règlement', 'Payment') + '</b> : ' + t('paiement comptant à la commande · ', 'cash payment on order · ') + cb(virement) + t(' virement bancaire', ' bank transfer') + ' &nbsp; ' + cb(!virement) + t(' carte bancaire (CB)', ' bank card') + '</span></div>' +
+    '<div class="p-line"><span><b>' + t('Livraison', 'Delivery') + '</b> : ' + (o.late ? '<b class="late">' + esc(str(o.late, 400)) + '</b> · ' : '') + (franco ? t('<b>Livraison offerte</b> (franco de port atteint)', '<b>Free delivery</b> (threshold reached)') : t('<b>Franco de port dès 5 000 € HT</b>', '<b>Free delivery from €5,000 excl. VAT</b>')) + t(' · disponibilités et délai confirmés par votre commercial à réception du bon.', ' · availability and lead time confirmed by your sales contact on receipt of the order.') + '</span></div>' +
+    '<div class="p-legal"><span>Marque en Gros · 13 rue Spontini · 75116 Paris<br>' + (test ? t('Document de démonstration : aucun engagement, tarifs et coordonnées fictifs.', 'Demo document: no commitment, fictitious prices and details.') : t('Vente aux professionnels uniquement.', 'Trade sales only.')) + '</span><span style="text-align:right">' + esc(str(o.no)) + '</span></div>' +
     '</div></div></div></body></html>';
 }
 

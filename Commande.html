@@ -189,11 +189,14 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
   var step = 1, sending = false, sent = null, error = '';
   var client = null, orderNo = null, pay = 'virement', frozen = null;
 
+  var EN = (function () { try { return localStorage.getItem('meg-lang') === 'en' || /^\/en\//.test(location.pathname); } catch (e) { return false; } })();
+  function t(fr, en) { return EN ? en : fr; }
+  var T = t;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function eur(n) { return n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €'; }
+  function eur(n) { return EN ? '€' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €'; }
   function load() { try { var o = JSON.parse(localStorage.getItem(KEY)); return o && o.rows ? o : { rows: {} }; } catch (e) { return { rows: {} }; } }
   function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
-  function today() { var d = new Date(); return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }); }
+  function today() { var d = new Date(); return d.toLocaleDateString(EN ? 'en-GB' : 'fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }); }
   function mkNo() {
     var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
     return 'BC-TEST-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + Math.floor(1000 + Math.random() * 9000);
@@ -212,13 +215,13 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
   /* Articles de collections à venir : livraison à partir d'une date postérieure à la semaine en cours */
   function weekEnd() { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + ((7 - d.getDay()) % 7)); return d; }
   function isLate(l) { return !!l.ship && new Date(l.ship + 'T00:00:00') > weekEnd(); }
-  function fdate(iso) { return new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function fdate(iso) { return new Date(iso + 'T00:00:00').toLocaleDateString(EN ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); }
   function lateInfo(ls) {
     var late = ls.filter(isLate), d = late.reduce(function (m, l) { return l.ship > m ? l.ship : m; }, '');
     return { any: late.length > 0, all: late.length === ls.length && ls.length > 0, date: d ? fdate(d) : '', n: late.length };
   }
   function lateTxt(li) {
-    return li.all ? 'Livraison à partir du <b>' + li.date + '</b> (collection Été 27).' : 'Les articles de la collection Été 27 sont livrés à partir du <b>' + li.date + '</b> ; les autres articles sont expédiés dès confirmation de la commande.';
+    return li.all ? t('Livraison à partir du <b>' + li.date + '</b> (collection Été 27).', 'Delivery from <b>' + li.date + '</b> (Summer 27 collection).') : t('Les articles de la collection Été 27 sont livrés à partir du <b>' + li.date + '</b> ; les autres articles sont expédiés dès confirmation de la commande.', 'Summer 27 collection items are delivered from <b>' + li.date + '</b>; other items ship as soon as the order is confirmed.');
   }
   function sums(ls) {
     var ht = 0, pieces = 0, missing = false;
@@ -232,39 +235,39 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     return client;
   }
   function stepsHtml() {
-    var t = ['1 · Panier', '2 · Bon de commande', '3 · Confirmation'];
+    var t = [T('1 · Panier', '1 · Cart'), T('2 · Bon de commande', '2 · Purchase order'), T('3 · Confirmation', '3 · Confirmation')];
     return '<ol class="steps">' + t.map(function (x, i) { return '<li class="' + (i + 1 === step ? 'on' : i + 1 < step ? 'done' : '') + '">' + x + '</li>'; }).join('') + '</ol>';
   }
 
   function viewCart() {
     var ls = lines(), s = sums(ls), c = ensureClient();
-    if (!ls.length) return stepsHtml() + '<div class="empty"><h1>Votre panier est vide</h1><p class="sub">Ajoutez des modèles à votre sélection pour préparer un bon de commande.</p><a class="btn" style="max-width:300px;margin:0 auto" href="Collection.dc.html">Voir les collections</a></div>';
-    var h = stepsHtml() + '<h1>Mon panier</h1><p class="sub">' + s.packs + ' pack' + (s.packs > 1 ? 's' : '') + ' · ' + s.pieces + ' pièces · vérifiez les quantités puis renseignez vos informations.</p><div class="grid"><section>';
+    if (!ls.length) return stepsHtml() + '<div class="empty"><h1>' + t('Votre panier est vide', 'Your cart is empty') + '</h1><p class="sub">' + t('Ajoutez des modèles à votre sélection pour préparer un bon de commande.', 'Add models to your selection to prepare a purchase order.') + '</p><a class="btn" style="max-width:300px;margin:0 auto" href="Collection.dc.html">' + t('Voir les collections', 'View collections') + '</a></div>';
+    var h = stepsHtml() + '<h1>' + t('Mon panier', 'My cart') + '</h1><p class="sub">' + s.packs + ' pack' + (s.packs > 1 ? 's' : '') + ' · ' + s.pieces + t(' pièces · vérifiez les quantités puis renseignez vos informations.', ' pieces · check the quantities, then fill in your details.') + '</p><div class="grid"><section>';
     ls.forEach(function (l) {
-      h += '<div class="line"><img src="' + esc(l.img) + '" alt="' + esc(l.name) + '"><div><div class="br">' + esc(l.brand) + '</div><div class="nm">' + esc(l.name) + '</div><div class="dt">' + (l.colour ? esc(l.colour) + ' · ' : '') + 'pack de ' + l.pcs + ' pièces' + (l.unit != null ? ' · ' + eur(l.unit) + ' HT / pièce' : '') + '</div>' + (isLate(l) ? '<div class="dt late">Livraison à partir du ' + fdate(l.ship) + '</div>' : '') +
-        '<div><span class="qty"><button data-a="dec" data-k="' + esc(l.key) + '" aria-label="Moins">−</button><span>' + l.n + '</span><button data-a="inc" data-k="' + esc(l.key) + '" aria-label="Plus">+</button></span><button class="rm" data-a="rm" data-k="' + esc(l.key) + '">Retirer</button></div></div>' +
-        '<div class="amt"><b>' + (l.total == null ? 'Prix sur demande' : eur(l.total) + ' HT') + '</b><small>' + l.pieces + ' pièces</small></div></div>';
+      h += '<div class="line"><img src="' + esc(l.img) + '" alt="' + esc(l.name) + '"><div><div class="br">' + esc(l.brand) + '</div><div class="nm">' + esc(l.name) + '</div><div class="dt">' + (l.colour ? esc(l.colour) + ' · ' : '') + t('pack de ' + l.pcs + ' pièces', 'pack of ' + l.pcs + ' pieces') + (l.unit != null ? ' · ' + eur(l.unit) + t(' HT / pièce', ' excl. VAT / piece') : '') + '</div>' + (isLate(l) ? '<div class="dt late">' + t('Livraison à partir du ', 'Delivery from ') + fdate(l.ship) + '</div>' : '') +
+        '<div><span class="qty"><button data-a="dec" data-k="' + esc(l.key) + '" aria-label="' + t('Moins', 'Less') + '">−</button><span>' + l.n + '</span><button data-a="inc" data-k="' + esc(l.key) + '" aria-label="' + t('Plus', 'More') + '">+</button></span><button class="rm" data-a="rm" data-k="' + esc(l.key) + '">' + t('Retirer', 'Remove') + '</button></div></div>' +
+        '<div class="amt"><b>' + (l.total == null ? t('Prix sur demande', 'Price on request') : eur(l.total) + t(' HT', ' excl. VAT')) + '</b><small>' + l.pieces + t(' pièces', ' pieces') + '</small></div></div>';
     });
-    h += '<div class="box" style="margin-top:26px"><h2>Vos informations</h2><div class="cli">' +
-      f('company', 'Société *', c.company, 1) + f('name', 'Contact', c.name) + f('email', 'E-mail *', c.email) + f('phone', 'Téléphone fixe', c.phone) + f('mobile', 'Téléphone mobile', c.mobile) + f('siret', 'SIRET', c.siret) + f('tva', 'N° TVA intracom.', c.tva) +
-      '<div class="full"><label class="l">Adresse de livraison</label></div>' + f('address', 'Adresse', c.address, 1) + f('zip', 'Code postal', c.zip) + f('city', 'Ville', c.city) +
-      '<div class="full"><label class="l">Adresse de facturation</label></div>' + f('baddress', 'Adresse', c.baddress, 1) + f('bzip', 'Code postal', c.bzip) + f('bcity', 'Ville', c.bcity) + '</div></div>' +
-      '<div class="box" style="margin-top:16px"><h2>Règlement · paiement comptant</h2><div class="pay">' +
-      '<label class="' + (pay === 'virement' ? 'on' : '') + '"><input type="radio" name="pay" data-a="pay" data-k="virement"' + (pay === 'virement' ? ' checked' : '') + '><span>Virement bancaire<small>Coordonnées bancaires envoyées avec la confirmation</small></span></label>' +
-      '<label class="' + (pay === 'cb' ? 'on' : '') + '"><input type="radio" name="pay" data-a="pay" data-k="cb"' + (pay === 'cb' ? ' checked' : '') + '><span>Carte bancaire (CB)<small>Lien de paiement sécurisé envoyé par e-mail</small></span></label>' +
+    h += '<div class="box" style="margin-top:26px"><h2>' + t('Vos informations', 'Your details') + '</h2><div class="cli">' +
+      f('company', t('Société *', 'Company *'), c.company, 1) + f('name', t('Contact', 'Contact name'), c.name) + f('email', t('E-mail *', 'Email *'), c.email) + f('phone', t('Téléphone fixe', 'Landline'), c.phone) + f('mobile', t('Téléphone mobile', 'Mobile'), c.mobile) + f('siret', 'SIRET', c.siret) + f('tva', t('N° TVA intracom.', 'EU VAT no.'), c.tva) +
+      '<div class="full"><label class="l">' + t('Adresse de livraison', 'Delivery address') + '</label></div>' + f('address', t('Adresse', 'Address'), c.address, 1) + f('zip', t('Code postal', 'Postcode'), c.zip) + f('city', t('Ville', 'City'), c.city) +
+      '<div class="full"><label class="l">' + t('Adresse de facturation', 'Billing address') + '</label></div>' + f('baddress', t('Adresse', 'Address'), c.baddress, 1) + f('bzip', t('Code postal', 'Postcode'), c.bzip) + f('bcity', t('Ville', 'City'), c.bcity) + '</div></div>' +
+      '<div class="box" style="margin-top:16px"><h2>' + t('Règlement · paiement comptant', 'Payment · cash on order') + '</h2><div class="pay">' +
+      '<label class="' + (pay === 'virement' ? 'on' : '') + '"><input type="radio" name="pay" data-a="pay" data-k="virement"' + (pay === 'virement' ? ' checked' : '') + '><span>' + t('Virement bancaire', 'Bank transfer') + '<small>' + t('Coordonnées bancaires envoyées avec la confirmation', 'Bank details sent with the confirmation') + '</small></span></label>' +
+      '<label class="' + (pay === 'cb' ? 'on' : '') + '"><input type="radio" name="pay" data-a="pay" data-k="cb"' + (pay === 'cb' ? ' checked' : '') + '><span>' + t('Carte bancaire (CB)', 'Bank card') + '<small>' + t('Lien de paiement sécurisé envoyé par e-mail', 'Secure payment link sent by email') + '</small></span></label>' +
       '</div></div></section>' +
-      '<aside><div class="box"><h2>Récapitulatif</h2>' + recap(s, ls) +
-      '<button class="btn" data-a="next">Valider</button><div class="note">Rien n\'est envoyé à cette étape.</div></div></aside></div>';
+      '<aside><div class="box"><h2>' + t('Récapitulatif', 'Summary') + '</h2>' + recap(s, ls) +
+      '<button class="btn" data-a="next">' + t('Valider', 'Confirm') + '</button><div class="note">' + t('Rien n\'est envoyé à cette étape.', 'Nothing is sent at this stage.') + '</div></div></aside></div>';
     return h;
   }
   function f(k, label, v, full) { return '<div class="' + (full ? 'full' : '') + '"><label class="l" for="f-' + k + '">' + label + '</label><input id="f-' + k + '" data-f="' + k + '" value="' + esc(v) + '" autocomplete="off"></div>'; }
   function recap(s, ls) {
-    return '<div class="tot"><span>Pièces</span><span>' + s.pieces + '</span></div>' +
-      '<div class="tot"><span>Total HT</span><span>' + (s.missing ? 'à confirmer' : eur(s.ht)) + '</span></div>' +
-      '<div class="tot"><span>TVA 20 %</span><span>' + (s.missing ? '—' : eur(s.tva)) + '</span></div>' +
-      '<div class="tot big"><span>Total TTC</span><span>' + (s.missing ? '—' : eur(s.ttc)) + '</span></div>' +
-      '<div class="tot"><span>Livraison</span><span>' + (s.missing ? 'à confirmer' : s.ht >= FRANCO ? 'Offerte' : 'à confirmer') + '</span></div>' +
-      (lateInfo(ls).any ? '<div class="note late" style="text-align:left;margin-bottom:8px">' + lateTxt(lateInfo(ls)) + '</div>' : '') + '<div class="note" style="text-align:left">' + (s.missing ? 'Livraison offerte (franco de port) à partir de 5 000 € HT.' : s.ht >= FRANCO ? 'Franco de port atteint : livraison offerte.' : 'Plus que <b>' + eur(FRANCO - s.ht) + ' HT</b> pour la livraison offerte (franco de port à partir de 5 000 € HT).') + '</div>';
+    return '<div class="tot"><span>' + t('Pièces', 'Pieces') + '</span><span>' + s.pieces + '</span></div>' +
+      '<div class="tot"><span>' + t('Total HT', 'Total excl. VAT') + '</span><span>' + (s.missing ? t('à confirmer', 'to be confirmed') : eur(s.ht)) + '</span></div>' +
+      '<div class="tot"><span>' + t('TVA 20 %', 'VAT 20%') + '</span><span>' + (s.missing ? '—' : eur(s.tva)) + '</span></div>' +
+      '<div class="tot big"><span>' + t('Total TTC', 'Total incl. VAT') + '</span><span>' + (s.missing ? '—' : eur(s.ttc)) + '</span></div>' +
+      '<div class="tot"><span>' + t('Livraison', 'Delivery') + '</span><span>' + (s.missing ? t('à confirmer', 'to be confirmed') : s.ht >= FRANCO ? t('Offerte', 'Free') : t('à confirmer', 'to be confirmed')) + '</span></div>' +
+      (lateInfo(ls).any ? '<div class="note late" style="text-align:left;margin-bottom:8px">' + lateTxt(lateInfo(ls)) + '</div>' : '') + '<div class="note" style="text-align:left">' + (s.missing ? t('Livraison offerte (franco de port) à partir de 5 000 € HT.', 'Free delivery from €5,000 excl. VAT.') : s.ht >= FRANCO ? t('Franco de port atteint : livraison offerte.', 'Free delivery threshold reached.') : t('Plus que <b>' + eur(FRANCO - s.ht) + ' HT</b> pour la livraison offerte (franco de port à partir de 5 000 € HT).', 'Only <b>' + eur(FRANCO - s.ht) + ' excl. VAT</b> to go for free delivery (from €5,000 excl. VAT).')) + '</div>';
   }
 
   function viewOrder() {
@@ -273,30 +276,30 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     var test = !!(M.demo && M.demo());
     var chk = function (on, t) { return '<div class="chk ' + (on ? 'on' : 'off') + '"><i></i><span>' + t + '</span></div>'; };
     var h = stepsHtml() + (sent ? '' : '<div class="bar noprint">' +
-      '<button class="btn ghost" data-a="back">← Modifier</button>' +
-      '<button class="btn ghost" data-a="print">Imprimer / PDF</button>' +
-      '<button class="btn red" data-a="send"' + (sending ? ' disabled' : '') + '>' + (sending ? 'Envoi en cours…' : 'Valider ma commande') + '</button></div>' +
+      '<button class="btn ghost" data-a="back">' + t('← Modifier', '← Edit') + '</button>' +
+      '<button class="btn ghost" data-a="print">' + t('Imprimer / PDF', 'Print / PDF') + '</button>' +
+      '<button class="btn red" data-a="send"' + (sending ? ' disabled' : '') + '>' + (sending ? t('Envoi en cours…', 'Sending…') : t('Valider ma commande', 'Place my order')) + '</button></div>' +
       (error ? '<div class="err noprint" style="margin:-6px 0 14px">' + esc(error) + '</div>' : '')) +
       '<div class="pw"><div class="paper" id="paper">' + (test ? '<div class="wm">TEST</div>' : '') +
-      '<div class="p-band"><img src="/assets/logo-marque-en-gros-blanc.svg" alt="Marque en Gros"><span>Bon de commande</span></div>' +
-      '<div class="p-head"><div class="p-seller">13 rue Spontini · 75116 Paris<br>+33 7 68 58 21 14 · info@marqueengros.com<br>Vente réservée aux professionnels</div>' +
-      '<div class="p-doc"><div class="p-kicker">N° de commande</div><div class="p-no">' + esc(orderNo) + '</div><div class="p-date">Émis le ' + today() + '</div></div></div>' +
+      '<div class="p-band"><img src="/assets/logo-marque-en-gros-blanc.svg" alt="Marque en Gros"><span>' + t('Bon de commande', 'Purchase order') + '</span></div>' +
+      '<div class="p-head"><div class="p-seller">13 rue Spontini · 75116 Paris<br>+33 7 68 58 21 14 · info@marqueengros.com<br>' + t('Vente réservée aux professionnels', 'Trade customers only') + '</div>' +
+      '<div class="p-doc"><div class="p-kicker">' + t('N° de commande', 'Order no.') + '</div><div class="p-no">' + esc(orderNo) + '</div><div class="p-date">' + t('Émis le ', 'Issued on ') + today() + '</div></div></div>' +
       '<div class="p-rule"></div>' +
-      '<div class="p-cards"><div class="p-card"><h3>Adresse de facturation</h3><p><b>' + esc(c.company) + '</b><br>' + esc(c.baddress || c.address) + '<br>' + esc(c.bzip || c.zip) + ' ' + esc(c.bcity || c.city) + (c.country ? ' · ' + esc(c.country) : '') + '</p></div>' +
-      '<div class="p-card"><h3>Adresse de livraison</h3><p><b>' + esc(c.company) + '</b><br>' + esc(c.address) + '<br>' + esc(c.zip) + ' ' + esc(c.city) + (c.country ? ' · ' + esc(c.country) : '') + '</p></div>' +
-      '<div class="p-card w"><h3>Identification</h3><p>' + esc(c.name) + ' · SIRET : ' + esc(c.siret) + ' · TVA : ' + esc(c.tva) + '<br>' + (c.phone ? 'Tél. ' + esc(c.phone) + ' · ' : '') + (c.mobile ? 'Mobile ' + esc(c.mobile) + ' · ' : '') + esc(c.email) + '</p></div></div>' +
-      '<div class="p-sec">Détail de la commande</div>' +
-      '<table><thead><tr><th style="width:44px"></th><th>Désignation</th><th class="r">Packs</th><th class="r">Pièces</th><th class="r">PU HT</th><th class="r">Total HT</th></tr></thead><tbody>';
+      '<div class="p-cards"><div class="p-card"><h3>' + t('Adresse de facturation', 'Billing address') + '</h3><p><b>' + esc(c.company) + '</b><br>' + esc(c.baddress || c.address) + '<br>' + esc(c.bzip || c.zip) + ' ' + esc(c.bcity || c.city) + (c.country ? ' · ' + esc(c.country) : '') + '</p></div>' +
+      '<div class="p-card"><h3>' + t('Adresse de livraison', 'Delivery address') + '</h3><p><b>' + esc(c.company) + '</b><br>' + esc(c.address) + '<br>' + esc(c.zip) + ' ' + esc(c.city) + (c.country ? ' · ' + esc(c.country) : '') + '</p></div>' +
+      '<div class="p-card w"><h3>' + t('Identification', 'Customer') + '</h3><p>' + esc(c.name) + ' · SIRET : ' + esc(c.siret) + ' · ' + t('TVA', 'VAT') + ' : ' + esc(c.tva) + '<br>' + (c.phone ? t('Tél. ', 'Tel. ') + esc(c.phone) + ' · ' : '') + (c.mobile ? t('Mobile ', 'Mobile ') + esc(c.mobile) + ' · ' : '') + esc(c.email) + '</p></div></div>' +
+      '<div class="p-sec">' + t('Détail de la commande', 'Order details') + '</div>' +
+      '<table><thead><tr><th style="width:44px"></th><th>' + t('Désignation', 'Item') + '</th><th class="r">Packs</th><th class="r">' + t('Pièces', 'Pieces') + '</th><th class="r">' + t('PU HT', 'Unit excl. VAT') + '</th><th class="r">' + t('Total HT', 'Total excl. VAT') + '</th></tr></thead><tbody>';
     ls.forEach(function (l) {
-      h += '<tr><td><img src="' + esc(l.img) + '" alt=""></td><td><b>' + esc(l.name) + '</b><div class="sm">' + esc(l.brand) + (l.colour ? ' · ' + esc(l.colour) : '') + '</div>' + (isLate(l) ? '<div class="sm late">Livraison à partir du ' + fdate(l.ship) + '</div>' : '') + '</td><td class="r">' + l.n + '</td><td class="r">' + l.pieces + '</td><td class="r">' + (l.unit == null ? '—' : eur(l.unit)) + '</td><td class="r"><b>' + (l.total == null ? 'sur demande' : eur(l.total)) + '</b></td></tr>';
+      h += '<tr><td><img src="' + esc(l.img) + '" alt=""></td><td><b>' + esc(l.name) + '</b><div class="sm">' + esc(l.brand) + (l.colour ? ' · ' + esc(l.colour) : '') + '</div>' + (isLate(l) ? '<div class="sm late">' + t('Livraison à partir du ', 'Delivery from ') + fdate(l.ship) + '</div>' : '') + '</td><td class="r">' + l.n + '</td><td class="r">' + l.pieces + '</td><td class="r">' + (l.unit == null ? '—' : eur(l.unit)) + '</td><td class="r"><b>' + (l.total == null ? t('sur demande', 'on request') : eur(l.total)) + '</b></td></tr>';
     });
     h += '</tbody></table>' +
-      '<div class="p-foot"><div class="p-sum"><b>' + s.packs + ' pack' + (s.packs > 1 ? 's' : '') + '</b> · <b>' + s.pieces + ' pièces</b><br>Prix en euros, hors taxes, par pièce. Articles vendus par packs complets.</div>' +
-      '<div class="p-tot"><div><span>Total HT</span><span>' + (s.missing ? 'à confirmer' : eur(s.ht)) + '</span></div><div><span>TVA 20 %</span><span>' + (s.missing ? '—' : eur(s.tva)) + '</span></div><div class="g"><span>Total TTC</span><span>' + (s.missing ? '—' : eur(s.ttc)) + '</span></div></div></div>' +
-      '<div class="p-sign"><div>Bon pour accord · date, signature et cachet du client</div><div>Réservé à Marque en Gros · validation de la commande</div></div>' +
-      '<div class="p-line"><span><b>Règlement</b> : paiement comptant à la commande · ' + cb(pay === 'virement') + ' virement bancaire &nbsp; ' + cb(pay === 'cb') + ' carte bancaire (CB)</span></div>' +
-      '<div class="p-line"><span><b>Livraison</b> : ' + (lateInfo(ls).any ? '<b class="late">' + lateTxt(lateInfo(ls)).replace(/<\/?b>/g, '') + '</b> · ' : '') + (!s.missing && s.ht >= FRANCO ? '<b>Livraison offerte</b> (franco de port atteint)' : '<b>Franco de port dès 5 000 € HT</b>') + ' · disponibilités et délai confirmés par votre commercial à réception du bon.' + '</span></div>' +
-      '<div class="p-legal"><span>Marque en Gros · 13 rue Spontini · 75116 Paris<br>' + (test ? 'Document de démonstration : aucun engagement, tarifs et coordonnées fictifs.' : 'Vente aux professionnels uniquement.') + '</span><span style="text-align:right">' + esc(orderNo) + '</span></div>' +
+      '<div class="p-foot"><div class="p-sum"><b>' + s.packs + ' pack' + (s.packs > 1 ? 's' : '') + '</b> · <b>' + s.pieces + ' pièces</b><br>' + t('Prix en euros, hors taxes, par pièce. Articles vendus par packs complets.', 'Prices in euros, excluding VAT, per piece. Items sold in full packs.') + '</div>' +
+      '<div class="p-tot"><div><span>' + t('Total HT', 'Total excl. VAT') + '</span><span>' + (s.missing ? t('à confirmer', 'to be confirmed') : eur(s.ht)) + '</span></div><div><span>' + t('TVA 20 %', 'VAT 20%') + '</span><span>' + (s.missing ? '—' : eur(s.tva)) + '</span></div><div class="g"><span>' + t('Total TTC', 'Total incl. VAT') + '</span><span>' + (s.missing ? '—' : eur(s.ttc)) + '</span></div></div></div>' +
+      '<div class="p-sign"><div>' + t('Bon pour accord · date, signature et cachet du client', 'Agreed · date, signature and stamp of the customer') + '</div><div>' + t('Réservé à Marque en Gros · validation de la commande', 'Reserved for Marque en Gros · order validation') + '</div></div>' +
+      '<div class="p-line"><span><b>' + t('Règlement', 'Payment') + '</b> : ' + t('paiement comptant à la commande · ', 'cash payment on order · ') + cb(pay === 'virement') + t(' virement bancaire', ' bank transfer') + ' &nbsp; ' + cb(pay === 'cb') + t(' carte bancaire (CB)', ' bank card') + '</span></div>' +
+      '<div class="p-line"><span><b>' + t('Livraison', 'Delivery') + '</b> : ' + (lateInfo(ls).any ? '<b class="late">' + lateTxt(lateInfo(ls)).replace(/<\/?b>/g, '') + '</b> · ' : '') + (!s.missing && s.ht >= FRANCO ? t('<b>Livraison offerte</b> (franco de port atteint)', '<b>Free delivery</b> (threshold reached)') : t('<b>Franco de port dès 5 000 € HT</b>', '<b>Free delivery from €5,000 excl. VAT</b>')) + t(' · disponibilités et délai confirmés par votre commercial à réception du bon.', ' · availability and lead time confirmed by your sales contact on receipt of the order.') + '</span></div>' +
+      '<div class="p-legal"><span>Marque en Gros · 13 rue Spontini · 75116 Paris<br>' + (test ? t('Document de démonstration : aucun engagement, tarifs et coordonnées fictifs.', 'Demo document: no commitment, fictitious prices and details.') : t('Vente aux professionnels uniquement.', 'Trade sales only.')) + '</span><span style="text-align:right">' + esc(orderNo) + '</span></div>' +
       '</div></div>';
     return h;
   }
@@ -305,21 +308,22 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
 
   function viewDone() {
     var d = '<div class="ok noprint"><div class="mail" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg><i>✓</i></div>' +
-      '<h1>Merci pour votre commande</h1>' +
-      '<p class="msg">Votre commande va être traitée.<br>Vous recevrez un e-mail de confirmation avec les informations de règlement <b>sous 48 heures</b>.</p>' +
-      '<button class="btn pbtn" data-a="print"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M6 14h12v7H6z"/></svg>Imprimer mon bon de commande</button></div>';
+      '<h1>' + t('Merci pour votre commande', 'Thank you for your order') + '</h1>' +
+      '<p class="msg">' + t('Votre commande va être traitée.<br>Vous recevrez un e-mail de confirmation avec les informations de règlement <b>sous 48 heures</b>.', 'Your order is being processed.<br>You will receive a confirmation email with the payment details <b>within 48 hours</b>.') + '</p>' +
+      '<button class="btn pbtn" data-a="print"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M6 14h12v7H6z"/></svg>' + t('Imprimer mon bon de commande', 'Print my purchase order') + '</button></div>';
     var o = viewOrder();
     return d + '<div class="printonly">' + o.slice(o.indexOf('<div class="pw">')) + '</div>';
   }
 
   function render() {
     if (!M.hasSession()) {
-      app.innerHTML = '<div class="empty"><h1>Espace professionnel</h1><p class="sub">Connectez-vous avec votre compte pro validé pour passer commande.</p><a class="btn" style="max-width:300px;margin:0 auto" href="Compte-Pro.dc.html">Me connecter</a></div>';
+      app.innerHTML = '<div class="empty"><h1>' + t('Espace professionnel', 'Trade area') + '</h1><p class="sub">' + t('Connectez-vous avec votre compte pro validé pour passer commande.', 'Sign in with your approved trade account to place an order.') + '</p><a class="btn" style="max-width:300px;margin:0 auto" href="Compte-Pro.dc.html">' + t('Me connecter', 'Sign in') + '</a></div>';
       return;
     }
     app.innerHTML = sent ? viewDone() : step === 1 ? viewCart() : viewOrder();
     document.body.className = (!sent && step === 2) ? 'doc' : '';
     fit();
+    document.getElementById('testbar').textContent = t('MODE TEST · aucune commande réelle · les envois sont marqués « TEST » pour l\'équipe commerciale', 'TEST MODE · no real order · submissions are marked "TEST" for the sales team');
     document.getElementById('testbar').style.display = (M.demo && M.demo()) ? 'block' : 'none';
   }
 
@@ -329,6 +333,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     p.style.zoom = avail < w ? (avail / w) : 1;
   }
   window.addEventListener('resize', fit);
+  if (EN) { document.documentElement.lang = 'en'; document.title = 'My order | Marque en Gros'; }
   document.addEventListener('input', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('bad')) { t.classList.remove('bad'); if (t.previousElementSibling) t.previousElementSibling.classList.remove('bad-l'); } });
   function readInputs() { Array.prototype.forEach.call(app.querySelectorAll('[data-f]'), function (i) { client[i.getAttribute('data-f')] = i.value.trim(); }); }
 
@@ -341,10 +346,10 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     ls.forEach(function (l) { body.push('- ' + l.brand + ' ' + l.name + (l.colour ? ' (' + l.colour + ')' : '') + (isLate(l) ? ' [livraison à partir du ' + fdate(l.ship) + ']' : '') + ' : ' + l.n + ' pack(s) x ' + l.pcs + ' = ' + l.pieces + ' pièces' + (l.total == null ? '' : ' · ' + l.total.toFixed(2) + ' € HT')); });
     body.push('', 'TOTAL : ' + s.packs + ' packs · ' + s.pieces + ' pièces' + (s.missing ? '' : ' · ' + s.ht.toFixed(2) + ' € HT / ' + s.ttc.toFixed(2) + ' € TTC'));
     window.MEGFORM.send('contact', {
-      email: c.email, name: c.name, company: c.company, phone: c.phone, siret: c.siret, tva: c.tva, lang: (function(){try{return localStorage.getItem('meg-lang')==='en'?'en':'fr';}catch(e){return 'fr';}})(), page: 'Commande',
+      email: c.email, name: c.name, company: c.company, phone: c.phone, siret: c.siret, tva: c.tva, lang: EN ? 'en' : 'fr', page: 'Commande',
       subject: (test ? 'TEST – ' : '') + 'Commande ' + orderNo, message: body.join('\n'),
       payload: {
-        v: 1, no: orderNo, test: test, date: today(), pay: pay,
+        v: 1, lang: EN ? 'en' : 'fr', no: orderNo, test: test, date: today(), pay: pay,
         client: { company: c.company, name: c.name, email: c.email, phone: c.phone, mobile: c.mobile, siret: c.siret, tva: c.tva, address: c.address, zip: c.zip, city: c.city, baddress: c.baddress || c.address, bzip: c.bzip || c.zip, bcity: c.bcity || c.city, country: c.country },
         lines: ls.map(function (l) { return { brand: l.brand, name: l.name, colour: l.colour, img: l.img, n: l.n, pcs: l.pcs, pieces: l.pieces, unit: l.unit, total: l.total, ship: isLate(l) ? l.ship : null }; }),
         packs: s.packs, pieces: s.pieces, missing: !!s.missing, ht: s.missing ? null : s.ht, tva_amount: s.missing ? null : s.tva, ttc: s.missing ? null : s.ttc,
@@ -353,7 +358,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     }).then(function (r) {
       sending = false;
       if (r.ok) { try { window.MEGACC && window.MEGACC.addOrder({ ref: orderNo, date: new Date().toISOString().slice(0, 10), status: 'En traitement', test: test, ht: s.missing ? null : s.ht, ttc: s.missing ? null : s.ttc, invoice: '', lines: ls.map(function (l) { return { img: l.img, unit: l.unit, brand: l.brand, name: l.name, colour: l.colour, n: l.n, pcs: l.pcs, pieces: l.pieces, total: l.total }; }) }); } catch (x) {} frozen = ls; sent = { no: orderNo, packs: s.packs, pieces: s.pieces, test: test }; step = 3; save({ rows: {} }); }
-      else error = 'L\'envoi a échoué. Réessayez ou appelez-nous : votre bon de commande est conservé.';
+      else error = t('L\'envoi a échoué. Réessayez ou appelez-nous : votre bon de commande est conservé.', 'Sending failed. Please try again or call us: your purchase order has been kept.');
       render(); window.scrollTo(0, 0);
       if (r.ok && sent) { try { sessionStorage.setItem('meg-order-done', JSON.stringify({ no: sent.no, packs: sent.packs, pieces: sent.pieces })); location.href = 'Main.dc.html'; } catch (x) {} }
     });
@@ -370,7 +375,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       save(o); render();
     } else if (a === 'next') {
       readInputs();
-      if (!c0().email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c0().email) || !c0().company) { ['company','email'].forEach(function (k) { var inp = app.querySelector('#f-' + k), v = client[k] || ''; var bad = k === 'email' ? !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : !v; if (inp) { inp.classList.toggle('bad', bad); var lb = inp.previousElementSibling; if (lb) lb.classList.toggle('bad-l', bad); } }); var old = app.querySelector('.err-top'); if (old) old.remove(); app.insertAdjacentHTML('afterbegin', '<div class="err-top" role="alert">Merci de renseigner au minimum la société et un e-mail valide.</div>'); window.scrollTo({top:0,behavior:'smooth'}); return; }
+      if (!c0().email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c0().email) || !c0().company) { ['company','email'].forEach(function (k) { var inp = app.querySelector('#f-' + k), v = client[k] || ''; var bad = k === 'email' ? !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : !v; if (inp) { inp.classList.toggle('bad', bad); var lb = inp.previousElementSibling; if (lb) lb.classList.toggle('bad-l', bad); } }); var old = app.querySelector('.err-top'); if (old) old.remove(); app.insertAdjacentHTML('afterbegin', '<div class="err-top" role="alert">' + t('Merci de renseigner au minimum la société et un e-mail valide.', 'Please provide at least your company name and a valid email address.') + '</div>'); window.scrollTo({top:0,behavior:'smooth'}); return; }
       step = 2; render(); window.scrollTo(0, 0);
     } else if (a === 'back') { step = 1; render(); window.scrollTo(0, 0); }
     else if (a === 'print') window.print();
