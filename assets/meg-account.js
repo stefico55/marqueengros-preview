@@ -57,7 +57,7 @@
     '.ac-note{font-size:12px;color:#8A9099;padding:0 4px}@media(max-width:600px){.ac-t .hs{display:none}.ac-t th,.ac-t td{padding:12px 5px!important}.ac-more{padding:0 8px!important;font-size:11px!important}.ac-t .n{font-size:13px}.ac-card h2{padding:16px}.ac-t .r{font-size:11px;white-space:normal;word-break:break-all}.ac-pill{font-size:11px;padding:3px 7px}.ac-t th,.ac-t td{padding:12px 8px}.ac-more{padding:0 9px;font-size:11.5px}.ac-ic{width:30px;height:30px}.ac-info{grid-template-columns:1fr}.ac-info .w{grid-column:span 1}}@media(max-width:900px){.ac-wrap{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:24px}.ac-side{position:static}.ac-nav{flex-direction:row;overflow-x:auto}.ac-nav a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;border-right:1px solid #ECEDEF;padding:14px 16px}.ac-nav a.on{border-bottom-color:#D3201B}.ac-t .hm{display:none}.ac-card.tb{overflow-x:auto}}';
   var open = {}, mounted = false;
   function bonHtml(o) { return window.MEGBON ? window.MEGBON.doc(Object.assign({}, o, { test: o.test || demo() }), A.client()) + '<script>window.addEventListener("load",function(){setTimeout(function(){window.print()},700)})<\/script>' : ''; }
-  var sec = 'infos', editing = false, asking = false, askMsg = '';
+  var sec = 'infos', editing = false, asking = false, askMsg = '', approved = null;
   function secFromHash() { var h = (location.hash || '').replace('#', ''); if (h === 'infos' || h === 'commandes' || h === 'apercu') sec = h; }
   function row(l, v, w) { return '<div class="' + (w ? 'w' : '') + '"><span>' + l + '</span><b>' + (esc(v) || '—') + '</b></div>'; }
   function inp(k, l, v, w) { return '<div class="' + (w ? 'w' : '') + '"><span>' + l + '</span><input data-ef="' + k + '" value="' + esc(v) + '" autocomplete="off"></div>'; }
@@ -99,7 +99,7 @@
     secFromHash();
     var c = A.client(), os = A.orders();
     var nav = [['infos', 'Mes informations'], ['commandes', 'Historique des commandes'], ['apercu', 'En un coup d’œil']].map(function (x) { return '<a href="#' + x[0] + '" data-ac="nav" data-s="' + x[0] + '" class="' + (sec === x[0] ? 'on' : '') + '">' + x[1] + (x[0] === 'commandes' ? '<em>' + os.length + '</em>' : '') + '</a>'; }).join('');
-    var h = '<style>' + CSS + '</style><div class="ac-top"><div class="meg-wrap in"><div><span class="ac-k">Espace client</span><h1>' + esc(c.company || 'Mon compte') + '</h1><div class="ac-chips"><span class="ac-chip">N° client <b>' + A.customerNo() + '</b></span><span class="ac-chip"><i></i>Compte pro validé</span></div></div><button class="ac-out" data-ac="out">Se déconnecter</button></div></div>';
+    var h = '<style>' + CSS + '</style><div class="ac-top"><div class="meg-wrap in"><div><span class="ac-k">Espace client</span><h1>' + esc(c.company || 'Mon compte') + '</h1><div class="ac-chips"><span class="ac-chip">N° client <b>' + A.customerNo() + '</b></span>' + (approved === true ? '<span class="ac-chip"><i></i>Compte pro validé</span>' : approved === false ? '<span class="ac-chip"><i></i>Validation en cours (48 h ouvrées)</span>' : '') + '</div></div><button class="ac-out" data-ac="out">Se déconnecter</button></div></div>';
     h += '<div class="meg-wrap ac-wrap"><aside class="ac-side"><nav class="ac-nav" aria-label="Espace client">' + nav + '</nav><div class="ac-svc"><span>Service client</span><a class="ac-tel" href="tel:+33768582114">+33 7 68 58 21 14</a><a class="ac-wa" href="https://wa.me/33768582114?text=' + encodeURIComponent('Bonjour, client ' + A.customerNo() + ' : ') + '" target="_blank" rel="noopener">' + I_WA + 'Écrire sur WhatsApp</a></div></aside><div class="ac-main">' + (sec === 'infos' ? secInfos(c) : sec === 'commandes' ? secOrders(os) : secStats(os)) + '<p class="ac-note">' + (demo() ? 'Données de démonstration. ' : '') + 'Le suivi détaillé et les factures seront reliés à votre compte à la mise en ligne.</p></div></div>';
     return h;
   }
@@ -108,7 +108,7 @@
     var el = document.getElementById('meg-account'); if (!el) return;
     var on = !!(M.hasSession && M.hasSession());
     document.documentElement.classList.toggle('meg-acc', on);
-    if (on && !el._m) { el._m = 1; render(); el.addEventListener('click', clk); }
+    if (on && !el._m) { el._m = 1; approved = demo() ? true : null; render(); el.addEventListener('click', clk); if (!demo() && M.isApproved) M.isApproved().then(function (v) { approved = v; render(); }); }
     if (!on && el._m) { el._m = 0; el.innerHTML = ''; }
   }
   function clk(e) {

@@ -31,6 +31,30 @@
     });
   }
 
+
+  // Après le clic sur le lien de l'e-mail de confirmation : pop-up « adresse bien confirmée ».
+  (function () {
+    var q = location.search || '';
+    if (!/[?&]confirmed=1(&|$)/.test(q)) return;
+    try { history.replaceState(null, '', location.pathname + q.replace(/([?&])confirmed=1&?/, '$1').replace(/[?&]$/, '') + (location.hash || '')); } catch (e) {}
+    function show() {
+      var en = /^en/i.test(document.documentElement.lang || '');
+      var o = document.createElement('div');
+      o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true');
+      o.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(6,8,11,.6);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Inter,Helvetica,Arial,sans-serif';
+      o.innerHTML = '<div style="background:#fff;color:#14171C;max-width:440px;width:100%;padding:36px 32px 30px;text-align:center;border-top:4px solid #D3201B;box-shadow:0 30px 80px rgba(0,0,0,.35)">' +
+        '<div style="width:52px;height:52px;border-radius:50%;background:#D3201B;color:#fff;font-size:28px;line-height:52px;margin:0 auto 18px">✓</div>' +
+        '<h2 style="margin:0 0 10px;font:800 24px/1.2 \'Inter Tight\',Inter,sans-serif;letter-spacing:-.01em">' + (en ? 'Your email address is confirmed' : 'Votre adresse e-mail est bien confirmée') + '</h2>' +
+        '<p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#4A515B">' + (en ? 'Thank you. Our team is now validating your professional account (within 48 business hours). You will then see wholesale prices.' : 'Merci. Notre équipe valide maintenant votre compte professionnel sous 48 h ouvrées. Vous accéderez ensuite aux prix grossiste.') + '</p>' +
+        '<button type="button" style="background:#14171C;color:#fff;border:0;padding:14px 30px;font:700 14px Inter,sans-serif;cursor:pointer">' + (en ? 'Continue' : 'Continuer') + '</button></div>';
+      function close() { if (o.parentNode) o.parentNode.removeChild(o); }
+      o.addEventListener('click', function (e) { if (e.target === o || e.target.tagName === 'BUTTON') close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      document.body.appendChild(o);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+  })();
+
   window.MEG = {
     email: function () { var s = read(); return s ? s.email : null; },
     hasSession: function () { return !!read(); },
@@ -62,7 +86,7 @@
       });
     },
     signUp: function (email, password, meta) {
-      return call('/auth/v1/signup', { method: 'POST', headers: head(), body: JSON.stringify({ email: email, password: password, data: meta || {} }) }).then(function (r) {
+      return call('/auth/v1/signup?redirect_to=' + encodeURIComponent(location.origin + '/compte-pro?confirmed=1'), { method: 'POST', headers: head(), body: JSON.stringify({ email: email, password: password, data: meta || {} }) }).then(function (r) {
         if (!r.ok) {
           var c = r.body && r.body.error_code;
           return { ok: false, error: c === 'user_already_exists' ? 'exists' : c === 'weak_password' ? 'weak' : c === 'over_email_send_rate_limit' ? 'rate' : 'other', detail: msg(r.body) };
@@ -112,6 +136,13 @@
         if (!t) return null;
         return call('/auth/v1/user', { headers: head(t) }).then(function (r) { return r.ok ? (r.body.user_metadata || {}) : null; });
       });
+    },
+    // Le compte a-t-il été validé par l'équipe (profiles.approved) ? false si inconnu.
+    isApproved: function () {
+      return token().then(function (t) {
+        if (!t) return false;
+        return call('/rest/v1/profiles?select=approved&limit=1', { headers: head(t) }).then(function (r) { return !!(r.ok && r.body && r.body[0] && r.body[0].approved); });
+      }).catch(function () { return false; });
     },
     updateProfile: function (meta) {
       return token().then(function (t) {
