@@ -62,6 +62,11 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
 .pay{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 .pay label{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid #C9CDD3;background:#fff;cursor:pointer;font-size:14px;line-height:1.3}
 .pay label.on{border-color:#14171C;box-shadow:inset 0 0 0 1px #14171C}
+.pay .payic{display:flex;align-items:center;color:#14171C;flex:none}
+.pay label.on .payic{color:#D3201B}
+.pay input{margin-top:3px}
+.samechk{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13.5px;margin:6px 0 2px}
+.samechk input{width:auto}
 .pay small{display:block;color:#7A818B;font-size:12px;margin-top:2px}
 .ok{text-align:center;padding:56px 10px 40px;position:relative}
 .ok .mail{position:relative;width:76px;height:76px;border-radius:50%;background:#14171C;color:#fff;display:inline-flex;align-items:center;justify-content:center;margin-bottom:22px}
@@ -187,7 +192,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
   var KEY = 'meg-sel-v1';
   var FRANCO = 5000;
   var step = 1, sending = false, sent = null, error = '';
-  var client = null, orderNo = null, pay = 'virement', frozen = null;
+  var client = null, orderNo = null, pay = 'virement', frozen = null, same = null;
 
   var EN = (function () { try { return localStorage.getItem('meg-lang') === 'en' || /^\/en\//.test(location.pathname); } catch (e) { return false; } })();
   function t(fr, en) { return EN ? en : fr; }
@@ -250,16 +255,18 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     });
     h += '<div class="box" style="margin-top:26px"><h2>' + t('Vos informations', 'Your details') + '</h2><div class="cli">' +
       f('company', t('Société *', 'Company *'), c.company, 1) + f('name', t('Contact', 'Contact name'), c.name) + f('email', t('E-mail *', 'Email *'), c.email) + f('phone', t('Téléphone fixe', 'Landline'), c.phone) + f('mobile', t('Téléphone mobile', 'Mobile'), c.mobile) + f('siret', 'SIRET', c.siret) + f('tva', t('N° TVA intracom.', 'EU VAT no.'), c.tva) +
-      '<div class="full"><label class="l">' + t('Adresse de livraison', 'Delivery address') + '</label></div>' + f('address', t('Adresse', 'Address'), c.address, 1) + f('zip', t('Code postal', 'Postcode'), c.zip) + f('city', t('Ville', 'City'), c.city) +
-      '<div class="full"><label class="l">' + t('Adresse de facturation', 'Billing address') + '</label></div>' + f('baddress', t('Adresse', 'Address'), c.baddress, 1) + f('bzip', t('Code postal', 'Postcode'), c.bzip) + f('bcity', t('Ville', 'City'), c.bcity) + '</div></div>' +
+      '<div class="full"><label class="l">' + t('Adresse de livraison', 'Delivery address') + ' *</label></div>' + f('address', t('Adresse', 'Address'), c.address, 1) + f('zip', t('Code postal', 'Postcode'), c.zip) + f('city', t('Ville', 'City'), c.city) +
+      '<div class="full"><label class="samechk"><input type="checkbox" data-a="same"' + (isSame(c) ? ' checked' : '') + '><span>' + t('Adresse de facturation identique à l\'adresse de livraison', 'Billing address same as delivery address') + '</span></label></div>' +
+      (isSame(c) ? '' : '<div class="full"><label class="l">' + t('Adresse de facturation', 'Billing address') + ' *</label></div>' + f('baddress', t('Adresse', 'Address'), c.baddress, 1) + f('bzip', t('Code postal', 'Postcode'), c.bzip) + f('bcity', t('Ville', 'City'), c.bcity)) + '</div></div>' +
       '<div class="box" style="margin-top:16px"><h2>' + t('Règlement · paiement comptant', 'Payment · cash on order') + '</h2><div class="pay">' +
-      '<label class="' + (pay === 'virement' ? 'on' : '') + '"><input type="radio" name="pay" data-a="pay" data-k="virement"' + (pay === 'virement' ? ' checked' : '') + '><span>' + t('Virement bancaire', 'Bank transfer') + '<small>' + t('Coordonnées bancaires envoyées avec la confirmation', 'Bank details sent with the confirmation') + '</small></span></label>' +
-      '<label class="' + (pay === 'cb' ? 'on' : '') + '"><input type="radio" name="pay" data-a="pay" data-k="cb"' + (pay === 'cb' ? ' checked' : '') + '><span>' + t('Carte bancaire (CB)', 'Bank card') + '<small>' + t('Lien de paiement sécurisé envoyé par e-mail', 'Secure payment link sent by email') + '</small></span></label>' +
+      '<label class="' + (pay === 'virement' ? 'on' : '') + '"><input type="radio" name="pay" data-a="pay" data-k="virement"' + (pay === 'virement' ? ' checked' : '') + '><i class="payic"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13 16 5l12 8"/><path d="M6 13h20"/><path d="M8 13v9M14 13v9M18 13v9M24 13v9"/><path d="M5 25h22"/></svg></i><span>' + t('Virement bancaire', 'Bank transfer') + '<small>' + t('Coordonnées bancaires envoyées avec la confirmation', 'Bank details sent with the confirmation') + '</small></span></label>' +
+      '<label class="' + (pay === 'cb' ? 'on' : '') + '"><input type="radio" name="pay" data-a="pay" data-k="cb"' + (pay === 'cb' ? ' checked' : '') + '><i class="payic"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="2.5"/><path d="M3 13h26"/><path d="M7 20h6"/></svg></i><span>' + t('Carte bancaire (CB)', 'Bank card') + '<small>' + t('Lien de paiement sécurisé envoyé par e-mail', 'Secure payment link sent by email') + '</small></span></label>' +
       '</div></div></section>' +
       '<aside><div class="box"><h2>' + t('Récapitulatif', 'Summary') + '</h2>' + recap(s, ls) +
       '<button class="btn" data-a="next">' + t('Valider', 'Confirm') + '</button><div class="note">' + t('Rien n\'est envoyé à cette étape.', 'Nothing is sent at this stage.') + '</div></div></aside></div>';
     return h;
   }
+  function isSame(c) { if (same === null) same = !c.baddress || (c.baddress === c.address && (c.bzip || '') === (c.zip || '') && (c.bcity || '') === (c.city || '')); return same; }
   function f(k, label, v, full) { return '<div class="' + (full ? 'full' : '') + '"><label class="l" for="f-' + k + '">' + label + '</label><input id="f-' + k + '" data-f="' + k + '" value="' + esc(v) + '" autocomplete="off"></div>'; }
   function recap(s, ls) {
     return '<div class="tot"><span>' + t('Pièces', 'Pieces') + '</span><span>' + s.pieces + '</span></div>' +
@@ -335,7 +342,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
   window.addEventListener('resize', fit);
   if (EN) { document.documentElement.lang = 'en'; document.title = 'My order | Marque en Gros'; }
   document.addEventListener('input', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('bad')) { t.classList.remove('bad'); if (t.previousElementSibling) t.previousElementSibling.classList.remove('bad-l'); } });
-  function readInputs() { Array.prototype.forEach.call(app.querySelectorAll('[data-f]'), function (i) { client[i.getAttribute('data-f')] = i.value.trim(); }); }
+  function readInputs() { Array.prototype.forEach.call(app.querySelectorAll('[data-f]'), function (i) { client[i.getAttribute('data-f')] = i.value.trim(); }); if (same) { client.baddress = client.address; client.bzip = client.zip; client.bcity = client.city; } }
 
   function send() {
     if (sending) return;
@@ -368,6 +375,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     var b = e.target.closest('[data-a]'); if (!b) return;
     var a = b.getAttribute('data-a'), k = b.getAttribute('data-k');
     if (a === 'pay') { readInputs(); pay = k; render(); return; }
+    if (a === 'same') { readInputs(); same = b.checked; if (same) { client.baddress = client.address; client.bzip = client.zip; client.bcity = client.city; } render(); return; }
     if (a === 'inc' || a === 'dec' || a === 'rm') {
       readInputs();
       var o = load(), r = o.rows[k]; if (!r) return;
@@ -375,7 +383,8 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       save(o); render();
     } else if (a === 'next') {
       readInputs();
-      if (!c0().email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c0().email) || !c0().company) { ['company','email'].forEach(function (k) { var inp = app.querySelector('#f-' + k), v = client[k] || ''; var bad = k === 'email' ? !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : !v; if (inp) { inp.classList.toggle('bad', bad); var lb = inp.previousElementSibling; if (lb) lb.classList.toggle('bad-l', bad); } }); var old = app.querySelector('.err-top'); if (old) old.remove(); app.insertAdjacentHTML('afterbegin', '<div class="err-top" role="alert">' + t('Merci de renseigner au minimum la société et un e-mail valide.', 'Please provide at least your company name and a valid email address.') + '</div>'); window.scrollTo({top:0,behavior:'smooth'}); return; }
+      var req = ['company','email','address','zip','city'].concat(same ? [] : ['baddress','bzip','bcity']); var badAny = req.some(function (k) { var v = client[k] || ''; return k === 'email' ? !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : !v; });
+      if (badAny) { req.forEach(function (k) { var inp = app.querySelector('#f-' + k), v = client[k] || ''; var bad = k === 'email' ? !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : !v; if (inp) { inp.classList.toggle('bad', bad); var lb = inp.previousElementSibling; if (lb) lb.classList.toggle('bad-l', bad); } }); var old = app.querySelector('.err-top'); if (old) old.remove(); app.insertAdjacentHTML('afterbegin', '<div class="err-top" role="alert">' + t('Merci de renseigner la société, un e-mail valide et vos adresses de livraison et de facturation.', 'Please provide your company name, a valid email address and your delivery and billing addresses.') + '</div>'); window.scrollTo({top:0,behavior:'smooth'}); return; }
       step = 2; render(); window.scrollTo(0, 0);
     } else if (a === 'back') { step = 1; render(); window.scrollTo(0, 0); }
     else if (a === 'print') window.print();
