@@ -351,6 +351,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       if (r.ok) { try { window.MEGACC && window.MEGACC.addOrder({ ref: orderNo, date: new Date().toISOString().slice(0, 10), status: 'En traitement', test: test, ht: s.missing ? null : s.ht, ttc: s.missing ? null : s.ttc, invoice: '', lines: ls.map(function (l) { return { img: l.img, unit: l.unit, brand: l.brand, name: l.name, colour: l.colour, n: l.n, pcs: l.pcs, pieces: l.pieces, total: l.total }; }) }); } catch (x) {} frozen = ls; sent = { no: orderNo, packs: s.packs, pieces: s.pieces, test: test }; step = 3; save({ rows: {} }); }
       else error = 'L\'envoi a échoué. Réessayez ou appelez-nous : votre bon de commande est conservé.';
       render(); window.scrollTo(0, 0);
+      if (r.ok && sent) { try { sessionStorage.setItem('meg-order-done', JSON.stringify({ no: sent.no, packs: sent.packs, pieces: sent.pieces })); location.href = 'Main.dc.html'; } catch (x) {} }
     });
   }
 

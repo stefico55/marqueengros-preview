@@ -91,4 +91,6 @@
     if (c === 'granted') loadGA(); else if (c === 'denied') stopGA(); else open();
   }
   if (document.body) init(); else document.addEventListener('DOMContentLoaded', init);
+  // Pop-up « Merci pour votre commande » (affiché après l'envoi d'un bon de commande, sur la page d'accueil)
+  try { if (sessionStorage.getItem('meg-order-done')) { var t = document.createElement('script'); t.src = '/assets/meg-thanks.js'; t.defer = true; document.head.appendChild(t); } } catch (e) {}
 })();
