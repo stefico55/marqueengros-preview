@@ -140,9 +140,12 @@
     h += '<div class="meg-wrap ac-wrap"><aside class="ac-side"><nav class="ac-nav" aria-label="Espace client">' + nav + '</nav><div class="ac-svc"><span>Service client</span><a class="ac-tel" href="tel:+33768582114">' + IC.phone + '+33 7 68 58 21 14</a><a class="ac-wa" href="https://wa.me/33768582114?text=' + encodeURIComponent('Bonjour, client ' + A.customerNo() + ' : ') + '" target="_blank" rel="noopener">' + I_WA + 'Écrire sur WhatsApp</a><p class="ac-hr">Réponse sous 24 h ouvrées</p></div></aside><div class="ac-main"><div class="ac-cta"><a class="ac-btn p" href="Collection.dc.html">' + IC.plus + 'Nouvelle commande</a><a class="ac-btn" href="Favoris.dc.html">Mes favoris</a></div>' + (sec === 'infos' ? secInfos(c) : sec === 'commandes' ? secOrders(os) : secOverview(c, os)) + '<p class="ac-note">' + (demo() ? 'Données de démonstration. ' : '') + 'Le suivi détaillé et les factures seront reliés à votre compte à la mise en ligne.</p></div></div>';
     return h;
   }
+  var T0 = Date.now();
   function render() { var el = document.getElementById('meg-account'); if (el) el.innerHTML = html(); }
   function tick() {
     var el = document.getElementById('meg-account'); if (!el) return;
+    /* Attend que React ait monté la page : écrire dans #meg-account avant provoque « removeChild » (course au chargement). */
+    if (!el._m && !Object.keys(el).some(function (k) { return k.indexOf('__reactFiber') === 0 || k.indexOf('__reactContainer') === 0; }) && Date.now() - T0 < 10000) return;
     var on = !!(M.hasSession && M.hasSession());
     document.documentElement.classList.toggle('meg-acc', on);
     if (on && !el._m) { el._m = 1; approved = demo() ? true : null; render(); el.addEventListener('click', clk); if (!demo() && M.isApproved) M.isApproved().then(function (v) { approved = v; render(); }); if (!demo() && M.profileMeta) M.profileMeta().then(function (m) { if (m) { prof = m; render(); } }); }
