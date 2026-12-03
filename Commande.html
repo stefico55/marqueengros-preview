@@ -80,6 +80,8 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
 .ico:hover{border-color:#14171C}
 .ok{position:relative}
 .late{color:#B45309!important;font-weight:600}
+.cli input[data-f].bad{border-color:#C0392B;background:#FDECEA}
+.cli .bad-l{color:#C0392B!important;font-weight:600}
 .err-top{background:#FDECEA;border:1px solid #C0392B;color:#9B2C20;font-size:15px;font-weight:600;padding:14px 18px;margin:0 0 18px;text-align:center}
 .err{color:#C0392B;font-size:13.5px;margin-top:10px;text-align:center}
 
@@ -244,7 +246,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
         '<div class="amt"><b>' + (l.total == null ? 'Prix sur demande' : eur(l.total) + ' HT') + '</b><small>' + l.pieces + ' pièces</small></div></div>';
     });
     h += '<div class="box" style="margin-top:26px"><h2>Vos informations</h2><div class="cli">' +
-      f('company', 'Société', c.company, 1) + f('name', 'Contact', c.name) + f('email', 'E-mail', c.email) + f('phone', 'Téléphone fixe', c.phone) + f('mobile', 'Téléphone mobile', c.mobile) + f('siret', 'SIRET', c.siret) + f('tva', 'N° TVA intracom.', c.tva) +
+      f('company', 'Société *', c.company, 1) + f('name', 'Contact', c.name) + f('email', 'E-mail *', c.email) + f('phone', 'Téléphone fixe', c.phone) + f('mobile', 'Téléphone mobile', c.mobile) + f('siret', 'SIRET', c.siret) + f('tva', 'N° TVA intracom.', c.tva) +
       '<div class="full"><label class="l">Adresse de livraison</label></div>' + f('address', 'Adresse', c.address, 1) + f('zip', 'Code postal', c.zip) + f('city', 'Ville', c.city) +
       '<div class="full"><label class="l">Adresse de facturation</label></div>' + f('baddress', 'Adresse', c.baddress, 1) + f('bzip', 'Code postal', c.bzip) + f('bcity', 'Ville', c.bcity) + '</div></div>' +
       '<div class="box" style="margin-top:16px"><h2>Règlement · paiement comptant</h2><div class="pay">' +
@@ -327,6 +329,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     p.style.zoom = avail < w ? (avail / w) : 1;
   }
   window.addEventListener('resize', fit);
+  document.addEventListener('input', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('bad')) { t.classList.remove('bad'); if (t.previousElementSibling) t.previousElementSibling.classList.remove('bad-l'); } });
   function readInputs() { Array.prototype.forEach.call(app.querySelectorAll('[data-f]'), function (i) { client[i.getAttribute('data-f')] = i.value.trim(); }); }
 
   function send() {
@@ -367,7 +370,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       save(o); render();
     } else if (a === 'next') {
       readInputs();
-      if (!c0().email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c0().email) || !c0().company) { var old = app.querySelector('.err-top'); if (old) old.remove(); app.insertAdjacentHTML('afterbegin', '<div class="err-top" role="alert">Merci de renseigner au minimum la société et un e-mail valide.</div>'); window.scrollTo({top:0,behavior:'smooth'}); return; }
+      if (!c0().email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c0().email) || !c0().company) { ['company','email'].forEach(function (k) { var inp = app.querySelector('#f-' + k), v = client[k] || ''; var bad = k === 'email' ? !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : !v; if (inp) { inp.classList.toggle('bad', bad); var lb = inp.previousElementSibling; if (lb) lb.classList.toggle('bad-l', bad); } }); var old = app.querySelector('.err-top'); if (old) old.remove(); app.insertAdjacentHTML('afterbegin', '<div class="err-top" role="alert">Merci de renseigner au minimum la société et un e-mail valide.</div>'); window.scrollTo({top:0,behavior:'smooth'}); return; }
       step = 2; render(); window.scrollTo(0, 0);
     } else if (a === 'back') { step = 1; render(); window.scrollTo(0, 0); }
     else if (a === 'print') window.print();
