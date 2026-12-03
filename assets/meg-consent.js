@@ -1,0 +1,94 @@
+/* Mesure d'audience (Google Analytics 4) avec consentement préalable (RGPD / CNIL).
+ *
+ * - Rien n'est chargé ni envoyé à Google tant que le visiteur n'a pas cliqué sur « Accepter ».
+ * - « Refuser » est aussi simple que « Accepter » ; le choix est mémorisé 6 mois (localStorage « meg-consent »).
+ * - Le lien « Cookies » du pied de page rouvre le bandeau (window.megConsent.open() fonctionne aussi).
+ * - Langue : FR par défaut, EN si /en/… ou si le visiteur a choisi l'anglais (localStorage « meg-lang »).
+ * - Le bandeau est un nœud ajouté à <body>, hors des composants React de la page.
+ * ID de mesure GA4 : propriété « marqueengros.com », flux « Site Marque en Gros ».
+ */
+(function () {
+  'use strict';
+  var GA_ID = 'G-DBZ9T62S2S', KEY = 'meg-consent', TTL = 182 * 864e5;
+  var host = location.hostname;
+  if (host === 'localhost' || host === '127.0.0.1') return;
+
+  function read() {
+    try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && v.t && Date.now() - v.t < TTL && (v.v === 'granted' || v.v === 'denied')) return v.v; } catch (e) {}
+    return null;
+  }
+  function write(v) { try { localStorage.setItem(KEY, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
+  function en() {
+    try { if (/^\/en(\/|$)/.test(location.pathname)) return true; return localStorage.getItem('meg-lang') === 'en'; } catch (e) { return false; }
+  }
+
+  var loaded = false;
+  function loadGA() {
+    if (loaded) return; loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('js', new Date());
+    gtag('config', GA_ID, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+  function stopGA() {
+    window['ga-disable-' + GA_ID] = true;
+    try {
+      var d = '.' + location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var n = c.split('=')[0].trim();
+        if (/^_ga(_|$)/.test(n)) { document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + d; document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'; }
+      });
+    } catch (e) {}
+  }
+
+  var TXT = {
+    fr: { t: 'Cookies et mesure d’audience', p: 'Nous utilisons Google Analytics pour comprendre comment le site est utilisé et l’améliorer. Aucune donnée n’est envoyée sans votre accord, et vous pouvez changer d’avis à tout moment.', a: 'Accepter', r: 'Refuser', m: 'En savoir plus', l: '/confidentialite' },
+    en: { t: 'Cookies and audience measurement', p: 'We use Google Analytics to understand how the site is used and to improve it. Nothing is sent without your consent, and you can change your mind at any time.', a: 'Accept', r: 'Decline', m: 'Learn more', l: '/en/privacy' }
+  };
+
+  var CSS = '#meg-consent{position:fixed;left:16px;bottom:16px;z-index:2147483000;max-width:440px;width:calc(100vw - 32px);box-sizing:border-box;background:#0E1116;color:#fff;border:1px solid #2A2F36;padding:20px 22px;font-family:"Inter",system-ui,sans-serif;font-size:14px;line-height:1.55;box-shadow:0 12px 40px rgba(0,0,0,.35)}' +
+    '#meg-consent *{box-sizing:border-box}' +
+    '#meg-consent .mc-t{margin:0 0 6px;font-family:"Inter Tight","Inter",sans-serif;font-weight:800;font-size:15px;letter-spacing:-.01em;text-transform:uppercase}' +
+    '#meg-consent .mc-p{margin:0 0 14px;color:#C9CED6}#meg-consent .mc-p a{color:#fff;text-decoration:underline}' +
+    '#meg-consent .mc-b{display:flex;gap:10px;flex-wrap:wrap}' +
+    '#meg-consent button{flex:1 1 140px;min-height:44px;padding:0 18px;border:1px solid #fff;background:transparent;color:#fff;font:600 13px "Inter",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;border-radius:0}' +
+    '#meg-consent button.mc-a{background:#fff;color:#0E1116}' +
+    '#meg-consent button:hover{opacity:.88}#meg-consent button:focus-visible{outline:2px solid #fff;outline-offset:2px}' +
+    '@media(max-width:560px){#meg-consent{left:8px;right:8px;bottom:8px;width:auto;max-width:none;padding:16px}}';
+
+  function close() { var b = document.getElementById('meg-consent'); if (b && b.parentNode) b.parentNode.removeChild(b); }
+  function choose(v) { write(v); close(); if (v === 'granted') loadGA(); else stopGA(); }
+  function open() {
+    if (document.getElementById('meg-consent')) return;
+    var L = TXT[en() ? 'en' : 'fr'];
+    if (!document.getElementById('meg-consent-css')) { var st = document.createElement('style'); st.id = 'meg-consent-css'; st.textContent = CSS; document.head.appendChild(st); }
+    var d = document.createElement('div'); d.id = 'meg-consent'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', L.t);
+    var t = document.createElement('p'); t.className = 'mc-t'; t.textContent = L.t;
+    var p = document.createElement('p'); p.className = 'mc-p'; p.appendChild(document.createTextNode(L.p + ' '));
+    var a = document.createElement('a'); a.href = L.l; a.textContent = L.m; p.appendChild(a);
+    var bs = document.createElement('div'); bs.className = 'mc-b';
+    var br = document.createElement('button'); br.type = 'button'; br.textContent = L.r; br.onclick = function () { choose('denied'); };
+    var ba = document.createElement('button'); ba.type = 'button'; ba.className = 'mc-a'; ba.textContent = L.a; ba.onclick = function () { choose('granted'); };
+    bs.appendChild(br); bs.appendChild(ba);
+    d.appendChild(t); d.appendChild(p); d.appendChild(bs); document.body.appendChild(d);
+  }
+  window.megConsent = { open: open, status: read };
+
+  // Les liens « Cookies » du pied de page (…#cookies) rouvrent le bandeau au lieu de naviguer.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a');
+    if (!a) return;
+    var h = (a.getAttribute('data-dc') || '') + ' ' + (a.getAttribute('href') || '');
+    if (/#cookies$/.test(h.trim()) || a.hasAttribute('data-meg-cookies')) { e.preventDefault(); e.stopPropagation(); open(); }
+  }, true);
+
+  function init() {
+    var c = read();
+    if (c === 'granted') loadGA(); else if (c === 'denied') stopGA(); else open();
+  }
+  if (document.body) init(); else document.addEventListener('DOMContentLoaded', init);
+})();

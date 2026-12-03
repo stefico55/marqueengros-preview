@@ -292,7 +292,8 @@ def head(lang, title, desc, canon, alt_fr, alt_en, og_img, extra=''):
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/seo-pages.css">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" href="/assets/icon-512.png" sizes="512x512"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-{extra}</head>
+{extra}<script src="/assets/meg-consent.js" defer></script>
+</head>
 '''
 
 
@@ -312,7 +313,7 @@ def chrome_top(lang, other_url):
 def chrome_bottom(lang):
     u = UI[lang]; p = PATH[lang]
     return f'''<footer class="ftr"><div class="wrap">
-<div class="ftr-r"><span>{u['rights']}</span><a href="{'/blog' if lang=='fr' else '/en/blog'}">{'Journal'}</a><a href="{'/marques-du-marche' if lang=='fr' else '/en/market-brands'}">{'Marques du marché' if lang=='fr' else 'Market brands'}</a><a href="{p['legal']}">{u['legal']}</a></div>
+<div class="ftr-r"><span>{u['rights']}</span><a href="{'/blog' if lang=='fr' else '/en/blog'}">{'Journal'}</a><a href="{'/marques-du-marche' if lang=='fr' else '/en/market-brands'}">{'Marques du marché' if lang=='fr' else 'Market brands'}</a><a href="{p['legal']}">{u['legal']}</a><a href="{'/mentions-legales#cookies' if lang=='fr' else '/en/mentions-legales#cookies'}" data-meg-cookies>Cookies</a></div>
 <div class="sig">Web Design <a href="https://visionair-studio.com" target="_blank" rel="noopener"><b>Visionair Studio</b></a></div>
 </div></footer>
 </body>
