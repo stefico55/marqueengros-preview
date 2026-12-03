@@ -47,10 +47,10 @@
         '<h2 style="margin:0 0 10px;font:800 24px/1.2 \'Inter Tight\',Inter,sans-serif;letter-spacing:-.01em">' + (en ? 'Your email address is confirmed' : 'Votre adresse e-mail est bien confirmée') + '</h2>' +
         '<p style="margin:0 0 22px;font-size:15px;line-height:1.6;color:#4A515B">' + (en ? 'Thank you. Our team is now validating your professional account (within 48 business hours). You will then see wholesale prices.' : 'Merci. Notre équipe valide maintenant votre compte professionnel sous 48 h ouvrées. Vous accéderez ensuite aux prix grossiste.') + '</p>' +
         '<button type="button" style="background:#14171C;color:#fff;border:0;padding:14px 30px;font:700 14px Inter,sans-serif;cursor:pointer">' + (en ? 'Continue' : 'Continuer') + '</button></div>';
-      function close() { if (o.parentNode) o.parentNode.removeChild(o); }
+      function close() { try { o.style.display = 'none'; o.remove(); } catch (e) {} }
       o.addEventListener('click', function (e) { if (e.target === o || e.target.tagName === 'BUTTON') close(); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-      document.body.appendChild(o);
+      document.documentElement.appendChild(o);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
   })();

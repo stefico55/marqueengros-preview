@@ -23,6 +23,7 @@
     client: function () {
       var base = demo() && M.demoClient ? M.demoClient() : { email: M.email() || '', name: '', company: '', phone: '', mobile: '', siret: '', tva: '', address: '', zip: '', city: '', baddress: '', bzip: '', bcity: '', country: 'France' };
       var c = {}; for (var k in base) c[k] = base[k];
+      if (!demo() && prof) { ['name', 'company', 'siret', 'tva', 'phone', 'mobile', 'address', 'zip', 'city'].forEach(function (f) { if (prof[f] && !c[f]) c[f] = prof[f]; }); var ch = (prof.details && prof.details.champs) || {}; for (var q in ch) { if (/^(address|adresse)$/i.test(q) && !c.address) c.address = ch[q]; } }
       var ed = edits()[(c.email || '').toLowerCase()] || {}; for (var j in ed) c[j] = ed[j];
       if (!c.baddress) { c.baddress = c.address; c.bzip = c.zip; c.bcity = c.city; }
       return c;
@@ -57,7 +58,7 @@
     '.ac-note{font-size:12px;color:#8A9099;padding:0 4px}@media(max-width:600px){.ac-t .hs{display:none}.ac-t th,.ac-t td{padding:12px 5px!important}.ac-more{padding:0 8px!important;font-size:11px!important}.ac-t .n{font-size:13px}.ac-card h2{padding:16px}.ac-t .r{font-size:11px;white-space:normal;word-break:break-all}.ac-pill{font-size:11px;padding:3px 7px}.ac-t th,.ac-t td{padding:12px 8px}.ac-more{padding:0 9px;font-size:11.5px}.ac-ic{width:30px;height:30px}.ac-info{grid-template-columns:1fr}.ac-info .w{grid-column:span 1}}@media(max-width:900px){.ac-wrap{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:24px}.ac-side{position:static}.ac-nav{flex-direction:row;overflow-x:auto}.ac-nav a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;border-right:1px solid #ECEDEF;padding:14px 16px}.ac-nav a.on{border-bottom-color:#D3201B}.ac-t .hm{display:none}.ac-card.tb{overflow-x:auto}}';
   var open = {}, mounted = false;
   function bonHtml(o) { return window.MEGBON ? window.MEGBON.doc(Object.assign({}, o, { test: o.test || demo() }), A.client()) + '<script>window.addEventListener("load",function(){setTimeout(function(){window.print()},700)})<\/script>' : ''; }
-  var sec = 'infos', editing = false, asking = false, askMsg = '', approved = null;
+  var sec = 'infos', editing = false, asking = false, askMsg = '', approved = null, prof = null;
   function secFromHash() { var h = (location.hash || '').replace('#', ''); if (h === 'infos' || h === 'commandes' || h === 'apercu') sec = h; }
   function row(l, v, w) { return '<div class="' + (w ? 'w' : '') + '"><span>' + l + '</span><b>' + (esc(v) || '—') + '</b></div>'; }
   function inp(k, l, v, w) { return '<div class="' + (w ? 'w' : '') + '"><span>' + l + '</span><input data-ef="' + k + '" value="' + esc(v) + '" autocomplete="off"></div>'; }
@@ -108,7 +109,7 @@
     var el = document.getElementById('meg-account'); if (!el) return;
     var on = !!(M.hasSession && M.hasSession());
     document.documentElement.classList.toggle('meg-acc', on);
-    if (on && !el._m) { el._m = 1; approved = demo() ? true : null; render(); el.addEventListener('click', clk); if (!demo() && M.isApproved) M.isApproved().then(function (v) { approved = v; render(); }); }
+    if (on && !el._m) { el._m = 1; approved = demo() ? true : null; render(); el.addEventListener('click', clk); if (!demo() && M.isApproved) M.isApproved().then(function (v) { approved = v; render(); }); if (!demo() && M.profileMeta) M.profileMeta().then(function (m) { if (m) { prof = m; render(); } }); }
     if (!on && el._m) { el._m = 0; el.innerHTML = ''; }
   }
   function clk(e) {
