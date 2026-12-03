@@ -87,7 +87,7 @@
   function adr(a, z, c) { return [a, ((z || '') + ' ' + (c || '')).trim()].filter(Boolean).join(', '); }
   function rw(l, v, extra) { return '<div class="ac-rw"><span>' + l + '</span>' + (v ? '<b>' + esc(v) + '</b>' : '<b class="miss">' + IC.warn.replace('width="20" height="20"', 'width="14" height="14"') + 'À renseigner</b>') + (extra || '') + '</div>'; }
   function inp(k, l, v, w) { return '<div class="' + (w ? 'w' : '') + '"><span>' + l + '</span><input data-ef="' + k + '" value="' + esc(v) + '" autocomplete="off"></div>'; }
-  function missing(c) { var m = []; if (!c.siret) m.push('SIRET'); if (!c.tva) m.push('N° de TVA'); if (!(c.phone || c.mobile)) m.push('Téléphone'); if (!c.address) m.push('Adresse de livraison'); if (!c.name) m.push('Nom du contact'); return m; }
+  function missing(c) { var V = window.MEGV || { check: function () { return ''; } }, m = []; if (!c.siret || V.check('siret', c.siret)) m.push('SIRET'); if (!c.tva || V.check('tva', c.tva)) m.push('N° de TVA'); if (!c.mobile || V.check('mobile', c.mobile)) m.push('Téléphone mobile'); else if (c.phone && V.check('phone', c.phone)) m.push('Téléphone fixe'); if (!c.address || !c.zip || !c.city) m.push('Adresse de livraison'); if (!(c.baddress || c.address)) m.push('Adresse de facturation'); if (!c.name) m.push('Nom du contact'); return m; }
   var STEPS = ['En traitement', 'Confirmée', 'Expédiée', 'Livrée'];
   function stepper(o) {
     var i = Math.max(0, STEPS.indexOf(o.status)), s = ST[o.status] || ['#15803D', '#DCFCE7'];
@@ -118,8 +118,10 @@
     return h + os.map(function (o) { return orderCard(o, true); }).join('') + '</section>';
   }
   function secInfos(c) {
-    if (editing) return '<section class="ac-card"><h2>Modifier mes informations</h2><div class="ac-info">' + inp('name', 'Contact', c.name) + inp('phone', 'Téléphone fixe', c.phone) + inp('mobile', 'Téléphone mobile', c.mobile) + '<div></div>' +
-      '<div class="w"><span>Adresse de livraison</span></div>' + inp('address', 'Adresse', c.address, 1) + inp('zip', 'Code postal', c.zip) + inp('city', 'Ville', c.city) + '</div>' +
+    if (editing) return '<section class="ac-card"><h2>Modifier mes informations</h2><div class="ac-info">' + inp('name', 'Contact', c.name) + inp('mobile', 'Téléphone mobile', c.mobile) + inp('phone', 'Téléphone fixe', c.phone) + '<div></div>' +
+      ((!c.siret || !c.tva) ? inp('siret', 'SIRET', c.siret) + inp('tva', 'N° TVA intracom.', c.tva) : '') +
+      '<div class="w"><span>Adresse de livraison</span></div>' + inp('address', 'Adresse (tapez pour obtenir des suggestions)', c.address, 1) + inp('zip', 'Code postal', c.zip) + inp('city', 'Ville', c.city) +
+      (!c.baddress ? '<div class="w"><span>Adresse de facturation</span></div>' + inp('baddress', 'Adresse (tapez pour obtenir des suggestions)', c.baddress, 1) + inp('bzip', 'Code postal', c.bzip) + inp('bcity', 'Ville', c.bcity) : '') + '</div>' +
       '<div class="ac-act" style="padding:0 22px 22px"><button class="ac-more" data-ac="save">Enregistrer</button><button class="ac-ghost" data-ac="cancel">Annuler</button></div></section>';
     var card = function (ic, t, body, act) { return '<section class="ac-card"><div class="ac-ic2"><div class="ib">' + ic + '</div><div class="lb">' + t + '</div>' + (act || '') + '</div><div class="ac-rows">' + body + '</div></section>'; };
     var h = '<div class="ac-grid">' +
@@ -159,7 +161,7 @@
     if (a === 'edit') { editing = true; render(); return; }
     if (a === 'cancel') { editing = asking = false; render(); return; }
     if (a === 'ask') { e.preventDefault(); asking = true; render(); return; }
-    if (a === 'save') { var p = {}; Array.prototype.forEach.call(document.querySelectorAll('#meg-account [data-ef]'), function (i) { p[i.getAttribute('data-ef')] = i.value.trim(); }); A.saveEdit(p); editing = false; render(); return; }
+    if (a === 'save') { var p = {}, bad = null; Array.prototype.forEach.call(document.querySelectorAll('#meg-account [data-ef]'), function (i) { var k = i.getAttribute('data-ef'); p[k] = i.value.trim(); var msg = window.MEGV ? MEGV.check(k, p[k]) : ''; if (msg) { MEGV.show(i, msg); if (!bad) bad = i; } }); if (bad) { bad.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; } A.saveEdit(p); editing = false; render(); return; }
     if (a === 'send') { var t = document.querySelector('#meg-account [data-ask]'), m = t ? t.value.trim() : ''; if (!m) return; var c = A.client(); b.disabled = true; b.textContent = 'Envoi…';
       (window.MEGFORM ? window.MEGFORM.send('contact', { email: c.email, name: c.name, company: c.company, phone: c.phone, lang: 'fr', page: 'Espace client', subject: (demo() ? 'TEST – ' : '') + 'Demande de modification · client ' + A.customerNo(), message: 'Client ' + A.customerNo() + ' · ' + c.company + '\n\n' + m }) : Promise.resolve({ ok: false })).then(function (r) { asking = false; askMsg = ''; render(); var n = document.querySelector('#meg-account .ac-note'); if (n) n.textContent = r.ok ? 'Demande envoyée : nous revenons vers vous sous 48 h.' : 'L’envoi a échoué, réessayez ou contactez-nous.'; }); return; }
     if (a === 'out') { try { M.signOut(); } catch (x) {} setTimeout(function () { location.reload(); }, 300); }
@@ -167,5 +169,6 @@
     else if (a === 'bon' && o) { var w = window.open('', '_blank'); if (w) { w.document.write(bonHtml(o)); w.document.close(); } }
     else if (a === 'fa' && o) { var w2 = window.open('', '_blank'); if (w2) { w2.document.write('<meta charset="utf-8"><title>Facture ' + esc(o.invoice) + '</title><body style="font:15px Inter,Arial;margin:48px"><h2>Facture ' + esc(o.invoice) + '</h2><p>Commande ' + esc(o.ref) + '. Le PDF de la facture sera disponible ici à la mise en ligne.</p>'); w2.document.close(); } }
   }
+  if (window.MEGV) { MEGV.attachAddress({ attr: 'data-ef', map: { address: ['zip', 'city'], baddress: ['bzip', 'bcity'] } }); MEGV.live('data-ef'); }
   setInterval(tick, 500); tick();
 })();
