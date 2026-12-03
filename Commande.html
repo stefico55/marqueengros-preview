@@ -156,7 +156,11 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
  .paper tr,.p-card,.p-foot,.p-sign,.p-line,.p-legal{break-inside:avoid;page-break-inside:avoid}
  .p-line{margin-top:0}
  .p-legal{margin-top:10px}
- .p-sign{margin-top:18px}
+ .p-sign{margin-top:12px}
+ .p-sign div{height:21mm}
+ .p-legal{margin-top:6px;padding-top:6px}
+ .paper .wm{position:fixed}
+ .paper td{padding:7px 8px}
 }
 </style>
 <script src="/assets/meg-consent.js" defer></script>
@@ -334,7 +338,14 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     body.push('', 'TOTAL : ' + s.packs + ' packs · ' + s.pieces + ' pièces' + (s.missing ? '' : ' · ' + s.ht.toFixed(2) + ' € HT / ' + s.ttc.toFixed(2) + ' € TTC'));
     window.MEGFORM.send('contact', {
       email: c.email, name: c.name, company: c.company, phone: c.phone, siret: c.siret, tva: c.tva, lang: (function(){try{return localStorage.getItem('meg-lang')==='en'?'en':'fr';}catch(e){return 'fr';}})(), page: 'Commande',
-      subject: (test ? 'TEST – ' : '') + 'Commande ' + orderNo, message: body.join('\n')
+      subject: (test ? 'TEST – ' : '') + 'Commande ' + orderNo, message: body.join('\n'),
+      payload: {
+        v: 1, no: orderNo, test: test, date: today(), pay: pay,
+        client: { company: c.company, name: c.name, email: c.email, phone: c.phone, mobile: c.mobile, siret: c.siret, tva: c.tva, address: c.address, zip: c.zip, city: c.city, baddress: c.baddress || c.address, bzip: c.bzip || c.zip, bcity: c.bcity || c.city, country: c.country },
+        lines: ls.map(function (l) { return { brand: l.brand, name: l.name, colour: l.colour, img: l.img, n: l.n, pcs: l.pcs, pieces: l.pieces, unit: l.unit, total: l.total, ship: isLate(l) ? l.ship : null }; }),
+        packs: s.packs, pieces: s.pieces, missing: !!s.missing, ht: s.missing ? null : s.ht, tva_amount: s.missing ? null : s.tva, ttc: s.missing ? null : s.ttc,
+        franco: !s.missing && s.ht >= FRANCO, late: lateInfo(ls).any ? lateTxt(lateInfo(ls)).replace(/<\/?b>/g, '') : ''
+      }
     }).then(function (r) {
       sending = false;
       if (r.ok) { try { window.MEGACC && window.MEGACC.addOrder({ ref: orderNo, date: new Date().toISOString().slice(0, 10), status: 'En traitement', test: test, ht: s.missing ? null : s.ht, ttc: s.missing ? null : s.ttc, invoice: '', lines: ls.map(function (l) { return { img: l.img, unit: l.unit, brand: l.brand, name: l.name, colour: l.colour, n: l.n, pcs: l.pcs, pieces: l.pieces, total: l.total }; }) }); } catch (x) {} frozen = ls; sent = { no: orderNo, packs: s.packs, pieces: s.pieces, test: test }; step = 3; save({ rows: {} }); }

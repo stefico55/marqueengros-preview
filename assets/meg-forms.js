@@ -7,6 +7,7 @@
     send: function (kind, data) {
       var body = { kind: kind };
       FIELDS.forEach(function (k) { if (data[k]) body[k] = String(data[k]).slice(0, k === 'message' ? 5000 : 300); });
+      if (data.payload && typeof data.payload === 'object') { var pj = JSON.stringify(data.payload); if (pj.length < 60000) body.payload = data.payload; }
       return fetch(URL + '/rest/v1/messages', {
         method: 'POST',
         headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },

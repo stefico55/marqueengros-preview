@@ -1,0 +1,90 @@
+/* Marque en Gros : génère le PDF du bon de commande (A4, plusieurs pages) à partir de la commande structurée.
+   POST /api/bon-de-commande   en-tête x-meg-secret = MEG_PDF_SECRET   corps = payload JSON (messages.payload)
+   Réponse : application/pdf */
+const chromiumMod = require('@sparticuz/chromium');
+const chromium = chromiumMod.default || chromiumMod;
+const puppeteer = require('puppeteer-core');
+const CSS = require('./_bon-css.js');
+
+const ORIGIN = 'https://marqueengros.com';
+const FRANCO = 5000;
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const eur = (n) => Number(n).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
+const fdate = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const cb = (on) => '<i class="cbx' + (on ? ' on' : '') + '"></i>';
+const num = (v) => (typeof v === 'number' && isFinite(v) ? v : null);
+const str = (v, n) => String(v == null ? '' : v).slice(0, n || 200);
+
+function imgUrl(p) {
+  p = str(p, 300);
+  if (!p) return '';
+  if (/^https:\/\//.test(p)) return p;
+  if (p.startsWith('./')) return ORIGIN + '/' + p.slice(2);
+  if (p.startsWith('/')) return ORIGIN + p;
+  return '';
+}
+
+function buildHtml(o) {
+  const c = o.client || {};
+  const lines = (Array.isArray(o.lines) ? o.lines : []).slice(0, 200);
+  const test = !!o.test;
+  const virement = o.pay !== 'cb';
+  const ht = num(o.ht), tva = num(o.tva_amount), ttc = num(o.ttc);
+  const missing = !!o.missing || ht == null;
+  const rows = lines.map((l) => {
+    const total = num(l.total), unit = num(l.unit);
+    const im = imgUrl(l.img);
+    return '<tr><td>' + (im ? '<img src="' + esc(im) + '" alt="">' : '') + '</td><td><b>' + esc(str(l.name)) + '</b><div class="sm">' + esc(str(l.brand)) + (l.colour ? ' · ' + esc(str(l.colour)) : '') + '</div>' +
+      (l.ship ? '<div class="sm late">Livraison à partir du ' + esc(fdate(str(l.ship, 10))) + '</div>' : '') + '</td><td class="r">' + esc(num(l.n)) + '</td><td class="r">' + esc(num(l.pieces)) + '</td><td class="r">' + (unit == null ? '—' : eur(unit)) + '</td><td class="r"><b>' + (total == null ? 'sur demande' : eur(total)) + '</b></td></tr>';
+  }).join('');
+  const packs = num(o.packs) || 0, pieces = num(o.pieces) || 0;
+  const franco = !missing && ht >= FRANCO;
+  return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>' + esc(str(o.no)) + '</title>' +
+    '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">' +
+    '<style>' + CSS + '</style></head><body class="doc"><div class="wrap"><div class="pw"><div class="paper" id="paper">' +
+    (test ? '<div class="wm">TEST</div>' : '') +
+    '<div class="p-band"><img src="' + ORIGIN + '/assets/logo-marque-en-gros-blanc.svg" alt="Marque en Gros"><span>Bon de commande</span></div>' +
+    '<div class="p-head"><div class="p-seller">13 rue Spontini · 75116 Paris<br>+33 7 68 58 21 14 · info@marqueengros.com<br>Vente réservée aux professionnels</div>' +
+    '<div class="p-doc"><div class="p-kicker">N° de commande</div><div class="p-no">' + esc(str(o.no)) + '</div><div class="p-date">Émis le ' + esc(str(o.date)) + '</div></div></div><div class="p-rule"></div>' +
+    '<div class="p-cards"><div class="p-card"><h3>Adresse de facturation</h3><p><b>' + esc(str(c.company)) + '</b><br>' + esc(str(c.baddress || c.address)) + '<br>' + esc(str(c.bzip || c.zip)) + ' ' + esc(str(c.bcity || c.city)) + (c.country ? ' · ' + esc(str(c.country)) : '') + '</p></div>' +
+    '<div class="p-card"><h3>Adresse de livraison</h3><p><b>' + esc(str(c.company)) + '</b><br>' + esc(str(c.address)) + '<br>' + esc(str(c.zip)) + ' ' + esc(str(c.city)) + (c.country ? ' · ' + esc(str(c.country)) : '') + '</p></div>' +
+    '<div class="p-card w"><h3>Identification</h3><p>' + esc(str(c.name)) + ' · SIRET : ' + esc(str(c.siret)) + ' · TVA : ' + esc(str(c.tva)) + '<br>' + (c.phone ? 'Tél. ' + esc(str(c.phone)) + ' · ' : '') + (c.mobile ? 'Mobile ' + esc(str(c.mobile)) + ' · ' : '') + esc(str(c.email)) + '</p></div></div>' +
+    '<div class="p-sec">Détail de la commande</div>' +
+    '<table><thead><tr><th style="width:44px"></th><th>Désignation</th><th class="r">Packs</th><th class="r">Pièces</th><th class="r">PU HT</th><th class="r">Total HT</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="p-foot"><div class="p-sum"><b>' + packs + ' pack' + (packs > 1 ? 's' : '') + '</b> · <b>' + pieces + ' pièces</b><br>Prix en euros, hors taxes, par pièce. Articles vendus par packs complets.</div>' +
+    '<div class="p-tot"><div><span>Total HT</span><span>' + (missing ? 'à confirmer' : eur(ht)) + '</span></div><div><span>TVA 20 %</span><span>' + (missing ? '—' : eur(tva != null ? tva : ht * 0.2)) + '</span></div><div class="g"><span>Total TTC</span><span>' + (missing ? '—' : eur(ttc != null ? ttc : ht * 1.2)) + '</span></div></div></div>' +
+    '<div class="p-sign"><div>Bon pour accord · date, signature et cachet du client</div><div>Réservé à Marque en Gros · validation de la commande</div></div>' +
+    '<div class="p-line"><span><b>Règlement</b> : paiement comptant à la commande · ' + cb(virement) + ' virement bancaire &nbsp; ' + cb(!virement) + ' carte bancaire (CB)</span></div>' +
+    '<div class="p-line"><span><b>Livraison</b> : ' + (o.late ? '<b class="late">' + esc(str(o.late, 400)) + '</b> · ' : '') + (franco ? '<b>Livraison offerte</b> (franco de port atteint)' : '<b>Franco de port dès 5 000 € HT</b>') + ' · disponibilités et délai confirmés par votre commercial à réception du bon.</span></div>' +
+    '<div class="p-legal"><span>Marque en Gros · 13 rue Spontini · 75116 Paris<br>' + (test ? 'Document de démonstration : aucun engagement, tarifs et coordonnées fictifs.' : 'Vente aux professionnels uniquement.') + '</span><span style="text-align:right">' + esc(str(o.no)) + '</span></div>' +
+    '</div></div></div></body></html>';
+}
+
+module.exports = async (req, res) => {
+  if (req.method !== 'POST') { res.statusCode = 405; return res.end('POST only'); }
+  const secret = process.env.MEG_PDF_SECRET;
+  if (!secret || req.headers['x-meg-secret'] !== secret) { res.statusCode = 401; return res.end('unauthorized'); }
+  const o = req.body && typeof req.body === 'object' ? req.body : null;
+  if (!o || !o.no || !Array.isArray(o.lines)) { res.statusCode = 400; return res.end('payload invalide'); }
+  let browser;
+  try {
+    browser = await puppeteer.launch({ args: chromium.args, executablePath: await chromium.executablePath(), headless: 'shell' });
+    const page = await browser.newPage();
+    await page.setJavaScriptEnabled(false);
+    await page.setContent(buildHtml(o), { waitUntil: 'networkidle0', timeout: 25000 });
+    await page.evaluateHandle('document.fonts.ready');
+    const pdf = await page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true });
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', 'attachment; filename="' + String(o.no).replace(/[^A-Za-z0-9_-]/g, '') + '.pdf"');
+    res.setHeader('Cache-Control', 'no-store');
+    res.statusCode = 200;
+    res.end(Buffer.from(pdf));
+  } catch (e) {
+    console.error('bon-de-commande', e && e.message);
+    res.statusCode = 500;
+    res.end('erreur pdf');
+  } finally {
+    if (browser) await browser.close().catch(() => {});
+  }
+};
+module.exports.config = { maxDuration: 30 };
