@@ -1,9 +1,6 @@
 /* Marque en Gros : génère le PDF du bon de commande (A4, plusieurs pages) à partir de la commande structurée.
    POST /api/bon-de-commande   en-tête x-meg-secret = MEG_PDF_SECRET   corps = payload JSON (messages.payload)
    Réponse : application/pdf */
-const chromiumMod = require('@sparticuz/chromium');
-const chromium = chromiumMod.default || chromiumMod;
-const puppeteer = require('puppeteer-core');
 const CSS = require('./_bon-css.js');
 
 const ORIGIN = 'https://marqueengros.com';
@@ -68,6 +65,10 @@ module.exports = async (req, res) => {
   if (!o || !o.no || !Array.isArray(o.lines)) { res.statusCode = 400; return res.end('payload invalide'); }
   let browser;
   try {
+    const chromiumMod = await import('@sparticuz/chromium');
+    const chromium = chromiumMod.default || chromiumMod;
+    const pptr = await import('puppeteer-core');
+    const puppeteer = pptr.default || pptr;
     browser = await puppeteer.launch({ args: chromium.args, executablePath: await chromium.executablePath(), headless: 'shell' });
     const page = await browser.newPage();
     await page.setJavaScriptEnabled(false);
