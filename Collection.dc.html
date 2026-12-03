@@ -891,7 +891,7 @@ class Component extends DCLogic {
       };
     });
 
-    const CARD = { 'Polo Team': { img: './assets/marque-polo-team-carte.jpg', th: '46px' }, 'Maison Blaggio': { img: './assets/marque-blaggio-carte.jpg', th: '86px' }, 'Kaporal': { img: B + 'b507ac2f0c5a806da9a60c0ae85eb536', th: '50px' } };
+    const CARD = { 'Polo Team': { img: './assets/marque-polo-team-carte.jpg', th: '46px' }, 'Maison Blaggio': { img: './assets/marque-blaggio-carte.jpg', th: '86px' }, 'Kaporal': { img: './assets/marque-kaporal-carte.jpg', th: '50px' } };
     const logoOf = (n) => ({ ...(logos.find((l) => l.name === n) || {}), ...(CARD[n] || {}) });
     const pickList = season === 'ete' ? [['PT', 'Polo Team'], ['MB', 'Maison Blaggio']] : [['PT', 'Polo Team'], ['MB', 'Maison Blaggio'], ['KP', 'Kaporal']];
     const showPicker = (season === 'ete' || season === 'hiver') && !fbrand;
