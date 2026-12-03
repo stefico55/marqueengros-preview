@@ -65,6 +65,11 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
 .pay .payic{display:flex;align-items:center;color:#14171C;flex:none}
 .pay label.on .payic{color:#D3201B}
 .pay input{margin-top:3px}
+.acbox{position:absolute;left:0;right:0;top:100%;z-index:30;background:#fff;border:1px solid #14171C;border-top:0;box-shadow:0 8px 20px rgba(0,0,0,.12);max-height:260px;overflow:auto}
+.acbox button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid #ECEDEF;background:#fff;font:inherit;font-size:13.5px;cursor:pointer}
+.acbox button:hover,.acbox button:focus{background:#F5F6F7}
+.acbox small{display:block;color:#7A818B;font-size:12px}
+.cli .full{position:relative}
 .samechk{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13.5px;margin:6px 0 2px}
 .samechk input{width:auto}
 .pay small{display:block;color:#7A818B;font-size:12px;margin-top:2px}
@@ -266,6 +271,8 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       '<button class="btn" data-a="next">' + t('Valider', 'Confirm') + '</button><div class="note">' + t('Rien n\'est envoyé à cette étape.', 'Nothing is sent at this stage.') + '</div></div></aside></div>';
     return h;
   }
+  function siretOk(v) { return /^\d{14}$/.test(String(v || '').replace(/[\s.\-]/g, '')); }
+  function tvaOk(v) { var x = String(v || '').replace(/[\s.\-]/g, '').toUpperCase(); if (/^FR/.test(x)) return /^FR[0-9A-Z]{2}\d{9}$/.test(x); return /^[A-Z]{2}[0-9A-Z]{2,12}$/.test(x); }
   function isSame(c) { if (same === null) same = !c.baddress || (c.baddress === c.address && (c.bzip || '') === (c.zip || '') && (c.bcity || '') === (c.city || '')); return same; }
   function f(k, label, v, full) { return '<div class="' + (full ? 'full' : '') + '"><label class="l" for="f-' + k + '">' + label + '</label><input id="f-' + k + '" data-f="' + k + '" value="' + esc(v) + '" autocomplete="off"></div>'; }
   function recap(s, ls) {
@@ -341,6 +348,38 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
   }
   window.addEventListener('resize', fit);
   if (EN) { document.documentElement.lang = 'en'; document.title = 'My order | Marque en Gros'; }
+
+  /* Saisie assistée des adresses (Base Adresse Nationale, France) */
+  (function () {
+    var tmr = null, seq = 0;
+    function box(inp) { var b = inp.parentNode.querySelector('.acbox'); if (!b) { b = document.createElement('div'); b.className = 'acbox'; inp.parentNode.appendChild(b); } return b; }
+    function clear() { Array.prototype.forEach.call(document.querySelectorAll('.acbox'), function (b) { b.remove(); }); }
+    document.addEventListener('input', function (e) {
+      var inp = e.target, k = inp && inp.getAttribute && inp.getAttribute('data-f');
+      if (k !== 'address' && k !== 'baddress') return;
+      clearTimeout(tmr); var q = inp.value.trim();
+      if (q.length < 4) { clear(); return; }
+      var my = ++seq;
+      tmr = setTimeout(function () {
+        fetch('https://data.geopf.fr/geocodage/search/?autocomplete=1&limit=5&q=' + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (j) {
+          if (my !== seq || document.activeElement !== inp) return;
+          var b = box(inp), fs = (j && j.features) || [];
+          if (!fs.length) { b.remove(); return; }
+          b.innerHTML = fs.map(function (f, i) { var p = f.properties; return '<button type="button" data-ac="' + i + '">' + esc(p.name) + '<small>' + esc(p.postcode + ' ' + p.city) + '</small></button>'; }).join('');
+          Array.prototype.forEach.call(b.querySelectorAll('button'), function (btn) {
+            btn.addEventListener('mousedown', function (ev) {
+              ev.preventDefault();
+              var p = fs[+btn.getAttribute('data-ac')].properties, pre = k === 'baddress' ? 'b' : '';
+              [['address', p.name], ['zip', p.postcode], ['city', p.city]].forEach(function (kv) { var el = app.querySelector('#f-' + pre + kv[0]); if (el) { el.value = kv[1]; el.classList.remove('bad'); if (el.previousElementSibling) el.previousElementSibling.classList.remove('bad-l'); } });
+              clear();
+            });
+          });
+        }).catch(function () {});
+      }, 250);
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.acbox')) clear(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') clear(); });
+  })();
   document.addEventListener('input', function (e) { var t = e.target; if (t && t.classList && t.classList.contains('bad')) { t.classList.remove('bad'); if (t.previousElementSibling) t.previousElementSibling.classList.remove('bad-l'); } });
   function readInputs() { Array.prototype.forEach.call(app.querySelectorAll('[data-f]'), function (i) { client[i.getAttribute('data-f')] = i.value.trim(); }); if (same) { client.baddress = client.address; client.bzip = client.zip; client.bcity = client.city; } }
 
@@ -383,8 +422,8 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       save(o); render();
     } else if (a === 'next') {
       readInputs();
-      var req = ['company','name','email','mobile','siret','tva','address','zip','city'].concat(same ? [] : ['baddress','bzip','bcity']); var badAny = req.some(function (k) { var v = client[k] || ''; return k === 'email' ? !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : !v; });
-      if (badAny) { req.forEach(function (k) { var inp = app.querySelector('#f-' + k), v = client[k] || ''; var bad = k === 'email' ? !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : !v; if (inp) { inp.classList.toggle('bad', bad); var lb = inp.previousElementSibling; if (lb) lb.classList.toggle('bad-l', bad); } }); var old = app.querySelector('.err-top'); if (old) old.remove(); app.insertAdjacentHTML('afterbegin', '<div class="err-top" role="alert">' + t('Merci de renseigner tous les champs obligatoires (*) : société, contact, e-mail, mobile, SIRET, n° TVA et adresses.', 'Please fill in all required fields (*): company, contact, email, mobile, SIRET, VAT no. and addresses.') + '</div>'); window.scrollTo({top:0,behavior:'smooth'}); return; }
+      var req = ['company','name','email','mobile','siret','tva','address','zip','city'].concat(same ? [] : ['baddress','bzip','bcity']); var badAny = req.some(function (k) { var v = client[k] || ''; return k === 'email' ? !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : k === 'siret' ? !siretOk(v) : k === 'tva' ? !tvaOk(v) : !v; });
+      if (badAny) { req.forEach(function (k) { var inp = app.querySelector('#f-' + k), v = client[k] || ''; var bad = k === 'email' ? !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) : k === 'siret' ? !siretOk(v) : k === 'tva' ? !tvaOk(v) : !v; if (inp) { inp.classList.toggle('bad', bad); var lb = inp.previousElementSibling; if (lb) lb.classList.toggle('bad-l', bad); } }); var old = app.querySelector('.err-top'); if (old) old.remove(); app.insertAdjacentHTML('afterbegin', '<div class="err-top" role="alert">' + t('Merci de renseigner tous les champs obligatoires (*) : société, contact, e-mail, mobile, SIRET, n° TVA et adresses.', 'Please fill in all required fields (*): company, contact, email, mobile, SIRET, VAT no. and addresses.') + (client.siret && !siretOk(client.siret) ? '<br>' + t('Votre SIRET doit comporter 14 chiffres (vous en avez saisi ' + String(client.siret).replace(/\D/g, '').length + ').', 'Your SIRET must have 14 digits (you entered ' + String(client.siret).replace(/\D/g, '').length + ').') : '') + (client.tva && !tvaOk(client.tva) ? '<br>' + t('Votre n° de TVA doit être au format FR + 2 caractères + 9 chiffres (ex. FR12345678901).', 'Your VAT number must look like FR + 2 characters + 9 digits (e.g. FR12345678901).') : '') + '</div>'); window.scrollTo({top:0,behavior:'smooth'}); return; }
       step = 2; render(); window.scrollTo(0, 0);
     } else if (a === 'back') { step = 1; render(); window.scrollTo(0, 0); }
     else if (a === 'print') window.print();
