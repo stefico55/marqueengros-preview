@@ -69,11 +69,14 @@
     var st = document.querySelectorAll('a[data-meg-en]');
     for (var j = 0; j < st.length; j++) {
       var b = st[j];
-      if (!b.getAttribute('data-meg-fr')) { b.setAttribute('data-meg-fr', b.getAttribute('href')); b.setAttribute('data-meg-fr-label', b.textContent); }
+      if (!b.getAttribute('data-meg-fr')) { b.setAttribute('data-meg-fr', b.getAttribute('href')); if (b.getAttribute('data-meg-en-label')) b.setAttribute('data-meg-fr-label', b.textContent); }
       var h = b.getAttribute(en ? 'data-meg-en' : 'data-meg-fr');
-      var t = (en && b.getAttribute('data-meg-en-label')) || b.getAttribute('data-meg-fr-label');
       if (b.getAttribute('href') !== h) b.setAttribute('href', h);
-      if (b.textContent !== t) b.textContent = t;
+      // libellé : seulement pour les liens au texte fixe ; les autres sont traduits par la page elle-même
+      if (b.getAttribute('data-meg-en-label')) {
+        var t = en ? b.getAttribute('data-meg-en-label') : b.getAttribute('data-meg-fr-label');
+        if (b.textContent !== t) b.textContent = t;
+      }
     }
     syncAddress(en);
   }
