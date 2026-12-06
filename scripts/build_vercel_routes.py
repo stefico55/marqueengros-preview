@@ -35,7 +35,7 @@ NO_DC_REDIRECT = ('Compte-Pro', 'Favoris')
 # Redirections permanentes (308). L'ordre compte : la première règle qui correspond s'applique.
 REDIRECTS = [
     # 1. Site Maison des Marques (Next.js, indexé depuis déc. 2025)
-    ('/licences', '/collections'), ('/galerie', '/collections'), ('/conditions-b2b', '/cgv'),
+    ('/licences', '/collections'), ('/galerie', '/collections'),  # /conditions-b2b : page recréée (infos/), plus de redirection
     ('/lookbook/kaporal', '/marques/kaporal'), ('/lookbook/ellesse', '/marques/ellesse'), ('/lookbook/redskins', '/marques/redskins'),
     ('/lookbook/maison-blaggio', '/marques/maison-blaggio'), ('/lookbook/polo-team', '/marques/polo-team'),
     # Paragoose (page à créer plus tard), Tommy Hilfiger, Georges Rech… : marques sans page -> collections
@@ -75,6 +75,9 @@ new = [
     {'source': '/en/blog/:s', 'destination': '/blog/en/:s.html'},
     {'source': '/marques-du-marche', 'destination': '/marches/fr.html'},
     {'source': '/en/market-brands', 'destination': '/marches/en.html'},
+    {'source': '/conditions-b2b', 'destination': '/infos/conditions-b2b.fr.html'},
+    {'source': '/en/trade-terms', 'destination': '/infos/conditions-b2b.en.html'},
+    {'source': '/es/condiciones-b2b', 'destination': '/infos/conditions-b2b.es.html'},
 ]
 FICHE = {'kaporal': 'Fiche-Produit', 'redskins': 'Fiche-Redskins', 'polo-team': 'Fiche-PoloTeam', 'maison-blaggio': 'Fiche-Blaggio', 'ellesse': 'Fiche-Ellesse'}
 fiches = [{'source': f'/marques/{b}/produit', 'destination': f'/{f}.dc.html'} for b, f in FICHE.items()]

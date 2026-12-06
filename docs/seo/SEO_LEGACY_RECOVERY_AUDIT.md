@@ -16,11 +16,13 @@ Conséquence : les adresses publiques du site restent les adresses propres (`/ma
 |---|---|---|
 | Trafic et positions avant migration | **Non** | La propriété Search Console a été créée le 2 décembre 2026 ; elle ne contient que les 2, 3 et 4 décembre |
 | Liste complète des anciennes adresses | Partielle | Uniquement celles que Google affiche encore (10) et celles reprises à la migration (motifs WordPress `/produit…`, `/category…`) |
-| Liens entrants (backlinks) | **Non** | Aucun outil connecté ; le rapport « Liens » de la Search Console n'est pas lisible par l'accès actuel |
+| Liens entrants (backlinks) | Oui, par Semrush (relevé du 6/12) | Score d'autorité 7 sur 100 ; 1 671 domaines référents, 1 924 liens. Les 40 domaines les mieux notés sont des annuaires automatiques et des sites de revente de domaines ou de référencement (sitelike.org, autour-de-moi.com, galerie-creation.com, trustfeed.com…) : aucun média, annuaire professionnel ou site de marque |
 | Contenu des anciennes pages | **Non** | Archives web non accessibles depuis cet environnement |
 | Conversions avant migration | **Non** | Analytics installé le 3 décembre 2026 |
 
 Pour comparer avant et après, il faut l'un de ces accès, à demander au client ou à l'ancien prestataire : l'ancienne propriété Search Console, l'ancien compte Analytics, ou un export de l'ancien site (liste des pages).
+
+Autres constats : le compte Search Console ne contient aucune autre propriété pour ce domaine, et l'ancien site (Next.js) n'était indexé que depuis décembre 2025. Le « capital historique » est donc récent et son autorité externe faible : l'enjeu est moins de le préserver que de le construire.
 
 ## 3. État des anciennes adresses
 
@@ -54,7 +56,7 @@ Contrôle : `vercel.json` (44 redirections) et relevé Search Console du 6 déce
 | sitemap.xml | 419 adresses en 200 | parcours local du 6/12 | Conforme |
 | Canonical, hreflang | dans le `<head>`, 6 balises de langue | HTML servi en production | Conforme |
 | Contenu sans JavaScript | titres, textes et liens présents | HTML servi en production | Conforme |
-| **Tailles Kaporal** | **incohérence confirmée** | page marque : « tailles S à XXL » ; fiche produit : pack de 12 pièces en S, M, L, XL, 2XL, 3XL | **À corriger après confirmation du client** |
+| **Tailles Kaporal** | **incohérence confirmée** | page marque, phrase d'introduction : « du S au 3XL » ; cartes de la même page et les 8 fiches produit (texte et données structurées) : « S à XXL » | **À corriger après confirmation du client** |
 
 ## 6. Recommandations
 

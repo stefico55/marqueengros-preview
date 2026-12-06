@@ -58,3 +58,8 @@ h2{font:800 clamp(22px,2.6vw,30px)/1.15 'Inter Tight',sans-serif;margin:0 0 20px
 .guide{max-width:74ch}.guide h2{margin:0 0 14px}.guide h3{font:700 17px/1.35 'Inter Tight',Inter,sans-serif;color:#fff;margin:26px 0 6px}
 .guide p{color:#C9CED6;margin:0 0 12px}.guide a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#E1251B}
 .guide a:hover{color:#E1251B}
+.guide h2:not(:first-child){margin-top:36px}
+.cond{width:100%;border-collapse:collapse;margin:0}.cond th,.cond td{text-align:left;vertical-align:top;padding:14px 0;border-bottom:1px solid #1E232A}
+.cond th{width:30%;padding-right:20px;font:600 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#fff}.cond td{color:#C9CED6}
+.cond-steps{margin:0 0 14px;padding-left:22px;color:#C9CED6}.cond-steps li{margin:0 0 8px}
+@media (max-width:640px){.cond th,.cond td{display:block;width:auto;padding:0}.cond th{padding-top:14px;border-bottom:0}.cond td{padding:4px 0 14px}}

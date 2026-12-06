@@ -21,3 +21,10 @@
 ## Accueil — 6 décembre 2026 (validé par Stéphane)
 - Le H1 devient « Grossiste en vêtements de marque pour professionnels » (anglais : « Branded clothing wholesaler for trade buyers », espagnol : « Mayorista de ropa de marca para profesionales »), en petite ligne au-dessus de l'accroche.
 - L'accroche « Sportswear de marque, en gros. » garde sa taille et sa place ; elle n'est plus le H1.
+
+## Branche `seo/legacy-recovery` — 6 décembre 2026 (en aperçu, pas en production)
+- Page « Conditions d'achat B2B » recréée à l'adresse historique `/conditions-b2b` (anglais `/en/trade-terms`, espagnol `/es/condiciones-b2b`), à la place de la redirection vers les CGV. Faits repris des CGV et de la page Livraison. Générateur : `scripts/build_conditions_page.py`.
+- Pied de page des 24 pages : « Conditions de vente » pointe vers cette page ; le lien « CGV » de la ligne du bas reste.
+- Plan de site : 3 adresses ajoutées (422). llms.txt : page ajoutée.
+- `vercel.json` modifié à la main : `scripts/build_vercel_routes.py` est en retard sur le fichier publié (il retire les routes `/es/blog` et quatre redirections Maison Blaggio) et ne doit pas être relancé tel quel.
+- Tailles Kaporal : non modifiées, en attente de la composition réelle des packs.

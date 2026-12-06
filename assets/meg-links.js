@@ -75,6 +75,7 @@
       if (!b.getAttribute('data-meg-fr')) { b.setAttribute('data-meg-fr', b.getAttribute('href')); if (b.getAttribute('data-meg-en-label')) b.setAttribute('data-meg-fr-label', b.textContent); }
       var h = b.getAttribute(en ? 'data-meg-en' : 'data-meg-fr');
       if (en === 2 && h === '/en/blog') h = '/es/blog';
+      if (en === 2 && h === '/en/trade-terms') h = '/es/condiciones-b2b';
       if (b.getAttribute('href') !== h) b.setAttribute('href', h);
       // libellé : seulement pour les liens au texte fixe ; les autres sont traduits par la page elle-même
       if (b.getAttribute('data-meg-en-label')) {

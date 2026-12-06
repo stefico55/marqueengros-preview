@@ -909,6 +909,18 @@
       "destination": "/marches/en.html"
     },
     {
+      "source": "/conditions-b2b",
+      "destination": "/infos/conditions-b2b.fr.html"
+    },
+    {
+      "source": "/en/trade-terms",
+      "destination": "/infos/conditions-b2b.en.html"
+    },
+    {
+      "source": "/es/condiciones-b2b",
+      "destination": "/infos/conditions-b2b.es.html"
+    },
+    {
       "source": "/collections",
       "destination": "/Collection.dc.html"
     },
@@ -1110,11 +1122,6 @@
     {
       "source": "/galerie",
       "destination": "/collections",
-      "permanent": true
-    },
-    {
-      "source": "/conditions-b2b",
-      "destination": "/cgv",
       "permanent": true
     },
     {
