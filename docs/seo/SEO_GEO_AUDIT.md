@@ -18,7 +18,7 @@ Ce dossier `docs/` n'est pas publié sur le site (`.vercelignore`).
 | Site « français et anglais » | Inexact | Trois langues en ligne : français, anglais, espagnol (63 adresses espagnoles au plan de site) |
 | robots.txt à vérifier | Conforme | Tout est ouvert sauf `/api/`, `/admin/`, `/compte/` ; OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, GPTBot, ClaudeBot, Google-Extended autorisés |
 | Plan de site à vérifier | Conforme | 419 adresses, toutes en 200, toutes canoniques vers elles-mêmes, balises de langue réciproques |
-| Anciennes adresses `.dc.html` | Conformes | 12 redirections 301 vers les adresses propres |
+| Anciennes adresses `.dc.html` | Conformes | 12 redirections permanentes (code 308 sur Vercel) vers les adresses propres |
 | llms.txt | Déjà en place | `/llms.txt` et `/llms-full.txt` |
 
 ## Anomalies trouvées (non signalées par l'audit externe)

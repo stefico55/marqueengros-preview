@@ -50,8 +50,12 @@ Statuts : Marque en Gros est distributeur licencié Kaporal et Ellesse ; Polo Te
 - [Home](https://marqueengros.com/en/)
 - [Trade account](https://marqueengros.com/en/trade-account)
 
+## Español
+- [Inicio](https://marqueengros.com/es/)
+- [Cuenta profesional](https://marqueengros.com/es/cuenta-profesional)
+
 ## Faits clés
 - Public : professionnels uniquement, pas de vente aux particuliers
 - Vente par packs complets (tailles et coloris répartis)
 - Zones : France, Belgique, Luxembourg, Pays-Bas, Espagne, export
-- Langues : français, anglais
+- Langues : français, anglais, espagnol
