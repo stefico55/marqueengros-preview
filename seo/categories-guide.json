@@ -1,0 +1,99 @@
+{
+ "_note": "Texte de guide d'achat et questions fréquentes des pages catégories. Appliqué par scripts/enrich_categories.py. Chaque fait doit correspondre au catalogue (modèles, packs, tailles) : mettre à jour quand le catalogue change. Aucun prix ici : les prix sont réservés aux comptes pro.",
+ "polos": {
+  "fr": {"file": "categories/fr/polos.html", "h2": "Acheter des polos homme en gros : l’essentiel",
+   "intro": "Marque en Gros propose 22 polos homme en 104 coloris, chez deux marques de <a href=\"/\">Maison des Marques</a> : <a href=\"/marques/maison-blaggio\">Maison Blaggio</a> (14 modèles) et <a href=\"/marques/polo-team\">Polo Team</a> (8 modèles). Vingt modèles appartiennent à la collection Printemps-Été 27, deux à la collection Automne-Hiver (Pawel Team et Preston Team).",
+   "blocks": [
+    ["Les styles au catalogue", "Chez Polo Team : polo col V, polo à liseré, col mao à liseré, bicolore rayé, brodé, rayé brodé et chiné à liseré. Chez Maison Blaggio : 14 polos déclinés en 3 à 6 coloris chacun. Toutes les références vont du S au XXL."],
+    ["Packs et quantités", "Les polos Maison Blaggio se commandent par packs de 6, 8 ou 9 pièces dans un seul coloris : le premier achat démarre donc à 6 pièces. Les polos Polo Team de l’été sont conditionnés par packs de 8, 9 ou 18 pièces ; les deux modèles d’hiver sont livrés en cartons de 30 pièces assortis en 6 coloris."],
+    ["Comment commander", "L’ouverture d’un <a href=\"/compte-pro\">compte professionnel</a> est gratuite et nous répondons sous 48 heures. Une fois le compte validé, le prix grossiste à la pièce, le prix du pack et le prix public conseillé s’affichent sur chaque fiche. Vous composez votre sélection en ligne, vous validez le bon de commande, puis un commercial vous rappelle. Le règlement se fait par virement ou carte bancaire. Le transport est offert à partir de 5 000 € HT de marchandises en France et de 10 000 € HT dans les autres pays d’Europe : voir <a href=\"/livraison\">livraison et export</a>."]
+   ],
+   "related": "À associer en rayon : <a href=\"/vetements/t-shirts\">t-shirts</a>, <a href=\"/vetements/bermudas\">bermudas</a>, <a href=\"/vetements/ensembles\">ensembles</a> et <a href=\"/vetements/chemises\">chemises</a>.",
+   "faq_h": "Questions fréquentes sur l’achat de polos en gros",
+   "faq": [
+    ["Quelle est la quantité minimum pour acheter des polos en gros ?", "Le pack. Chez Maison Blaggio, un pack contient 6, 8 ou 9 polos d’un même coloris. Chez Polo Team, les packs vont de 8 à 18 pièces, et les modèles d’hiver sont vendus en cartons de 30 pièces assortis en 6 coloris."],
+    ["Quelles marques de polos homme proposez-vous ?", "Polo Team et Maison Blaggio, deux marques de Maison des Marques : 22 modèles et 104 coloris, du S au XXL."],
+    ["Peut-on mélanger les coloris dans un pack de polos ?", "La plupart des packs sont composés d’un seul coloris, ce qui permet de choisir ses couleurs pack par pack. Les cartons Pawel Team et Preston Team sont assortis en 6 coloris."],
+    ["Livrez-vous des polos en gros hors de France ?", "Oui, dans toute l’Europe et à l’export. Le transport est offert à partir de 10 000 € HT de marchandises en Europe hors France, et de 5 000 € HT en France."]
+   ]},
+  "en": {"file": "categories/en/polo-shirts.html", "h2": "Buying men’s polo shirts wholesale: the essentials",
+   "intro": "Marque en Gros offers 22 men’s polo shirts in 104 colours, from two <a href=\"/en/\">Maison des Marques</a> brands: <a href=\"/en/brands/maison-blaggio\">Maison Blaggio</a> (14 styles) and <a href=\"/en/brands/polo-team\">Polo Team</a> (8 styles). Twenty styles belong to the Spring-Summer 27 collection and two to Autumn-Winter (Pawel Team and Preston Team).",
+   "blocks": [
+    ["Styles in the range", "From Polo Team: V-neck polo, piped polo, piped mandarin collar, two-tone striped, embroidered, striped embroidered and marl piped. From Maison Blaggio: 14 polos, each in 3 to 6 colours. Every style runs from S to XXL."],
+    ["Packs and quantities", "Maison Blaggio polos are ordered in packs of 6, 8 or 9 pieces in a single colour, so a first order starts at 6 pieces. Polo Team summer polos come in packs of 8, 9 or 18 pieces; the two winter styles ship in cartons of 30 pieces assorted across 6 colours."],
+    ["How to order", "Opening a <a href=\"/en/trade-account\">trade account</a> is free and we reply within 48 hours. Once the account is approved, the wholesale price per piece, the pack price and the recommended retail price appear on each product page. You build your selection online, confirm the order form, and a sales rep calls you back. Payment is by bank transfer or card. Carriage is free from €5,000 excl. VAT of goods in France and €10,000 excl. VAT in other European countries: see <a href=\"/en/delivery\">delivery and export</a>."]
+   ],
+   "related": "Often bought together: <a href=\"/en/clothing/t-shirts\">t-shirts</a>, <a href=\"/en/clothing/shorts\">shorts</a>, <a href=\"/en/clothing/sets\">sets</a> and <a href=\"/en/clothing/shirts\">shirts</a>.",
+   "faq_h": "Frequently asked questions about buying polo shirts wholesale",
+   "faq": [
+    ["What is the minimum quantity for wholesale polo shirts?", "One pack. At Maison Blaggio a pack holds 6, 8 or 9 polos in the same colour. At Polo Team packs run from 8 to 18 pieces, and winter styles are sold in cartons of 30 pieces assorted across 6 colours."],
+    ["Which men’s polo shirt brands do you supply?", "Polo Team and Maison Blaggio, two Maison des Marques brands: 22 styles and 104 colours, sizes S to XXL."],
+    ["Can colours be mixed within a pack of polos?", "Most packs contain a single colour, so you pick your colours pack by pack. The Pawel Team and Preston Team cartons are assorted across 6 colours."],
+    ["Do you deliver wholesale polo shirts outside France?", "Yes, across Europe and for export. Carriage is free from €10,000 excl. VAT of goods in Europe outside France, and from €5,000 excl. VAT in France."]
+   ]}
+ },
+ "blousons": {
+  "fr": {"file": "categories/fr/blousons.html", "h2": "Acheter des doudounes et blousons homme en gros : l’essentiel",
+   "intro": "Marque en Gros propose 6 doudounes et blousons homme <a href=\"/marques/kaporal\">Kaporal</a> en 29 coloris : Aipter Hood, Avalanche Basic, Avalanche Hood, Briwood, Copain Hood et Ummos. Maison des Marques est distributeur licencié de Kaporal. Tous les modèles appartiennent à la collection Automne-Hiver et vont du S au XXL.",
+   "blocks": [
+    ["Les modèles au catalogue", "Aipter Hood, Avalanche Hood et Copain Hood existent en 6 coloris chacun, Avalanche Basic en 5, Briwood en 4 et Ummos en 2. Chaque fiche détaille les coloris disponibles."],
+    ["Compléter le rayon", "Les doudounes sans manches Kaporal sont classées avec les <a href=\"/vetements/gilets\">gilets</a>. Les <a href=\"/vetements/vestes\">vestes</a> Polo Team, Maison Blaggio et Redskins, les <a href=\"/vetements/sweats\">sweats</a> et les <a href=\"/vetements/pulls\">pulls</a> complètent un assortiment d’hiver."],
+    ["Comment commander", "Les doudounes et blousons se vendent par packs complets, aux professionnels uniquement. L’ouverture d’un <a href=\"/compte-pro\">compte professionnel</a> est gratuite et nous répondons sous 48 heures. Une fois le compte validé, le prix grossiste à la pièce, le prix du pack et le prix public conseillé s’affichent sur chaque fiche. Vous composez votre sélection, vous validez le bon de commande, puis un commercial vous rappelle. Le transport est offert à partir de 5 000 € HT de marchandises en France et de 10 000 € HT dans les autres pays d’Europe : voir <a href=\"/livraison\">livraison et export</a>."]
+   ],
+   "related": "",
+   "faq_h": "Questions fréquentes sur l’achat de doudounes en gros",
+   "faq": [
+    ["Quelles doudounes homme de marque vendez-vous en gros ?", "Six modèles Kaporal en 29 coloris : Aipter Hood, Avalanche Basic, Avalanche Hood, Briwood, Copain Hood et Ummos, du S au XXL."],
+    ["Êtes-vous un revendeur autorisé de Kaporal ?", "Oui. Maison des Marques, qui exploite Marque en Gros, est distributeur licencié de Kaporal."],
+    ["Peut-on acheter une doudoune à la pièce ?", "Non. La vente se fait par packs complets et elle est réservée aux professionnels : boutiques, e-commerçants, centrales d’achat et revendeurs."],
+    ["Où voir les prix des doudounes Kaporal en gros ?", "Les prix grossiste sont visibles après connexion avec un compte professionnel validé. L’ouverture du compte est gratuite."]
+   ]},
+  "en": {"file": "categories/en/blouson-jackets.html", "h2": "Buying men’s down jackets and blousons wholesale: the essentials",
+   "intro": "Marque en Gros offers 6 men’s <a href=\"/en/brands/kaporal\">Kaporal</a> down jackets and blousons in 29 colours: Aipter Hood, Avalanche Basic, Avalanche Hood, Briwood, Copain Hood and Ummos. Maison des Marques is a licensed distributor of Kaporal. All styles belong to the Autumn-Winter collection and run from S to XXL.",
+   "blocks": [
+    ["Styles in the range", "Aipter Hood, Avalanche Hood and Copain Hood each come in 6 colours, Avalanche Basic in 5, Briwood in 4 and Ummos in 2. Every product page lists the colours available."],
+    ["Completing the range", "Kaporal sleeveless puffers are listed with the <a href=\"/en/clothing/gilets\">gilets</a>. Polo Team, Maison Blaggio and Redskins <a href=\"/en/clothing/jackets\">jackets</a>, plus <a href=\"/en/clothing/sweatshirts\">sweatshirts</a> and <a href=\"/en/clothing/jumpers\">jumpers</a>, round out a winter assortment."],
+    ["How to order", "Down jackets and blousons are sold in full packs, to trade customers only. Opening a <a href=\"/en/trade-account\">trade account</a> is free and we reply within 48 hours. Once the account is approved, the wholesale price per piece, the pack price and the recommended retail price appear on each product page. You build your selection, confirm the order form, and a sales rep calls you back. Carriage is free from €5,000 excl. VAT of goods in France and €10,000 excl. VAT in other European countries: see <a href=\"/en/delivery\">delivery and export</a>."]
+   ],
+   "related": "",
+   "faq_h": "Frequently asked questions about buying down jackets wholesale",
+   "faq": [
+    ["Which branded men’s down jackets do you sell wholesale?", "Six Kaporal styles in 29 colours: Aipter Hood, Avalanche Basic, Avalanche Hood, Briwood, Copain Hood and Ummos, sizes S to XXL."],
+    ["Are you an authorised Kaporal reseller?", "Yes. Maison des Marques, which runs Marque en Gros, is a licensed distributor of Kaporal."],
+    ["Can I buy a single down jacket?", "No. Sales are by full packs and reserved for trade customers: shops, online retailers, buying groups and resellers."],
+    ["Where can I see wholesale prices for Kaporal down jackets?", "Wholesale prices are visible after logging in with an approved trade account. Opening the account is free."]
+   ]}
+ },
+ "t-shirts": {
+  "fr": {"file": "categories/fr/t-shirts.html", "h2": "Acheter des t-shirts homme en gros : l’essentiel",
+   "intro": "Marque en Gros propose 49 t-shirts homme en 243 coloris chez trois marques : <a href=\"/marques/maison-blaggio\">Maison Blaggio</a> (25 modèles), <a href=\"/marques/polo-team\">Polo Team</a> (17 modèles) et <a href=\"/marques/redskins\">Redskins</a> (7 modèles). Quarante-cinq modèles appartiennent à la collection Printemps-Été 27, quatre à la collection Automne-Hiver. Toutes les références vont du S au XXL.",
+   "blocks": [
+    ["Les styles au catalogue", "Chez Polo Team : t-shirts imprimés, t-shirts à petit logo et un t-shirt henley, en 5 à 7 coloris. Chez Maison Blaggio : 25 modèles. Chez Redskins : 7 modèles."],
+    ["Packs et quantités", "La plupart des t-shirts Polo Team se commandent par packs de 6 pièces ; les modèles d’hiver sont livrés en cartons de 30 pièces assortis en 5 coloris. Les t-shirts Maison Blaggio sont conditionnés par packs de 24, 30 ou 36 pièces. Les t-shirts Redskins se vendent en packs assortis de 24 ou 30 pièces."],
+    ["Comment commander", "L’ouverture d’un <a href=\"/compte-pro\">compte professionnel</a> est gratuite et nous répondons sous 48 heures. Une fois le compte validé, le prix grossiste à la pièce, le prix du pack et le prix public conseillé s’affichent sur chaque fiche. Vous composez votre sélection en ligne, vous validez le bon de commande, puis un commercial vous rappelle. Le règlement se fait par virement ou carte bancaire. Le transport est offert à partir de 5 000 € HT de marchandises en France et de 10 000 € HT dans les autres pays d’Europe : voir <a href=\"/livraison\">livraison et export</a>."]
+   ],
+   "related": "À associer en rayon : <a href=\"/vetements/polos\">polos</a>, <a href=\"/vetements/bermudas\">bermudas</a>, <a href=\"/vetements/jeans\">jeans</a> et <a href=\"/vetements/ensembles\">ensembles</a>.",
+   "faq_h": "Questions fréquentes sur l’achat de t-shirts en gros",
+   "faq": [
+    ["Quelle est la quantité minimum pour acheter des t-shirts de marque en gros ?", "Le pack. La plupart des t-shirts Polo Team se commandent par packs de 6 pièces. Les packs Maison Blaggio contiennent 24, 30 ou 36 pièces, les packs Redskins 24 ou 30 pièces."],
+    ["Quelles marques de t-shirts homme proposez-vous ?", "Maison Blaggio, Polo Team et Redskins : 49 modèles et 243 coloris, du S au XXL."],
+    ["Vendez-vous des t-shirts à la pièce ou aux particuliers ?", "Non. La vente se fait par packs complets et elle est réservée aux professionnels : boutiques, e-commerçants, centrales d’achat et revendeurs."],
+    ["Livrez-vous des t-shirts en gros hors de France ?", "Oui, dans toute l’Europe et à l’export. Le transport est offert à partir de 10 000 € HT de marchandises en Europe hors France, et de 5 000 € HT en France."]
+   ]},
+  "en": {"file": "categories/en/t-shirts.html", "h2": "Buying men’s t-shirts wholesale: the essentials",
+   "intro": "Marque en Gros offers 49 men’s t-shirts in 243 colours from three brands: <a href=\"/en/brands/maison-blaggio\">Maison Blaggio</a> (25 styles), <a href=\"/en/brands/polo-team\">Polo Team</a> (17 styles) and <a href=\"/en/brands/redskins\">Redskins</a> (7 styles). Forty-five styles belong to the Spring-Summer 27 collection and four to Autumn-Winter. Every style runs from S to XXL.",
+   "blocks": [
+    ["Styles in the range", "From Polo Team: printed t-shirts, small-logo t-shirts and one henley, in 5 to 7 colours. From Maison Blaggio: 25 styles. From Redskins: 7 styles."],
+    ["Packs and quantities", "Most Polo Team t-shirts are ordered in packs of 6 pieces; winter styles ship in cartons of 30 pieces assorted across 5 colours. Maison Blaggio t-shirts come in packs of 24, 30 or 36 pieces. Redskins t-shirts are sold in assorted packs of 24 or 30 pieces."],
+    ["How to order", "Opening a <a href=\"/en/trade-account\">trade account</a> is free and we reply within 48 hours. Once the account is approved, the wholesale price per piece, the pack price and the recommended retail price appear on each product page. You build your selection online, confirm the order form, and a sales rep calls you back. Payment is by bank transfer or card. Carriage is free from €5,000 excl. VAT of goods in France and €10,000 excl. VAT in other European countries: see <a href=\"/en/delivery\">delivery and export</a>."]
+   ],
+   "related": "Often bought together: <a href=\"/en/clothing/polo-shirts\">polo shirts</a>, <a href=\"/en/clothing/shorts\">shorts</a>, <a href=\"/en/clothing/jeans\">jeans</a> and <a href=\"/en/clothing/sets\">sets</a>.",
+   "faq_h": "Frequently asked questions about buying t-shirts wholesale",
+   "faq": [
+    ["What is the minimum quantity for branded wholesale t-shirts?", "One pack. Most Polo Team t-shirts are ordered in packs of 6 pieces. Maison Blaggio packs hold 24, 30 or 36 pieces, Redskins packs 24 or 30 pieces."],
+    ["Which men’s t-shirt brands do you supply?", "Maison Blaggio, Polo Team and Redskins: 49 styles and 243 colours, sizes S to XXL."],
+    ["Do you sell single t-shirts or sell to consumers?", "No. Sales are by full packs and reserved for trade customers: shops, online retailers, buying groups and resellers."],
+    ["Do you deliver wholesale t-shirts outside France?", "Yes, across Europe and for export. Carriage is free from €10,000 excl. VAT of goods in Europe outside France, and from €5,000 excl. VAT in France."]
+   ]}
+ }
+}

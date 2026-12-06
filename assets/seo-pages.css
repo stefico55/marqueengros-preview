@@ -53,3 +53,8 @@ h2{font:800 clamp(22px,2.6vw,30px)/1.15 'Inter Tight',sans-serif;margin:0 0 20px
 .art-card strong{font:700 18px/1.25 'Inter Tight',sans-serif}.art-card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#14181D}.art-card .eyebrow{margin:0}
 .mk{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.mk li{border:1px solid #2A3038;padding:8px 14px;font-size:14px;color:#C9CED6}
 .warn{border-left:3px solid #E1251B;padding:12px 16px;background:#11151A;color:#C9CED6;max-width:75ch;margin:0}
+
+/* Guide d'achat et questions fréquentes des pages catégories (scripts/enrich_categories.py) */
+.guide{max-width:74ch}.guide h2{margin:0 0 14px}.guide h3{font:700 17px/1.35 'Inter Tight',Inter,sans-serif;color:#fff;margin:26px 0 6px}
+.guide p{color:#C9CED6;margin:0 0 12px}.guide a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#E1251B}
+.guide a:hover{color:#E1251B}
