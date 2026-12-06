@@ -28,3 +28,6 @@
 - Plan de site : 3 adresses ajoutées (422). llms.txt : page ajoutée.
 - `vercel.json` modifié à la main : `scripts/build_vercel_routes.py` est en retard sur le fichier publié (il retire les routes `/es/blog` et quatre redirections Maison Blaggio) et ne doit pas être relancé tel quel.
 - Tailles Kaporal : non modifiées, en attente de la composition réelle des packs.
+- Pages marque : le H1 (logo) porte désormais le texte « Grossiste <marque> homme » (anglais « <marque> wholesale for men », espagnol « Mayorista <marque> hombre ») ; l'affichage ne change pas.
+- Accueil : espace rétabli entre « Grossiste de marque, » et « pas une boutique. » ; fiche d'organisation complétée (raison sociale, téléphone, e-mail, numéro de TVA).
+- Non modifié après examen : balisage produit des fiches (l'erreur signalée par Google demande un prix, un avis ou une note, que le site ne publie pas) ; titres de 61 à 68 caractères.
