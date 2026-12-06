@@ -1,0 +1,20 @@
+ancienne_adresse,origine,destination_actuelle,type_redirection,impressions_2_4_dec,clics_2_4_dec,position_moyenne,requetes_vues,pertinence_destination,recommandation,priorite
+/lookbook/polo-team,ancien site,/marques/polo-team,permanente (308),38,2,10.8,"polo team by simon and son ; polo team marque ; marque polo team",bonne,conserver,-
+/lookbook/kaporal,ancien site,/marques/kaporal,permanente (308),47,1,10.1,"doudoune kaporal ; doudoune ummos ; blouson kaporal homme nouvelle collection",bonne,conserver,-
+/lookbook/redskins,ancien site,/marques/redskins,permanente (308),9,1,7.2,non détaillées par Google,bonne,conserver,-
+/lookbook/maison-blaggio,ancien site,/marques/maison-blaggio,permanente (308),4,0,10.3,"blaggio ; maison blaggio",bonne,conserver,-
+/lookbook/ellesse,ancien site,/marques/ellesse,permanente (308),1,0,1.0,non détaillées par Google,bonne,conserver,-
+/lookbook/paragoose,ancien site,/collections,permanente (308),23,0,6.4,"logo paragoose ; paragoose paris ; paragoose aubervilliers",faible : la marque n'existe pas sur le nouveau site,créer la page marque Paragoose quand la marque sera ajoutée puis y rediriger,P2
+/conditions-b2b,ancien site,/cgv,permanente (308),11,0,15.5,"b2b grossiste ; grossiste textile prix dégressifs ; textile premium tarif grossiste ; b2b textil",moyenne : page juridique pour une intention commerciale,recréer une page « Conditions d'achat B2B » à cette adresse (packs minimum franco paiement délais),P1
+/galerie,ancien site,/collections,permanente (308),6,0,12.2,"doudoune ummos ; grossiste doudoune",correcte,conserver ; contenu d'origine inconnu,-
+/licences,ancien site,/collections,permanente (308),7,0,6.6,non détaillées par Google,à confirmer : contenu d'origine inconnu,demander au client ce que contenait la page ; candidate : /marques-du-marche ou l'accueil,P2
+/LOOKBOOK-POLO-TEAM-FW26.pdf,ancien site (fichier),/marques/polo-team,permanente (308),1,0,10.0,non détaillées par Google,bonne,conserver,-
+/lookbook et /lookbook/<autre marque>,ancien site,/collections,permanente (308),0,0,,,correcte,conserver,-
+/produit/<type>-…,ancien WordPress,/vetements/<type>,permanente (308),0,0,,,bonne (par type de produit),conserver,-
+/produit… (autres),ancien WordPress,/collections,permanente (308),0,0,,,correcte,conserver,-
+/category…,ancien WordPress,/collections,permanente (308),0,0,,,correcte,conserver,-
+/politique-de-confidentialite…,ancien site,/confidentialite,permanente (308),0,0,,,bonne,conserver,-
+/Marque-PoloTeam.dc.html,nouveau site (nom de fichier technique),/marques/polo-team,permanente (308),4,0,25.0,"grossiste polo ; grossiste streetwear ; polo team marque",bonne,conserver,-
+/Fiche-Produit.dc.html,nouveau site (nom de fichier technique),servie telle quelle ; canonique vers /marques/kaporal,aucune,3,0,18.0,non détaillées par Google,correcte,surveiller,-
+/Fiche-Blaggio.dc.html,nouveau site (nom de fichier technique),servie telle quelle ; canonique vers /marques/maison-blaggio,aucune,1,0,9.0,non détaillées par Google,correcte,surveiller,-
+/Collection.dc.html?t=T-shirt,nouveau site (nom de fichier technique),/collections,permanente (308),1,0,1.0,non détaillées par Google,bonne,conserver,-
