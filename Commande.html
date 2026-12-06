@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <script src="./assets/meg-auth.js"></script><script src="./assets/meg-account.js"></script>
-<script src="./assets/meg-valid.js"></script><script src="./assets/meg-forms.js"></script><script src="./assets/search.js" defer></script>
+<script src="./assets/meg-intl.js"></script><script src="./assets/meg-valid.js"></script><script src="./assets/meg-forms.js"></script><script src="./assets/search.js" defer></script>
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -259,7 +259,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
         '<div class="amt"><b>' + (l.total == null ? t('Prix sur demande', 'Price on request') : eur(l.total) + t(' HT', ' excl. VAT')) + '</b><small>' + l.pieces + t(' pièces', ' pieces') + '</small></div></div>';
     });
     h += '<div class="box" style="margin-top:26px"><h2>' + t('Vos informations', 'Your details') + '</h2><div class="cli">' +
-      f('company', t('Société *', 'Company *'), c.company, 1) + f('name', t('Contact *', 'Contact name *'), c.name) + f('email', t('E-mail *', 'Email *'), c.email) + f('phone', t('Téléphone fixe', 'Landline'), c.phone) + f('mobile', t('Téléphone mobile *', 'Mobile *'), c.mobile) + f('siret', 'SIRET *', c.siret) + f('tva', t('N° TVA intracom. *', 'EU VAT no. *'), c.tva) +
+      f('company', t('Société *', 'Company *'), c.company, 1) + f('name', t('Contact *', 'Contact name *'), c.name) + f('email', t('E-mail *', 'Email *'), c.email) + f('phone', t('Téléphone fixe', 'Landline'), c.phone) + f('mobile', t('Téléphone mobile *', 'Mobile *'), c.mobile) + f('siret', (MEGV.idLabel ? MEGV.idLabel() : 'SIRET') + ' *', c.siret) + f('tva', t('N° TVA intracom.', 'EU VAT no.') + (MEGV.vatRequired && !MEGV.vatRequired() ? '' : ' *'), c.tva) +
       '<div class="full"><label class="l">' + t('Adresse de livraison', 'Delivery address') + ' *</label></div>' + f('address', t('Adresse', 'Address'), c.address, 1) + f('zip', t('Code postal', 'Postcode'), c.zip) + f('city', t('Ville', 'City'), c.city) +
       '<div class="full"><label class="samechk"><input type="checkbox" data-a="same"' + (isSame(c) ? ' checked' : '') + '><span>' + t('Adresse de facturation identique à l\'adresse de livraison', 'Billing address same as delivery address') + '</span></label></div>' +
       (isSame(c) ? '' : '<div class="full"><label class="l">' + t('Adresse de facturation', 'Billing address') + ' *</label></div>' + f('baddress', t('Adresse', 'Address'), c.baddress, 1) + f('bzip', t('Code postal', 'Postcode'), c.bzip) + f('bcity', t('Ville', 'City'), c.bcity)) + '</div></div>' +
@@ -301,7 +301,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       '<div class="p-rule"></div>' +
       '<div class="p-cards"><div class="p-card"><h3>' + t('Adresse de facturation', 'Billing address') + '</h3><p><b>' + esc(c.company) + '</b><br>' + esc(c.baddress || c.address) + '<br>' + esc(c.bzip || c.zip) + ' ' + esc(c.bcity || c.city) + (c.country ? ' · ' + esc(c.country) : '') + '</p></div>' +
       '<div class="p-card"><h3>' + t('Adresse de livraison', 'Delivery address') + '</h3><p><b>' + esc(c.company) + '</b><br>' + esc(c.address) + '<br>' + esc(c.zip) + ' ' + esc(c.city) + (c.country ? ' · ' + esc(c.country) : '') + '</p></div>' +
-      '<div class="p-card w"><h3>' + t('Identification', 'Customer') + '</h3><p>' + esc(c.name) + ' · SIRET : ' + esc(c.siret) + ' · ' + t('TVA', 'VAT') + ' : ' + esc(c.tva) + '<br>' + (c.phone ? t('Tél. ', 'Tel. ') + esc(c.phone) + ' · ' : '') + (c.mobile ? t('Mobile ', 'Mobile ') + esc(c.mobile) + ' · ' : '') + esc(c.email) + '</p></div></div>' +
+      '<div class="p-card w"><h3>' + t('Identification', 'Customer') + '</h3><p>' + esc(c.name) + ' · ' + esc(MEGV.idLabel ? MEGV.idLabel() : 'SIRET') + ' : ' + esc(c.siret) + ' · ' + t('TVA', 'VAT') + ' : ' + esc(c.tva) + '<br>' + (c.phone ? t('Tél. ', 'Tel. ') + esc(c.phone) + ' · ' : '') + (c.mobile ? t('Mobile ', 'Mobile ') + esc(c.mobile) + ' · ' : '') + esc(c.email) + '</p></div></div>' +
       '<div class="p-sec">' + t('Détail de la commande', 'Order details') + '</div>' +
       '<table><thead><tr><th style="width:44px"></th><th>' + t('Désignation', 'Item') + '</th><th class="r">Packs</th><th class="r">' + t('Pièces', 'Pieces') + '</th><th class="r">' + t('PU HT', 'Unit excl. VAT') + '</th><th class="r">' + t('Total HT', 'Total excl. VAT') + '</th></tr></thead><tbody>';
     ls.forEach(function (l) {
@@ -360,7 +360,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     var ls = lines(), s = sums(ls), c = ensureClient(), test = !!(M.demo && M.demo());
     sending = true; error = ''; render();
     var body = ['BON DE COMMANDE ' + orderNo + (test ? '  [TEST]' : ''), '',
-      'Client : ' + c.company + ' · ' + c.name, 'SIRET ' + c.siret + ' · TVA ' + c.tva, 'Adresse de livraison : ' + c.address + ', ' + c.zip + ' ' + c.city, 'Adresse de facturation : ' + (c.baddress || c.address) + ', ' + (c.bzip || c.zip) + ' ' + (c.bcity || c.city), 'Tél. ' + c.phone + (c.mobile ? ' · Mobile ' + c.mobile : ''), 'Livraison : ' + (lateInfo(ls).any ? (lateInfo(ls).all ? 'à partir du ' + lateInfo(ls).date + ' (collection Été 27)' : 'articles Été 27 à partir du ' + lateInfo(ls).date + ', autres articles dès confirmation') + ' · ' : '') + (!s.missing && s.ht >= FRANCO ? 'offerte (franco atteint)' : 'franco dès 5 000 € HT') + '\nRèglement : paiement comptant par ' + (pay === 'cb' ? 'carte bancaire (CB)' : 'virement bancaire'), '', 'LIGNES'];
+      'Client : ' + c.company + ' · ' + c.name, (MEGV.idLabel ? MEGV.idLabel() : 'SIRET') + ' ' + c.siret + ' · TVA ' + c.tva, 'Adresse de livraison : ' + c.address + ', ' + c.zip + ' ' + c.city, 'Adresse de facturation : ' + (c.baddress || c.address) + ', ' + (c.bzip || c.zip) + ' ' + (c.bcity || c.city), 'Tél. ' + c.phone + (c.mobile ? ' · Mobile ' + c.mobile : ''), 'Livraison : ' + (lateInfo(ls).any ? (lateInfo(ls).all ? 'à partir du ' + lateInfo(ls).date + ' (collection Été 27)' : 'articles Été 27 à partir du ' + lateInfo(ls).date + ', autres articles dès confirmation') + ' · ' : '') + (!s.missing && s.ht >= FRANCO ? 'offerte (franco atteint)' : 'franco dès 5 000 € HT') + '\nRèglement : paiement comptant par ' + (pay === 'cb' ? 'carte bancaire (CB)' : 'virement bancaire'), '', 'LIGNES'];
     ls.forEach(function (l) { body.push('- ' + l.brand + ' ' + l.name + (l.colour ? ' (' + l.colour + ')' : '') + (isLate(l) ? ' [livraison à partir du ' + fdate(l.ship) + ']' : '') + ' : ' + l.n + ' pack(s) x ' + l.pcs + ' = ' + l.pieces + ' pièces' + (l.total == null ? '' : ' · ' + l.total.toFixed(2) + ' € HT')); });
     body.push('', 'TOTAL : ' + s.packs + ' packs · ' + s.pieces + ' pièces' + (s.missing ? '' : ' · ' + s.ht.toFixed(2) + ' € HT / ' + s.ttc.toFixed(2) + ' € TTC'));
     window.MEGFORM.send('contact', {
@@ -394,7 +394,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       save(o); render();
     } else if (a === 'next') {
       readInputs();
-      var req = ['company','name','email','mobile','siret','tva','address','zip','city'].concat(same ? [] : ['baddress','bzip','bcity']); var badAny = !!MEGV.check('phone', client.phone) || req.some(function (k) { var v = client[k] || ''; return !v || !!MEGV.check(k, v); });
+      var req = ['company','name','email','mobile','siret'].concat(MEGV.vatRequired && !MEGV.vatRequired() ? [] : ['tva'], ['address','zip','city']).concat(same ? [] : ['baddress','bzip','bcity']); var badAny = !!MEGV.check('phone', client.phone) || req.some(function (k) { var v = client[k] || ''; return !v || !!MEGV.check(k, v); });
       if (badAny) { var first = null; req.concat(['phone']).forEach(function (k) { var inp = app.querySelector('#f-' + k), v = client[k] || ''; if (!inp) return; var fmt = MEGV.check(k, v), empty = !v && k !== 'phone', bad = !!fmt || empty; inp.classList.toggle('bad', bad); var lb = inp.previousElementSibling; if (lb) lb.classList.toggle('bad-l', bad); if (bad) { MEGV.show(inp, fmt || t('Merci de renseigner ce champ.', 'Please fill in this field.')); if (!first) first = inp; } else MEGV.hide(inp); }); var old = app.querySelector('.err-top'); if (old) old.remove(); if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); try { first.focus({ preventScroll: true }); } catch (x) {} } return; }
       step = 2; render(); window.scrollTo(0, 0);
     } else if (a === 'back') { step = 1; render(); window.scrollTo(0, 0); }

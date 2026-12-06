@@ -26,6 +26,7 @@
       if (!demo() && prof) { ['name', 'company', 'siret', 'tva', 'phone', 'mobile', 'address', 'zip', 'city'].forEach(function (f) { if (prof[f] && !c[f]) c[f] = prof[f]; }); var mp = { address: 'delivery_address', zip: 'delivery_zip', city: 'delivery_city', baddress: 'billing_address', bzip: 'billing_zip', bcity: 'billing_city', country: 'country' }; for (var mk in mp) { if (prof[mp[mk]] && (!c[mk] || mk === 'country')) c[mk] = prof[mp[mk]]; } var ch = (prof.details && prof.details.champs) || {}; for (var q in ch) { if (/^(address|adresse)$/i.test(q) && !c.address) c.address = ch[q]; } }
       var ed = edits()[(c.email || '').toLowerCase()] || {}; for (var j in ed) c[j] = ed[j];
       if (!c.baddress) { c.baddress = c.address; c.bzip = c.zip; c.bcity = c.city; }
+      try { if (window.MEGV && MEGV.setCountry) MEGV.setCountry(c.country); } catch (e) {}
       return c;
     },
     saveEdit: function (patch) { var all = edits(), k = ((M.email && M.email()) || '').toLowerCase(); all[k] = Object.assign(all[k] || {}, patch); try { localStorage.setItem(EK, JSON.stringify(all)); } catch (e) {} }
@@ -89,7 +90,8 @@
   function inp(k, l, v, w) { if (draft && draft[k] != null) v = draft[k]; return '<div class="' + (w ? 'w' : '') + '"><span>' + l + '</span><input data-ef="' + k + '" value="' + esc(v) + '" autocomplete="off"></div>'; }
   function snap() { draft = draft || {}; Array.prototype.forEach.call(document.querySelectorAll('#meg-account [data-ef]'), function (i) { draft[i.getAttribute('data-ef')] = i.value; }); }
   function ht(ic, t) { return '<div class="w ac-ht"><div class="ib">' + ic + '</div><b>' + t + '</b></div>'; }
-  function missing(c) { var V = window.MEGV || { check: function () { return ''; } }, m = []; if (!c.siret || V.check('siret', c.siret)) m.push('SIRET'); if (!c.tva || V.check('tva', c.tva)) m.push('N° de TVA'); if (!c.mobile || V.check('mobile', c.mobile)) m.push('Téléphone mobile'); else if (c.phone && V.check('phone', c.phone)) m.push('Téléphone fixe'); if (!c.address || !c.zip || !c.city) m.push('Adresse de livraison'); if (!(c.baddress || c.address)) m.push('Adresse de facturation'); if (!c.name) m.push('Nom du contact'); return m; }
+  function idL() { return (window.MEGV && MEGV.idLabel) ? MEGV.idLabel() : 'SIRET'; }
+  function missing(c) { var V = window.MEGV || { check: function () { return ''; } }, m = []; if (!c.siret || V.check('siret', c.siret)) m.push(idL()); if ((!c.tva && (!V.vatRequired || V.vatRequired())) || V.check('tva', c.tva)) m.push('N° de TVA'); if (!c.mobile || V.check('mobile', c.mobile)) m.push('Téléphone mobile'); else if (c.phone && V.check('phone', c.phone)) m.push('Téléphone fixe'); if (!c.address || !c.zip || !c.city) m.push('Adresse de livraison'); if (!(c.baddress || c.address)) m.push('Adresse de facturation'); if (!c.name) m.push('Nom du contact'); return m; }
   var STEPS = ['En traitement', 'Confirmée', 'Expédiée', 'Livrée'];
   function stepper(o) {
     var i = Math.max(0, STEPS.indexOf(o.status)), s = ST[o.status] || ['#15803D', '#DCFCE7'];
@@ -121,13 +123,13 @@
   }
   function secInfos(c) {
     if (editing) return '<section class="ac-card"><h2>Modifier mes informations</h2><div class="ac-info">' + inp('name', 'Contact', c.name) + inp('mobile', 'Téléphone mobile', c.mobile) + inp('phone', 'Téléphone fixe', c.phone) + '<div></div>' +
-      ((!c.siret || !c.tva) ? inp('siret', 'SIRET', c.siret) + inp('tva', 'N° TVA intracom.', c.tva) : '') +
+      ((!c.siret || !c.tva) ? inp('siret', idL(), c.siret) + inp('tva', 'N° TVA intracom.', c.tva) : '') +
       ht(IC.truck, 'Adresse de livraison') + inp('address', 'Adresse (tapez pour obtenir des suggestions)', c.address, 1) + inp('zip', 'Code postal', c.zip) + inp('city', 'Ville', c.city) +
       (!c.baddress ? ht(IC.id, 'Adresse de facturation') + '<label class="w ac-same"><input type="checkbox" data-ac="same"' + (sameB ? ' checked' : '') + '> Identique à l’adresse de livraison</label>' + (sameB ? '' : inp('baddress', 'Adresse (tapez pour obtenir des suggestions)', c.baddress, 1) + inp('bzip', 'Code postal', c.bzip) + inp('bcity', 'Ville', c.bcity)) : '') + '</div>' +
       '<div class="ac-act" style="padding:0 22px 22px"><button class="ac-more" data-ac="save">Enregistrer</button><button class="ac-ghost" data-ac="cancel">Annuler</button></div></section>';
     var card = function (ic, t, body, act) { return '<section class="ac-card"><div class="ac-ic2"><div class="ib">' + ic + '</div><div class="lb">' + t + '</div>' + (act || '') + '</div><div class="ac-rows">' + body + '</div></section>'; };
     var h = '<div class="ac-grid">' +
-      card(IC.bld, 'Société', rw('N° client', A.customerNo()) + rw('Raison sociale', c.company) + rw('SIRET', c.siret) + rw('N° TVA intracom.', c.tva), '') +
+      card(IC.bld, 'Société', rw('N° client', A.customerNo()) + rw('Raison sociale', c.company) + rw(idL(), c.siret) + rw('N° TVA intracom.', c.tva), '') +
       card(IC.user, 'Contact', rw('Nom', c.name) + rw('E-mail', c.email) + rw('Téléphone fixe', c.phone) + rw('Mobile', c.mobile), '<button class="ac-lk" data-ac="edit">' + IC.pen.replace('width="20" height="20"', 'width="16" height="16"') + 'Modifier</button>') +
       card(IC.truck, 'Livraison', rw('Adresse de livraison', adr(c.address, c.zip, c.city), '<small>Modifiable directement.</small>'), '<button class="ac-lk" data-ac="edit">' + IC.pen.replace('width="20" height="20"', 'width="16" height="16"') + 'Modifier</button>') +
       card(IC.id, 'Facturation', rw('Adresse de facturation', adr(c.baddress, c.bzip, c.bcity), '<small>Validée par notre équipe : <a href="#" data-ac="ask">demander une modification</a>.</small>'), '') + '</div>';

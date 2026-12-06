@@ -3,17 +3,25 @@
   var EN = function () { return document.documentElement.lang === 'en'; };
   var T = function (fr, en) { return EN() ? en : fr; };
   var digits = function (v) { return String(v || '').replace(/\D/g, ''); };
-  function siretOk(v) { return /^\d{14}$/.test(String(v || '').replace(/[\s.\-]/g, '')); }
-  function tvaOk(v) { var x = String(v || '').replace(/[\s.\-]/g, '').toUpperCase(); if (/^FR/.test(x)) return /^FR[0-9A-Z]{2}\d{9}$/.test(x); return /^[A-Z]{2}[0-9A-Z]{2,12}$/.test(x); }
+  /* Pays du client (nom ou code ISO) : fixé par l'espace client et le panier ; vide = France. */
+  var ctry = '';
+  var I = function () { return window.MEGI || null; };
+  var foreign = function () { return !!(I() && !I().isFR(ctry)); };
+  function siretOk(v) { if (foreign()) return I().idOk(ctry, v); return /^\d{14}$/.test(String(v || '').replace(/[\s.\-]/g, '')); }
+  function tvaOk(v) { if (foreign()) return I().vatOk(ctry, v); var x = String(v || '').replace(/[\s.\-]/g, '').toUpperCase(); if (/^FR/.test(x)) return /^FR[0-9A-Z]{2}\d{9}$/.test(x); return /^[A-Z]{2}[0-9A-Z]{2,12}$/.test(x); }
   function phoneOk(v) {
     var s = String(v || '').replace(/[\s.\-()]/g, ''), d = digits(s);
     if (/^(\+|00)/.test(s)) { if (/^(\+|00)33/.test(s)) return /^(\+|00)33\d{9}$/.test(s) || /^(\+|00)330\d{9}$/.test(s); return d.length >= 8 && d.length <= 15; }
+    if (foreign()) return d.length >= 6 && d.length <= 15;
     return /^0\d{9}$/.test(s);
   }
   var emailOk = function (v) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(v || '')); };
   /* Retourne le message d'erreur de format ('' si valide ou vide) */
   function check(k, v) {
     v = String(v || '').trim(); if (!v) return '';
+    if (k === 'siret' && foreign() && !siretOk(v)) return I().labels(ctry, EN()).idErr;
+    if (k === 'tva' && foreign() && !tvaOk(v)) return I().labels(ctry, EN()).vatErr;
+    if ((k === 'phone' || k === 'mobile') && foreign() && !phoneOk(v)) return T('Numéro invalide : indiquez-le avec l’indicatif du pays (ex. +34 612 34 56 78).', 'Invalid number: please include the country code (e.g. +34 612 34 56 78).');
     if (k === 'siret' && !siretOk(v)) return T('Votre SIRET doit comporter 14 chiffres (vous en avez saisi ' + digits(v).length + ').', 'Your SIRET must have 14 digits (you entered ' + digits(v).length + ').');
     if (k === 'tva' && !tvaOk(v)) return T('Votre n° de TVA doit être au format FR + 2 caractères + 9 chiffres (ex. FR12345678901).', 'Your VAT number must look like FR + 2 characters + 9 digits (e.g. FR12345678901).');
     if ((k === 'phone' || k === 'mobile') && !phoneOk(v)) return T('Numéro invalide : 10 chiffres pour la France (ex. 06 12 34 56 78), ou avec indicatif (ex. +33 6 12 34 56 78).', 'Invalid number: 10 digits for France (e.g. 06 12 34 56 78), or with country code (e.g. +33 6 12 34 56 78).');
@@ -65,5 +73,8 @@
     document.addEventListener('focusout', function (e) { var i = e.target, k = i && i.getAttribute && i.getAttribute(attr); if (k) show(i, check(k, i.value)); });
     document.addEventListener('input', function (e) { var i = e.target; if (i && i.classList && i.classList.contains('megv-in')) hide(i); });
   }
-  window.MEGV = { siretOk: siretOk, tvaOk: tvaOk, phoneOk: phoneOk, emailOk: emailOk, check: check, show: show, hide: hide, attachAddress: attachAddress, live: live };
+  function setCountry(c) { ctry = String(c || ''); }
+  function vatRequired() { return I() ? I().vatRequired(ctry) : true; }
+  function idLabel() { return I() ? I().labels(ctry, EN()).id : 'SIRET'; }
+  window.MEGV = { setCountry: setCountry, vatRequired: vatRequired, idLabel: idLabel, siretOk: siretOk, tvaOk: tvaOk, phoneOk: phoneOk, emailOk: emailOk, check: check, show: show, hide: hide, attachAddress: attachAddress, live: live };
 })();

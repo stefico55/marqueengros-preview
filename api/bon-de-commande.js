@@ -2,6 +2,7 @@
    POST /api/bon-de-commande   en-tête x-meg-secret = MEG_PDF_SECRET   corps = payload JSON (messages.payload)
    Réponse : application/pdf */
 const CSS = require('./_bon-css.js');
+const INTL = require('../assets/meg-intl.js');
 
 const ORIGIN = 'https://marqueengros.com';
 const FRANCO = 5000;
@@ -48,7 +49,7 @@ function buildHtml(o) {
     '<div class="p-doc"><div class="p-kicker">' + t('N° de commande', 'Order no.') + '</div><div class="p-no">' + esc(str(o.no)) + '</div><div class="p-date">' + t('Émis le ', 'Issued on ') + esc(str(o.date)) + '</div></div></div><div class="p-rule"></div>' +
     '<div class="p-cards"><div class="p-card"><h3>' + t('Adresse de facturation', 'Billing address') + '</h3><p><b>' + esc(str(c.company)) + '</b><br>' + esc(str(c.baddress || c.address)) + '<br>' + esc(str(c.bzip || c.zip)) + ' ' + esc(str(c.bcity || c.city)) + (c.country ? ' · ' + esc(str(c.country)) : '') + '</p></div>' +
     '<div class="p-card"><h3>' + t('Adresse de livraison', 'Delivery address') + '</h3><p><b>' + esc(str(c.company)) + '</b><br>' + esc(str(c.address)) + '<br>' + esc(str(c.zip)) + ' ' + esc(str(c.city)) + (c.country ? ' · ' + esc(str(c.country)) : '') + '</p></div>' +
-    '<div class="p-card w"><h3>' + t('Identification', 'Customer') + '</h3><p>' + esc(str(c.name)) + ' · SIRET : ' + esc(str(c.siret)) + ' · TVA : ' + esc(str(c.tva)) + '<br>' + (c.phone ? t('Tél. ', 'Tel. ') + esc(str(c.phone)) + ' · ' : '') + (c.mobile ? 'Mobile ' + esc(str(c.mobile)) + ' · ' : '') + esc(str(c.email)) + '</p></div></div>' +
+    '<div class="p-card w"><h3>' + t('Identification', 'Customer') + '</h3><p>' + esc(str(c.name)) + ' · ' + esc(INTL.labels(str(c.country), EN).id) + ' : ' + esc(str(c.siret)) + ' · TVA : ' + esc(str(c.tva)) + '<br>' + (c.phone ? t('Tél. ', 'Tel. ') + esc(str(c.phone)) + ' · ' : '') + (c.mobile ? 'Mobile ' + esc(str(c.mobile)) + ' · ' : '') + esc(str(c.email)) + '</p></div></div>' +
     '<div class="p-sec">' + t('Détail de la commande', 'Order details') + '</div>' +
     '<table><thead><tr><th style="width:44px"></th><th>' + t('Désignation', 'Item') + '</th><th class="r">Packs</th><th class="r">' + t('Pièces', 'Pieces') + '</th><th class="r">' + t('PU HT', 'Unit excl. VAT') + '</th><th class="r">' + t('Total HT', 'Total excl. VAT') + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
     '<div class="p-foot"><div class="p-sum"><b>' + packs + ' pack' + (packs > 1 ? 's' : '') + '</b> · <b>' + pieces + t(' pièces', ' pieces') + '</b><br>' + t('Prix en euros, hors taxes, par pièce. Articles vendus par packs complets.', 'Prices in euros, excluding VAT, per piece. Items sold in full packs.') + '</div>' +
