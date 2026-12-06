@@ -17,3 +17,7 @@
 - Contenu pré-rendu des 12 pages principales en trois langues, liens du pied de page vers les catégories.
 - Guides d'achat et questions fréquentes sur polos, blousons et t-shirts.
 - Titres raccourcis, textes alternatifs, couleurs en anglais.
+
+## Accueil — 6 décembre 2026 (validé par Stéphane)
+- Le H1 devient « Grossiste en vêtements de marque pour professionnels » (anglais : « Branded clothing wholesaler for trade buyers », espagnol : « Mayorista de ropa de marca para profesionales »), en petite ligne au-dessus de l'accroche.
+- L'accroche « Sportswear de marque, en gros. » garde sa taille et sa place ; elle n'est plus le H1.

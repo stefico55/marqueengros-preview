@@ -111,6 +111,7 @@
     "Bottom · ghost": "Parte inferior · ghost",
     "Box of 24 pieces · 4 assorted colours · 6 pieces per colour": "Caja de 24 piezas · 4 colores surtidos · 6 piezas por color",
     "Branded": "De marca",
+    "Branded clothing wholesaler for trade buyers": "Mayorista de ropa de marca para profesionales",
     "Branded sportswear,": "Sportswear de marca,",
     "Branded wholesale,": "Venta al por mayor de marcas,",
     "Branded wholesale. Not a shop.": "Venta al por mayor de marcas. No es una tienda.",
