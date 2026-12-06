@@ -233,15 +233,25 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
   function lateTxt(li) {
     return li.all ? t('Livraison à partir du <b>' + li.date + '</b> (collection Été 27).', 'Delivery from <b>' + li.date + '</b> (Summer 27 collection).') : t('Les articles de la collection Été 27 sont livrés à partir du <b>' + li.date + '</b> ; les autres articles sont expédiés dès confirmation de la commande.', 'Summer 27 collection items are delivered from <b>' + li.date + '</b>; other items ship as soon as the order is confirmed.');
   }
+  /* TVA selon le pays du client : contrôle VIES refait à chaque commande pour les clients de l'Union européenne hors France. */
+  var VIES = '', viesAsked = '';
+  function vatRegime() { var c = client || ensureClient() || {}; return window.MEGI ? MEGI.regime(c.country, VIES, EN ? 'en' : 'fr') : { code: 'fr', rate: 0.2, label: t('TVA 20 %', 'VAT 20%'), note: '' }; }
+  function abroad() { var c = client || ensureClient() || {}; return !!(window.MEGI && !MEGI.isFR(c.country) && MEGI.find(c.country).c !== 'MC'); }
+  function checkVies() {
+    var c = client || {}; if (!window.MEGI || !MEGI.isEU(c.country) || !c.tva) return;
+    var key = c.country + '|' + c.tva; if (viesAsked === key) return; viesAsked = key;
+    MEGI.vies(c.country, c.tva).then(function (v) { if (viesAsked !== key) return; VIES = v.status; try { render(); } catch (e) {} });
+  }
   function sums(ls) {
-    var ht = 0, pieces = 0, missing = false;
+    var ht = 0, pieces = 0, missing = false, vr = vatRegime().rate;
     ls.forEach(function (l) { pieces += l.pieces; if (l.total == null) missing = true; else ht += l.total; });
-    return { ht: ht, tva: ht * 0.2, ttc: ht * 1.2, pieces: pieces, packs: ls.reduce(function (t, l) { return t + l.n; }, 0), missing: missing };
+    return { ht: ht, tva: ht * vr, ttc: ht * (1 + vr), pieces: pieces, packs: ls.reduce(function (t, l) { return t + l.n; }, 0), missing: missing };
   }
   function ensureClient() {
     if (client) return client;
     client = window.MEGACC ? JSON.parse(JSON.stringify(window.MEGACC.client())) : { email: M.email() || '', name: '', company: '', phone: '', mobile: '', siret: '', tva: '', address: '', zip: '', city: '', baddress: '', bzip: '', bcity: '', country: 'France' };
     if (!client.country) client.country = 'France';
+    checkVies();
     return client;
   }
   function stepsHtml() {
@@ -278,10 +288,11 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
   function recap(s, ls) {
     return '<div class="tot"><span>' + t('Pièces', 'Pieces') + '</span><span>' + s.pieces + '</span></div>' +
       '<div class="tot"><span>' + t('Total HT', 'Total excl. VAT') + '</span><span>' + (s.missing ? t('à confirmer', 'to be confirmed') : eur(s.ht)) + '</span></div>' +
-      '<div class="tot"><span>' + t('TVA 20 %', 'VAT 20%') + '</span><span>' + (s.missing ? '—' : eur(s.tva)) + '</span></div>' +
+      '<div class="tot"><span>' + esc(vatRegime().label) + '</span><span>' + (s.missing ? '—' : eur(s.tva)) + '</span></div>' +
       '<div class="tot big"><span>' + t('Total TTC', 'Total incl. VAT') + '</span><span>' + (s.missing ? '—' : eur(s.ttc)) + '</span></div>' +
-      '<div class="tot"><span>' + t('Livraison', 'Delivery') + '</span><span>' + (s.missing ? t('à confirmer', 'to be confirmed') : s.ht >= FRANCO ? t('Offerte', 'Free') : t('à confirmer', 'to be confirmed')) + '</span></div>' +
-      (lateInfo(ls).any ? '<div class="note late" style="text-align:left;margin-bottom:8px">' + lateTxt(lateInfo(ls)) + '</div>' : '') + '<div class="note" style="text-align:left">' + (s.missing ? t('Livraison offerte (franco de port) à partir de 5 000 € HT.', 'Free delivery from €5,000 excl. VAT.') : s.ht >= FRANCO ? t('Franco de port atteint : livraison offerte.', 'Free delivery threshold reached.') : t('Plus que <b>' + eur(FRANCO - s.ht) + ' HT</b> pour la livraison offerte (franco de port à partir de 5 000 € HT).', 'Only <b>' + eur(FRANCO - s.ht) + ' excl. VAT</b> to go for free delivery (from €5,000 excl. VAT).')) + '</div>';
+      '<div class="tot"><span>' + t('Livraison', 'Delivery') + '</span><span>' + (abroad() ? t('sur devis', 'on quotation') : s.missing ? t('à confirmer', 'to be confirmed') : s.ht >= FRANCO ? t('Offerte', 'Free') : t('à confirmer', 'to be confirmed')) + '</span></div>' +
+      (vatRegime().note ? '<div class="note" style="text-align:left;margin-bottom:8px">' + esc(vatRegime().note) + '</div>' : '') +
+      (lateInfo(ls).any ? '<div class="note late" style="text-align:left;margin-bottom:8px">' + lateTxt(lateInfo(ls)) + '</div>' : '') + '<div class="note" style="text-align:left">' + (abroad() ? t('Frais de port vers ' + esc(client.country) + ' : calculés sur devis et confirmés par votre commercial avant le règlement.', 'Shipping to your country is quoted and confirmed by your sales contact before payment.') : s.missing ? t('Livraison offerte (franco de port) à partir de 5 000 € HT.', 'Free delivery from €5,000 excl. VAT.') : s.ht >= FRANCO ? t('Franco de port atteint : livraison offerte.', 'Free delivery threshold reached.') : t('Plus que <b>' + eur(FRANCO - s.ht) + ' HT</b> pour la livraison offerte (franco de port à partir de 5 000 € HT).', 'Only <b>' + eur(FRANCO - s.ht) + ' excl. VAT</b> to go for free delivery (from €5,000 excl. VAT).')) + '</div>';
   }
 
   function viewOrder() {
@@ -309,10 +320,10 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     });
     h += '</tbody></table>' +
       '<div class="p-foot"><div class="p-sum"><b>' + s.packs + ' pack' + (s.packs > 1 ? 's' : '') + '</b> · <b>' + s.pieces + ' pièces</b><br>' + t('Prix en euros, hors taxes, par pièce. Articles vendus par packs complets.', 'Prices in euros, excluding VAT, per piece. Items sold in full packs.') + '</div>' +
-      '<div class="p-tot"><div><span>' + t('Total HT', 'Total excl. VAT') + '</span><span>' + (s.missing ? t('à confirmer', 'to be confirmed') : eur(s.ht)) + '</span></div><div><span>' + t('TVA 20 %', 'VAT 20%') + '</span><span>' + (s.missing ? '—' : eur(s.tva)) + '</span></div><div class="g"><span>' + t('Total TTC', 'Total incl. VAT') + '</span><span>' + (s.missing ? '—' : eur(s.ttc)) + '</span></div></div></div>' +
+      '<div class="p-tot"><div><span>' + t('Total HT', 'Total excl. VAT') + '</span><span>' + (s.missing ? t('à confirmer', 'to be confirmed') : eur(s.ht)) + '</span></div><div><span>' + esc(vatRegime().label) + '</span><span>' + (s.missing ? '—' : eur(s.tva)) + '</span></div><div class="g"><span>' + t('Total TTC', 'Total incl. VAT') + '</span><span>' + (s.missing ? '—' : eur(s.ttc)) + '</span></div></div></div>' +
       '<div class="p-sign"><div>' + t('Bon pour accord · date, signature et cachet du client', 'Agreed · date, signature and stamp of the customer') + '</div><div>' + t('Réservé à Marque en Gros · validation de la commande', 'Reserved for Marque en Gros · order validation') + '</div></div>' +
       '<div class="p-line"><span><b>' + t('Règlement', 'Payment') + '</b> : ' + t('paiement comptant à la commande · ', 'cash payment on order · ') + cb(pay === 'virement') + t(' virement bancaire', ' bank transfer') + ' &nbsp; ' + cb(pay === 'cb') + t(' carte bancaire (CB)', ' bank card') + '</span></div>' +
-      '<div class="p-line"><span><b>' + t('Livraison', 'Delivery') + '</b> : ' + (lateInfo(ls).any ? '<b class="late">' + lateTxt(lateInfo(ls)).replace(/<\/?b>/g, '') + '</b> · ' : '') + (!s.missing && s.ht >= FRANCO ? t('<b>Livraison offerte</b> (franco de port atteint)', '<b>Free delivery</b> (threshold reached)') : t('<b>Franco de port dès 5 000 € HT</b>', '<b>Free delivery from €5,000 excl. VAT</b>')) + t(' · disponibilités et délai confirmés par votre commercial à réception du bon.', ' · availability and lead time confirmed by your sales contact on receipt of the order.') + '</span></div>' +
+      '<div class="p-line"><span><b>' + t('Livraison', 'Delivery') + '</b> : ' + (lateInfo(ls).any ? '<b class="late">' + lateTxt(lateInfo(ls)).replace(/<\/?b>/g, '') + '</b> · ' : '') + (abroad() ? t('<b>Frais de port sur devis</b>', '<b>Shipping on quotation</b>') : !s.missing && s.ht >= FRANCO ? t('<b>Livraison offerte</b> (franco de port atteint)', '<b>Free delivery</b> (threshold reached)') : t('<b>Franco de port dès 5 000 € HT</b>', '<b>Free delivery from €5,000 excl. VAT</b>')) + (vatRegime().note ? ' · ' + esc(vatRegime().note) : '') + t(' · disponibilités et délai confirmés par votre commercial à réception du bon.', ' · availability and lead time confirmed by your sales contact on receipt of the order.') + '</span></div>' +
       '<div class="p-legal"><span>Marque en Gros · 13 rue Spontini · 75116 Paris<br>' + (test ? t('Document de démonstration : aucun engagement, tarifs et coordonnées fictifs.', 'Demo document: no commitment, fictitious prices and details.') : t('Vente aux professionnels uniquement.', 'Trade sales only.')) + '</span><span style="text-align:right">' + esc(orderNo) + '</span></div>' +
       '</div></div>';
     return h;
@@ -362,7 +373,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
     var body = ['BON DE COMMANDE ' + orderNo + (test ? '  [TEST]' : ''), '',
       'Client : ' + c.company + ' · ' + c.name, (MEGV.idLabel ? MEGV.idLabel() : 'SIRET') + ' ' + c.siret + ' · TVA ' + c.tva, 'Adresse de livraison : ' + c.address + ', ' + c.zip + ' ' + c.city, 'Adresse de facturation : ' + (c.baddress || c.address) + ', ' + (c.bzip || c.zip) + ' ' + (c.bcity || c.city), 'Tél. ' + c.phone + (c.mobile ? ' · Mobile ' + c.mobile : ''), 'Livraison : ' + (lateInfo(ls).any ? (lateInfo(ls).all ? 'à partir du ' + lateInfo(ls).date + ' (collection Été 27)' : 'articles Été 27 à partir du ' + lateInfo(ls).date + ', autres articles dès confirmation') + ' · ' : '') + (!s.missing && s.ht >= FRANCO ? 'offerte (franco atteint)' : 'franco dès 5 000 € HT') + '\nRèglement : paiement comptant par ' + (pay === 'cb' ? 'carte bancaire (CB)' : 'virement bancaire'), '', 'LIGNES'];
     ls.forEach(function (l) { body.push('- ' + l.brand + ' ' + l.name + (l.colour ? ' (' + l.colour + ')' : '') + (isLate(l) ? ' [livraison à partir du ' + fdate(l.ship) + ']' : '') + ' : ' + l.n + ' pack(s) x ' + l.pcs + ' = ' + l.pieces + ' pièces' + (l.total == null ? '' : ' · ' + l.total.toFixed(2) + ' € HT')); });
-    body.push('', 'TOTAL : ' + s.packs + ' packs · ' + s.pieces + ' pièces' + (s.missing ? '' : ' · ' + s.ht.toFixed(2) + ' € HT / ' + s.ttc.toFixed(2) + ' € TTC'));
+    body.push('', 'TOTAL : ' + s.packs + ' packs · ' + s.pieces + ' pièces' + (s.missing ? '' : ' · ' + s.ht.toFixed(2) + ' € HT / ' + s.ttc.toFixed(2) + ' € TTC (' + vatRegime().label + ')'));
     window.MEGFORM.send('contact', {
       email: c.email, name: c.name, company: c.company, phone: c.phone, siret: c.siret, tva: c.tva, lang: EN ? 'en' : 'fr', page: 'Commande',
       subject: (test ? 'TEST – ' : '') + 'Commande ' + orderNo, message: body.join('\n'),
@@ -370,8 +381,8 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
         v: 1, lang: EN ? 'en' : 'fr', no: orderNo, customer: (window.MEGACC && window.MEGACC.customerNo()) || '', test: test, date: today(), pay: pay,
         client: { company: c.company, name: c.name, email: c.email, phone: c.phone, mobile: c.mobile, siret: c.siret, tva: c.tva, address: c.address, zip: c.zip, city: c.city, baddress: c.baddress || c.address, bzip: c.bzip || c.zip, bcity: c.bcity || c.city, country: c.country },
         lines: ls.map(function (l) { return { brand: l.brand, name: l.name, colour: l.colour, img: l.img, n: l.n, pcs: l.pcs, pieces: l.pieces, unit: l.unit, total: l.total, ship: isLate(l) ? l.ship : null }; }),
-        packs: s.packs, pieces: s.pieces, missing: !!s.missing, ht: s.missing ? null : s.ht, tva_amount: s.missing ? null : s.tva, ttc: s.missing ? null : s.ttc,
-        franco: !s.missing && s.ht >= FRANCO, late: lateInfo(ls).any ? lateTxt(lateInfo(ls)).replace(/<\/?b>/g, '') : ''
+        packs: s.packs, pieces: s.pieces, missing: !!s.missing, ht: s.missing ? null : s.ht, tva_amount: s.missing ? null : s.tva, ttc: s.missing ? null : s.ttc, vat_regime: vatRegime().code, vat_rate: vatRegime().rate, vat_label: vatRegime().label, vat_note: vatRegime().note, vies: VIES, shipping_quote: abroad(),
+        franco: !abroad() && !s.missing && s.ht >= FRANCO, late: lateInfo(ls).any ? lateTxt(lateInfo(ls)).replace(/<\/?b>/g, '') : ''
       }
     }).then(function (r) {
       sending = false;

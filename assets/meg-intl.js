@@ -93,6 +93,22 @@
       .then(function (j) { if (tm) clearTimeout(tm); return { status: j && j.status ? String(j.status) : 'indisponible', name: j && j.name ? String(j.name).slice(0, 120) : '' }; })
       .catch(function () { if (tm) clearTimeout(tm); return { status: 'indisponible' }; });
   }
-  var api = { COUNTRIES: C, find: find, isFR: isFR, isEU: isEU, idOk: idOk, vatOk: vatOk, vatRequired: vatRequired, labels: L, clean: clean, vies: vies };
+  /* Régime de TVA d'une commande selon le pays de facturation et le contrôle VIES du numéro de TVA.
+     Mentions à faire valider par le comptable avant toute modification.
+     code : fr (TVA française) · intra (livraison intracommunautaire exonérée) · intra-nv (UE, numéro non validé : TVA française)
+            export (hors UE, exonérée). lang : 'fr' | 'en' | 'es'. */
+  function regime(country, viesStatus, lang) {
+    var k = find(country), i = lang === 'es' ? 2 : lang === 'en' ? 1 : 0, p = function (a) { return a[i]; };
+    if (k.c === 'FR' || k.c === 'MC') return { code: 'fr', rate: 0.2, label: p(['TVA 20 %', 'VAT 20%', 'IVA 20 %']), note: '' };
+    if (k.vat) {
+      if (viesStatus === 'valide') return { code: 'intra', rate: 0, label: p(['TVA 0 % · livraison intracommunautaire', 'VAT 0% · intra-community supply', 'IVA 0 % · entrega intracomunitaria']),
+        note: p(['Exonération de TVA, article 262 ter I du CGI. Numéro de TVA du client validé sur VIES.', 'VAT exempt, article 262 ter I of the French Tax Code. Customer VAT number validated on VIES.', 'Exención de IVA, artículo 262 ter I del Código General de Impuestos francés. NIF-IVA del cliente validado en VIES.']) };
+      return { code: 'intra-nv', rate: 0.2, label: p(['TVA 20 %', 'VAT 20%', 'IVA 20 %']),
+        note: p(['Votre numéro de TVA n’a pas pu être validé sur VIES : la TVA française s’applique. Elle est retirée à la facturation si votre numéro est validé.', 'Your VAT number could not be validated on VIES: French VAT applies. It is removed on invoicing if your number is validated.', 'Su NIF-IVA no ha podido validarse en VIES: se aplica el IVA francés. Se retira en la factura si su número queda validado.']) };
+    }
+    return { code: 'export', rate: 0, label: p(['TVA 0 % · exportation', 'VAT 0% · export', 'IVA 0 % · exportación']),
+      note: p(['Exonération de TVA, article 262 I du CGI. Droits et taxes à l’importation à la charge du destinataire.', 'VAT exempt, article 262 I of the French Tax Code. Import duties and taxes are payable by the recipient.', 'Exención de IVA, artículo 262 I del Código General de Impuestos francés. Derechos e impuestos de importación a cargo del destinatario.']) };
+  }
+  var api = { regime: regime, COUNTRIES: C, find: find, isFR: isFR, isEU: isEU, idOk: idOk, vatOk: vatOk, vatRequired: vatRequired, labels: L, clean: clean, vies: vies };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MEGI = api;
 })(typeof window !== 'undefined' ? window : this);
