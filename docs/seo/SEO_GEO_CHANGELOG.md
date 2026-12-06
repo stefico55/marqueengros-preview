@@ -27,7 +27,8 @@
 - Pied de page des 24 pages : « Conditions de vente » pointe vers cette page ; le lien « CGV » de la ligne du bas reste.
 - Plan de site : 3 adresses ajoutées (422). llms.txt : page ajoutée.
 - `vercel.json` modifié à la main : `scripts/build_vercel_routes.py` est en retard sur le fichier publié (il retire les routes `/es/blog` et quatre redirections Maison Blaggio) et ne doit pas être relancé tel quel.
-- Tailles Kaporal : non modifiées, en attente de la composition réelle des packs.
+- Tailles Kaporal alignées sur la fiche produit (pack de 12 pièces du S au 3XL) : cartes de la page marque, 16 fiches statiques et guide de la catégorie blousons.
+- CGV : paiement « par virement bancaire ou par carte bancaire » (FR, EN, ES), date de mise à jour au 6 décembre 2026.
 - Pages marque : le H1 (logo) porte désormais le texte « Grossiste <marque> homme » (anglais « <marque> wholesale for men », espagnol « Mayorista <marque> hombre ») ; l'affichage ne change pas.
 - Accueil : espace rétabli entre « Grossiste de marque, » et « pas une boutique. » ; fiche d'organisation complétée (raison sociale, téléphone, e-mail, numéro de TVA).
 - Non modifié après examen : balisage produit des fiches (l'erreur signalée par Google demande un prix, un avis ou une note, que le site ne publie pas) ; titres de 61 à 68 caractères.

@@ -30,7 +30,7 @@ DOCS = {
      'Le client compose sa sélection sur le site puis la transmet au vendeur. Un commercial prend contact avec lui pour finaliser la commande. La vente n’est conclue qu’à l’envoi par le vendeur d’une confirmation de commande (ou d’une facture proforma) acceptée par le client.',
      'Toute modification ou annulation après confirmation est soumise à l’accord écrit du vendeur.']),
    ('Paiement', [
-     'Le paiement est exigible intégralement à la commande, avant toute expédition, par virement bancaire ou tout autre moyen convenu avec le vendeur. La commande n’est préparée qu’après réception du paiement.',
+     'Le paiement est exigible intégralement à la commande, avant toute expédition, par virement bancaire ou par carte bancaire. La commande n’est préparée qu’après réception du paiement.',
      'Tout retard de paiement entraîne de plein droit, sans mise en demeure, des pénalités calculées au taux de trois fois le taux d’intérêt légal, ainsi que l’indemnité forfaitaire de 40 € pour frais de recouvrement (articles L441-10 et D441-5 du Code de commerce), sans préjudice de toute indemnisation complémentaire justifiée.']),
    ('Livraison et transport', [
      'Les conditions de livraison, de franco de port (à partir de 5 000 € HT de commande en France et de 10 000 € HT dans les autres pays d’Europe), de délais, d’export et de réception sont détaillées dans la page « Livraison & export », qui fait partie intégrante des présentes CGV.']),
@@ -76,7 +76,7 @@ DOCS = {
      'The customer builds a selection on the site and sends it to the seller. A sales representative then contacts the customer to finalise the order. The sale is concluded only when the seller sends an order confirmation (or proforma invoice) accepted by the customer.',
      'Any change or cancellation after confirmation requires the seller’s written agreement.']),
    ('Payment', [
-     'Payment is due in full at the time of order, before any shipment, by bank transfer or any other means agreed with the seller. The order is prepared only once payment is received.',
+     'Payment is due in full at the time of order, before any shipment, by bank transfer or by card. The order is prepared only once payment is received.',
      'Late payment automatically entails, without prior notice, penalties at three times the legal interest rate and a fixed recovery indemnity of €40 (French Commercial Code, articles L441-10 and D441-5), without prejudice to any further justified compensation.']),
    ('Delivery and transport', [
      'Delivery terms, free-carriage threshold (orders from €5,000 excl. VAT in France and €10,000 excl. VAT in other European countries), lead times, export and receipt are set out on the “Delivery & export” page, which forms an integral part of these terms.']),
