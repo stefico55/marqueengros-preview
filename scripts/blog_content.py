@@ -290,7 +290,7 @@ Chaque référence est vendue par **packs complets** : une répartition de taill
 La vente est **réservée aux professionnels** : boutiques, e-commerçants, centrales d’achat, revendeurs. L’ouverture du [compte pro](/compte-pro) est gratuite. Une fois validé, vous voyez les **prix grossiste**, composez une sélection, puis un commercial vous rappelle pour finaliser la commande. Il n’y a pas de paiement en ligne.
 
 ## Livraison et export
-Le transport est offert dès **5 000 € HT** de commande (franco de port) et facturé en dessous. Nous expédions en France et en Europe, avec des réserves à faire à réception en cas de problème. Tous les détails sont sur la page [livraison et export](/livraison).
+Le transport est offert dès **5 000 € HT** de commande en France et **10 000 € HT** dans les autres pays d’Europe (franco de port) et facturé en dessous. Nous expédions en France et en Europe, avec des réserves à faire à réception en cas de problème. Tous les détails sont sur la page [livraison et export](/livraison).
 
 ## TVA et facturation
 Pour les achats entre professionnels de l’Union européenne, le régime de TVA dépend de votre situation et de votre numéro de TVA intracommunautaire. Vérifiez-le avec votre comptable avant votre première commande.
@@ -321,7 +321,7 @@ Each reference is sold in **complete packs**: a size run, often across several c
 Sales are **reserved for trade professionals**: shops, e-tailers, buying groups, resellers. Opening a [pro account](/en/trade-account) is free. Once approved, you see **wholesale prices**, build a selection, and a sales rep calls you back to finalise the order. There is no online payment.
 
 ## Delivery and export
-Shipping is free from **€5,000 excl. VAT** (carriage paid) and charged below that. We ship across France and Europe, with reservations to be made on receipt in case of a problem. Full details are on the [delivery and export](/en/delivery) page.
+Shipping is free from **€5,000 excl. VAT** in France and **€10,000 excl. VAT** in other European countries (carriage paid) and charged below that. We ship across France and Europe, with reservations to be made on receipt in case of a problem. Full details are on the [delivery and export](/en/delivery) page.
 
 ## VAT and invoicing
 For purchases between EU businesses, VAT treatment depends on your situation and your intra-community VAT number. Check with your accountant before your first order.
@@ -371,7 +371,7 @@ Le pack vous donne une répartition de tailles pensée pour la vente. Évitez de
 Cette répartition est un point de départ, pas une règle : ajustez-la selon votre emplacement, votre clientèle et votre trésorerie.
 
 ## Passer commande
-Ouvrez un [compte pro](/compte-pro), composez votre sélection dans le catalogue et laissez un commercial finaliser la commande avec vous. La [livraison](/livraison) est offerte dès 5 000 € HT.''',
+Ouvrez un [compte pro](/compte-pro), composez votre sélection dans le catalogue et laissez un commercial finaliser la commande avec vous. La [livraison](/livraison) est offerte dès 5 000 € HT en France et 10 000 € HT dans les autres pays d’Europe.''',
               '''## 1. Start from your customers
 Who walks into your shop: young people looking for sneakers and sweatshirts, or a wider audience that wants denim and outerwear? Your answer decides the share of **streetwear**, **urbanwear** and **sportswear** in the order.
 
@@ -395,7 +395,7 @@ The pack gives you a size run designed for selling. Avoid multiplying colours on
 This split is a starting point, not a rule: adjust it to your location, your customers and your cash flow.
 
 ## Placing the order
-Open a [pro account](/en/trade-account), build your selection in the catalogue and let a sales rep finalise the order with you. [Delivery](/en/delivery) is free from €5,000 excl. VAT.'''),
+Open a [pro account](/en/trade-account), build your selection in the catalogue and let a sales rep finalise the order with you. [Delivery](/en/delivery) is free from €5,000 excl. VAT in France and €10,000 excl. VAT in other European countries.'''),
     ),
 ]
 
@@ -490,7 +490,7 @@ Les rayons jean peinent souvent sur trois points : le renouvellement des coupes,
 - Pour les pièces autour du jean, voir les [t-shirts](/vetements/t-shirts), [polos](/vetements/polos) et [sweats](/vetements/sweats).
 
 ## Passer commande
-Ouvrez un [compte pro](/compte-pro) pour voir les prix grossiste par pack. La [livraison](/livraison) est offerte dès 5 000 € HT. Voir aussi les [marques du marché](/marques-du-marche).''',
+Ouvrez un [compte pro](/compte-pro) pour voir les prix grossiste par pack. La [livraison](/livraison) est offerte dès 5 000 € HT en France et 10 000 € HT dans les autres pays d’Europe. Voir aussi les [marques du marché](/marques-du-marche).''',
               '''Marque en Gros **does not distribute** the brands named below (Lee Cooper, Teddy Smith, Levi’s, Lee, Wrangler, Le Temps des Cerises, Replay, Pepe Jeans, Petrol Industries, Garcia, Cars Jeans and others). They are used here as market reference points; their names belong to their owners.
 
 ## Jeanswear, a world of its own
@@ -508,6 +508,6 @@ Denim ranges often struggle on three points: renewing cuts, entry prices and pie
 - For pieces around the jeans, see [T-shirts](/en/clothing/t-shirts), [polo shirts](/en/clothing/polo-shirts) and [sweatshirts](/en/clothing/sweatshirts).
 
 ## Placing an order
-Open a [pro account](/en/trade-account) to see wholesale prices per pack. [Delivery](/en/delivery) is free from €5,000 excl. VAT. See also [market brands](/en/market-brands).'''),
+Open a [pro account](/en/trade-account) to see wholesale prices per pack. [Delivery](/en/delivery) is free from €5,000 excl. VAT in France and €10,000 excl. VAT in other European countries. See also [market brands](/en/market-brands).'''),
     ),
 ]

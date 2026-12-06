@@ -75,6 +75,7 @@
       if (!b.getAttribute('data-meg-fr')) { b.setAttribute('data-meg-fr', b.getAttribute('href')); b.setAttribute('data-meg-fr-label', b.textContent); }
       var h = b.getAttribute(en ? 'data-meg-en' : 'data-meg-fr');
       var t = (en && b.getAttribute('data-meg-en-label')) || b.getAttribute('data-meg-fr-label');
+      if (en === 2) { if (h === '/en/blog') h = '/es/blog'; if (window.MEGES) t = window.MEGES.t(t); }
       if (b.getAttribute('href') !== h) b.setAttribute('href', h);
       if (b.textContent !== t) b.textContent = t;
     }

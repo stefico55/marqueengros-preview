@@ -120,7 +120,7 @@ MKT_TXT = {
                faqs=[('Marque en Gros distribue-t-elle Chevignon, Lee Cooper, Airness ou Project X Paris ?', 'Non. Ces marques sont citées comme repères de marché. Marque en Gros est grossiste de Kaporal, Redskins, Ellesse, Maison Blaggio et Polo Team.'),
                      ('Pourquoi citer ces marques ?', 'Pour aider un revendeur qui travaille déjà ces marques à situer son rayon et à repérer des marques complémentaires disponibles en gros.'),
                      ('Qui peut acheter chez Marque en Gros ?', 'Les professionnels uniquement : boutiques, e-commerçants, centrales d’achat, revendeurs. Un compte pro gratuit donne accès aux prix grossiste.'),
-                     ('Livrez-vous en Europe ?', 'Oui, en France et en Europe, avec le transport offert dès 5 000 € HT de commande.')]),
+                     ('Livrez-vous en Europe ?', 'Oui, en France et en Europe, avec le transport offert dès 5 000 € HT de commande en France et 10 000 € HT ailleurs en Europe.')]),
     'en': dict(title='Streetwear, sportswear and jeanswear brands: market reference points | Marque en Gros',
                desc='Chevignon, Airness, Lee Cooper, Teddy Smith, Project X Paris, Freegun… market reference brands and complementary wholesale brands for resellers.',
                h1='Market brands', h1s='reference points for resellers',
@@ -130,7 +130,7 @@ MKT_TXT = {
                faqs=[('Does Marque en Gros distribute Chevignon, Lee Cooper, Airness or Project X Paris?', 'No. These brands are named as market reference points. Marque en Gros is the wholesaler of Kaporal, Redskins, Ellesse, Maison Blaggio and Polo Team.'),
                      ('Why name these brands?', 'To help a reseller who already works with these brands place their range and spot complementary brands available wholesale.'),
                      ('Who can buy from Marque en Gros?', 'Trade customers only: shops, e-tailers, buying groups, resellers. A free pro account gives access to wholesale prices.'),
-                     ('Do you deliver across Europe?', 'Yes, in France and across Europe, with free shipping from €5,000 excl. VAT.')])}
+                     ('Do you deliver across Europe?', 'Yes, in France and across Europe, with free shipping from €5,000 excl. VAT in France and €10,000 excl. VAT elsewhere in Europe.')])}
 BR_LINE = {'fr': {'KP': 'Jeans, doudounes et blousons', 'RD': 'Vestes, parkas et sportswear', 'EL': 'Sneakers et baskets sportswear', 'MB': 'Sportswear et jeanswear', 'PT': 'Streetwear et basiques'},
            'en': {'KP': 'Jeans, down jackets and blousons', 'RD': 'Jackets, parkas and sportswear', 'EL': 'Sportswear sneakers and trainers', 'MB': 'Sportswear and jeanswear', 'PT': 'Streetwear and basics'}}
 

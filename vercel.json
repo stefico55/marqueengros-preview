@@ -1071,6 +1071,14 @@
     {
       "source": "/es/aviso-legal",
       "destination": "/es-pages/Mentions-Legales.dc.html"
+    },
+    {
+      "source": "/es/blog",
+      "destination": "/blog/es/index.html"
+    },
+    {
+      "source": "/es/blog/:s",
+      "destination": "/blog/es/:s.html"
     }
   ],
   "redirects": [

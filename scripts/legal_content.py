@@ -33,7 +33,7 @@ DOCS = {
      'Le paiement est exigible intégralement à la commande, avant toute expédition, par virement bancaire ou tout autre moyen convenu avec le vendeur. La commande n’est préparée qu’après réception du paiement.',
      'Tout retard de paiement entraîne de plein droit, sans mise en demeure, des pénalités calculées au taux de trois fois le taux d’intérêt légal, ainsi que l’indemnité forfaitaire de 40 € pour frais de recouvrement (articles L441-10 et D441-5 du Code de commerce), sans préjudice de toute indemnisation complémentaire justifiée.']),
    ('Livraison et transport', [
-     'Les conditions de livraison, de franco de port (à partir de 5 000 € HT de commande), de délais, d’export et de réception sont détaillées dans la page « Livraison & export », qui fait partie intégrante des présentes CGV.']),
+     'Les conditions de livraison, de franco de port (à partir de 5 000 € HT de commande en France et de 10 000 € HT dans les autres pays d’Europe), de délais, d’export et de réception sont détaillées dans la page « Livraison & export », qui fait partie intégrante des présentes CGV.']),
    ('Réserves à réception et réclamations', [
      'Le client vérifie la marchandise à réception. Toute anomalie de quantité, de référence ou de conformité apparente ainsi que tout dommage de transport doivent être mentionnés précisément sur le bon de livraison et confirmés par écrit à info@marqueengros.com dans les 48 heures ouvrées suivant la livraison, photographies à l’appui.',
      'Passé ce délai, aucune réclamation portant sur des défauts apparents ne pourra être acceptée.']),
@@ -79,7 +79,7 @@ DOCS = {
      'Payment is due in full at the time of order, before any shipment, by bank transfer or any other means agreed with the seller. The order is prepared only once payment is received.',
      'Late payment automatically entails, without prior notice, penalties at three times the legal interest rate and a fixed recovery indemnity of €40 (French Commercial Code, articles L441-10 and D441-5), without prejudice to any further justified compensation.']),
    ('Delivery and transport', [
-     'Delivery terms, free-carriage threshold (orders from €5,000 excl. VAT), lead times, export and receipt are set out on the “Delivery & export” page, which forms an integral part of these terms.']),
+     'Delivery terms, free-carriage threshold (orders from €5,000 excl. VAT in France and €10,000 excl. VAT in other European countries), lead times, export and receipt are set out on the “Delivery & export” page, which forms an integral part of these terms.']),
    ('Reservations on receipt and claims', [
      'The customer inspects the goods on receipt. Any apparent discrepancy in quantity, reference or conformity and any transport damage must be noted precisely on the delivery note and confirmed in writing to info@marqueengros.com within 48 working hours of delivery, with photographs.',
      'After that period, no claim for apparent defects will be accepted.']),
@@ -182,10 +182,10 @@ DOCS = {
   'intro': 'Comment vos commandes de gros sont expédiées, à partir de quel montant le transport est offert et comment signaler une anomalie.',
   'sections': [
    ('Franco de port', [
-     'Le transport est offert (franco de port) à partir de 5 000 € HT de marchandises par commande.',
-     'En dessous de ce montant, les frais de transport sont à la charge du client. Ils sont communiqués par votre commercial avant validation de la commande, selon le poids, le volume et la destination.']),
+     'Le transport est offert (franco de port) à partir de 5 000 € HT de marchandises par commande en France, et à partir de 10 000 € HT dans les autres pays d’Europe.',
+     'En dessous de ces montants, les frais de transport sont à la charge du client. Ils sont communiqués par votre commercial avant validation de la commande, selon le poids, le volume et la destination.']),
    ('Zones desservies', [
-     'Nous livrons les professionnels en France et à l’export. Les livraisons hors de France font l’objet d’un devis de transport.']),
+     'Nous livrons les professionnels en France et à l’export. Hors de France, le transport fait l’objet d’un devis en dessous du franco de port ; hors d’Europe, il est toujours sur devis.']),
    ('Délais', [
      'Les commandes sont préparées après réception du paiement (paiement à la commande). Le délai d’expédition prévisible est confirmé par votre commercial lors de la validation de la commande, en fonction de la disponibilité des articles et de la destination. Les délais sont donnés à titre indicatif.']),
    ('Transport', [
@@ -206,10 +206,10 @@ DOCS = {
   'intro': 'How your wholesale orders are shipped, from what amount carriage is free and how to report an issue.',
   'sections': [
    ('Free carriage', [
-     'Transport is free (carriage paid) for orders from €5,000 excl. VAT of goods.',
-     'Below this amount, transport costs are borne by the customer. Your sales representative will give them to you before the order is validated, based on weight, volume and destination.']),
+     'Transport is free (carriage paid) for orders from €5,000 excl. VAT of goods in France, and from €10,000 excl. VAT in other European countries.',
+     'Below these amounts, transport costs are borne by the customer. Your sales representative will give them to you before the order is validated, based on weight, volume and destination.']),
    ('Areas served', [
-     'We deliver to professionals in France and abroad. Deliveries outside France are subject to a transport quote.']),
+     'We deliver to professionals in France and abroad. Outside France, transport is quoted below the free-carriage threshold; outside Europe, it is always quoted.']),
    ('Lead times', [
      'Orders are prepared once payment is received (payment at order). The expected shipping time is confirmed by your sales representative when the order is validated, depending on item availability and destination. Lead times are indicative.']),
    ('Transport', [

@@ -109,6 +109,9 @@
     return { code: 'export', rate: 0, label: p(['TVA 0 % · exportation', 'VAT 0% · export', 'IVA 0 % · exportación']),
       note: p(['Exonération de TVA, article 262 I du CGI. Droits et taxes à l’importation à la charge du destinataire.', 'VAT exempt, article 262 I of the French Tax Code. Import duties and taxes are payable by the recipient.', 'Exención de IVA, artículo 262 I del Código General de Impuestos francés. Derechos e impuestos de importación a cargo del destinatario.']) };
   }
-  var api = { regime: regime, COUNTRIES: C, find: find, isFR: isFR, isEU: isEU, idOk: idOk, vatOk: vatOk, vatRequired: vatRequired, labels: L, clean: clean, vies: vies };
+  /* Franco de port (montant HT de marchandises) : 5 000 € en France et à Monaco, 10 000 € dans les autres pays d'Europe
+     de la liste ; « Autre pays » : pas de franco, transport toujours sur devis (null). */
+  function franco(country) { var k = find(country); return k.c === 'FR' || k.c === 'MC' ? 5000 : k.c === 'XX' ? null : 10000; }
+  var api = { franco: franco, regime: regime, COUNTRIES: C, find: find, isFR: isFR, isEU: isEU, idOk: idOk, vatOk: vatOk, vatRequired: vatRequired, labels: L, clean: clean, vies: vies };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MEGI = api;
 })(typeof window !== 'undefined' ? window : this);

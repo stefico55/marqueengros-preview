@@ -535,3 +535,6 @@ L += ['## Familles de produits'] + [f'- [{TY[t][1]}]({url_cat(t, "fr")}) : {len(
 L += ['', '## Journal et marques du marché', f'- [Journal]({SITE}/blog)', f'- [Marques du marché (repères, non distribuées)]({SITE}/marques-du-marche)'] + [f'- [{a["title"][0]}]({art_url(a, "fr")})' for a in BC.ARTICLES]
 write('seo/llms-full.txt', '\n'.join(L) + '\n')
 print('llms-full.txt écrit')
+# Version espagnole (journal, hreflang, sitemap) : toujours refaite après la génération française/anglaise.
+import subprocess as _sp
+_sp.run([_sys.executable, 'scripts/build_es.py'], check=False)
