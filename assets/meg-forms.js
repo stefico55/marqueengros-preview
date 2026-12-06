@@ -6,7 +6,10 @@
   window.MEGFORM = {
     send: function (kind, data) {
       var body = { kind: kind };
+      /* Espagnol : les pages se construisent comme en anglais ; la langue réelle du visiteur est rétablie ici (mails en espagnol). */
+      var es = false; try { es = localStorage.getItem('meg-lang') === 'es'; } catch (e) {}
       FIELDS.forEach(function (k) { if (data[k]) body[k] = String(data[k]).slice(0, k === 'message' ? 5000 : 300); });
+      if (es && body.lang === 'en') body.lang = 'es';
       if (data.payload && typeof data.payload === 'object') { var pj = JSON.stringify(data.payload); if (pj.length < 60000) body.payload = data.payload; }
       return fetch(URL + '/rest/v1/messages', {
         method: 'POST',

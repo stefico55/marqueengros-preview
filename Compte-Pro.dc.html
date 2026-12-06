@@ -841,7 +841,7 @@ class Component extends DCLogic {
         try { const fm = document.getElementById('cp-s1').closest('form'); fm.querySelectorAll('input[type=text],input[type=tel],select,textarea').forEach((el, i) => { if (el.value && !el.getAttribute('data-f')) fields[el.name || ('champ' + i)] = el.value; }); } catch (x) {}
         const details = { choix: Object.keys(sel).filter((k) => sel[k]), champs: fields };
         this.setState({ signErr: '' });
-        const meta = { name: g('name'), company: g('company'), siret: I.isFR(ctry) ? g('siret').replace(/\s/g, '') : g('siret').replace(/\s+/g, ' ').toUpperCase(), tva: I.clean(g('tva')), phone: g('phone'), billing_address: g('baddr'), billing_zip: g('bzip'), billing_city: g('bcity'), country: ctry, country_code: I.find(ctry).c, lang: en ? 'en' : 'fr', delivery_address: g('daddr') || g('baddr'), delivery_zip: g('dzip') || g('bzip'), delivery_city: g('dcity') || g('bcity'), details };
+        const meta = { name: g('name'), company: g('company'), siret: I.isFR(ctry) ? g('siret').replace(/\s/g, '') : g('siret').replace(/\s+/g, ' ').toUpperCase(), tva: I.clean(g('tva')), phone: g('phone'), billing_address: g('baddr'), billing_zip: g('bzip'), billing_city: g('bcity'), country: ctry, country_code: I.find(ctry).c, lang: (window.MEGES && window.MEGES.active()) ? 'es' : en ? 'en' : 'fr', delivery_address: g('daddr') || g('baddr'), delivery_zip: g('dzip') || g('bzip'), delivery_city: g('dcity') || g('bcity'), details };
         this._busy = true;
         const free = () => { this._busy = false; };
         I.vies(ctry, meta.tva).then((v) => { meta.vies = v.status; if (v.name) meta.vies_name = v.name; }).catch(() => { meta.vies = 'indisponible'; }).then(() => {

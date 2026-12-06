@@ -1116,6 +1116,8 @@
       return out;
     } catch (e) { return vals; }
   }
+  /* Sur le serveur (PDF du bon de commande) : seule la traduction est utile. */
+  if (typeof window === 'undefined') { module.exports = { t: t, D: D }; return; }
   /* Textes écrits hors du moteur de page (recherche, bandeau cookies, libellés fixes) : traduits dans la page affichée. */
   var busy = false, queued = false;
   function sweep() {

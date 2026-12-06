@@ -383,7 +383,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
       email: c.email, name: c.name, company: c.company, phone: c.phone, siret: c.siret, tva: c.tva, lang: EN ? 'en' : 'fr', page: 'Commande',
       subject: (test ? 'TEST – ' : '') + 'Commande ' + orderNo, message: body.join('\n'),
       payload: {
-        v: 1, lang: EN ? 'en' : 'fr', no: orderNo, customer: (window.MEGACC && window.MEGACC.customerNo()) || '', test: test, date: today(), pay: pay,
+        v: 1, lang: ES ? 'es' : EN ? 'en' : 'fr', no: orderNo, customer: (window.MEGACC && window.MEGACC.customerNo()) || '', test: test, date: today(), pay: pay,
         client: { company: c.company, name: c.name, email: c.email, phone: c.phone, mobile: c.mobile, siret: c.siret, tva: c.tva, address: c.address, zip: c.zip, city: c.city, baddress: c.baddress || c.address, bzip: c.bzip || c.zip, bcity: c.bcity || c.city, country: c.country },
         lines: ls.map(function (l) { return { brand: l.brand, name: l.name, colour: l.colour, img: l.img, n: l.n, pcs: l.pcs, pieces: l.pieces, unit: l.unit, total: l.total, ship: isLate(l) ? l.ship : null }; }),
         packs: s.packs, pieces: s.pieces, missing: !!s.missing, ht: s.missing ? null : s.ht, tva_amount: s.missing ? null : s.tva, ttc: s.missing ? null : s.ttc, vat_regime: vatRegime().code, vat_rate: vatRegime().rate, vat_label: vatRegime().label, vat_note: vatRegime().note, vies: VIES, shipping_quote: abroad() && !reached(s), franco_threshold: franco(),
