@@ -12,7 +12,7 @@
 // En local : node scripts/build-en-pages.mjs
 //
 // Textes anglais : seo/pages-en.json (title, desc, url_fr, url_en par page).
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -53,9 +53,18 @@ function toLang(html, page, L) {
   let head = html.slice(0, a), seo = html.slice(a, b), rest = html.slice(b);
 
   head = setAttr(head, /(<html[^>]*\blang=")[^"]*(")/, L.code, 'html lang');
+  // Contenu pré-rendu (scripts/prerender.py) : la version de la langue remplace la française.
+  // Sans fichier pour cette langue, repli sur l'anglais (jamais le français sur une page étrangère).
+  if (head.includes('<!-- prerender:start -->')) {
+    let pre = join(ROOT, 'seo', 'prerender', page + '.' + L.code + '.html');
+    if (!existsSync(pre)) { console.warn('pré-rendu ' + L.code + ' absent pour ' + page + ' : repli sur l\'anglais'); pre = join(ROOT, 'seo', 'prerender', page + '.en.html'); }
+    if (!existsSync(pre)) throw new Error('pré-rendu absent pour ' + page);
+    head = head.replace(/(<!-- prerender:start --><div id="meg-static"><script>[^<]*<\/script>)[\s\S]*?(<\/div><!-- prerender:end -->)/,
+      (m, a2, b2) => a2 + '\n' + readFileSync(pre, 'utf8') + b2);
+  }
   // Liens de pied de page vers les pages statiques (blog, marques du marché) : adresse et libellé anglais dès le HTML servi.
   rest = rest.replace(/<a class="meg-fl" href="([^"]+)" data-meg-en="([^"]+)"( data-meg-en-label="([^"]+)")?>([^<]*)<\/a>/g,
-    (m, fr, enHref, lab, enLabel, label) => `<a class="meg-fl" href="${enHref}" data-meg-fr="${fr}" data-meg-fr-label="${label}" data-meg-en="${enHref}"${lab || ''}>${enLabel || label}</a>`);
+    (m, fr, enHref, lab, enLabel, label) => `<a class="meg-fl" href="${enHref}" data-meg-fr="${fr}"${lab ? ` data-meg-fr-label="${label}"` : ''} data-meg-en="${enHref}"${lab || ''}>${enLabel || label}</a>`);
   head = setAttr(head, /(<title>)[^<]*(<\/title>)/, title, 'title');
 
   seo = setAttr(seo, /(<meta name="description" content=")[^"]*(")/, desc, 'description');
