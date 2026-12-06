@@ -2,7 +2,7 @@
 (function () {
   var raw; try { raw = sessionStorage.getItem('meg-order-done'); sessionStorage.removeItem('meg-order-done'); } catch (e) {}
   if (!raw) return;
-  var en = false; try { en = localStorage.getItem('meg-lang') === 'en' || /^\/en\//.test(location.pathname); } catch (e) {}
+  var en = false; try { en = /^(en|es)$/.test(localStorage.getItem('meg-lang')) || /^\/en\//.test(location.pathname); } catch (e) {}
   var T = en
     ? { h: 'Thank you for your order', p: 'Your order will be processed <b>within 48 hours</b>.', b: 'Continue browsing' }
     : { h: 'Merci pour votre commande', p: 'Votre commande sera traitée <b>sous 48 heures</b>.', b: 'Continuer ma visite' };

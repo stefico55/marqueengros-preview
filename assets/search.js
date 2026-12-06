@@ -15,7 +15,7 @@
     { n: 'Catalogue', n_en: 'Catalogue', p: 'Main.dc.html', k: 'catalogue accueil marques' }
   ];
 
-  function lang() { try { return localStorage.getItem('meg-lang') === 'en' ? 'en' : 'fr'; } catch (e) { return 'fr'; } }
+  function lang() { try { return /^(en|es)$/.test(localStorage.getItem('meg-lang')) ? 'en' : 'fr'; } catch (e) { return 'fr'; } }
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 

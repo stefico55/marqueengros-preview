@@ -41,8 +41,10 @@ function setAttr(html, re, value, what) {
   return out;
 }
 
-function toEnglish(html, page) {
-  const { url_fr, url_en, title, desc } = PAGES[page];
+function toLang(html, page, L) {
+  const { url_fr, title, desc } = L.pages[page];
+  const url_en = L.pages[page][L.urlKey];
+  const ORG_DESC = L.orgDesc, CRUMBS = L.crumbs, KNOWS = L.knows, FAQ = L.faq;
   const fr = SITE + url_fr, en = SITE + url_en;
   const short = title.replace(/\s*\|\s*Marque en Gros$/, '');
 
@@ -50,7 +52,7 @@ function toEnglish(html, page) {
   if (a < 0 || b < a) throw new Error('bloc seo introuvable');
   let head = html.slice(0, a), seo = html.slice(a, b), rest = html.slice(b);
 
-  head = setAttr(head, /(<html[^>]*\blang=")[^"]*(")/, 'en', 'html lang');
+  head = setAttr(head, /(<html[^>]*\blang=")[^"]*(")/, L.code, 'html lang');
   // Liens de pied de page vers les pages statiques (blog, marques du marché) : adresse et libellé anglais dès le HTML servi.
   rest = rest.replace(/<a class="meg-fl" href="([^"]+)" data-meg-en="([^"]+)"( data-meg-en-label="([^"]+)")?>([^<]*)<\/a>/g,
     (m, fr, enHref, lab, enLabel, label) => `<a class="meg-fl" href="${enHref}" data-meg-fr="${fr}" data-meg-fr-label="${label}" data-meg-en="${enHref}"${lab || ''}>${enLabel || label}</a>`);
@@ -61,7 +63,7 @@ function toEnglish(html, page) {
   seo = setAttr(seo, /(<meta property="og:title" content=")[^"]*(")/, title, 'og:title');
   seo = setAttr(seo, /(<meta property="og:description" content=")[^"]*(")/, desc, 'og:description');
   seo = setAttr(seo, /(<meta property="og:url" content=")[^"]*(")/, en, 'og:url');
-  seo = setAttr(seo, /(<meta property="og:locale" content=")[^"]*(")/, 'en_GB', 'og:locale');
+  seo = setAttr(seo, /(<meta property="og:locale" content=")[^"]*(")/, L.locale, 'og:locale');
   seo = setAttr(seo, /(<meta property="og:locale:alternate" content=")[^"]*(")/, 'fr_FR', 'og:locale:alternate');
   seo = setAttr(seo, /(<meta name="twitter:title" content=")[^"]*(")/, title, 'twitter:title');
   seo = setAttr(seo, /(<meta name="twitter:description" content=")[^"]*(")/, desc, 'twitter:description');
@@ -86,7 +88,7 @@ function toEnglish(html, page) {
         items.forEach((it, i) => {
           const known = CRUMBS[it.name];
           if (known) it.name = known;
-          if (it.item === SITE + '/') it.item = SITE + '/en/';
+          if (it.item === SITE + '/') it.item = SITE + L.home;
           if (!known && (it.item === fr || i === items.length - 1)) { it.item = en; it.name = short; }
         });
         continue;
@@ -94,7 +96,7 @@ function toEnglish(html, page) {
       if (node.url === fr) node.url = en;
       if (node.name) node.name = title;
       if (node.description) node.description = desc;
-      if (node.inLanguage) node.inLanguage = 'en';
+      if (node.inLanguage) node.inLanguage = L.code;
       if (node.about && node.about['@type'] === 'Thing') node.about.name = short;
     }
     return o + '\n' + JSON.stringify(data, null, 1) + '\n' + c;
@@ -102,18 +104,36 @@ function toEnglish(html, page) {
   return head + seo + rest;
 }
 
-mkdirSync(OUT, { recursive: true });
+// Langues générées : l'anglais (en-pages/) et l'espagnol (es-pages/). L'espagnol reprend la page telle quelle :
+// le texte est traduit dans le navigateur par assets/meg-es.js, seul l'en-tête SEO est réécrit ici.
+const PAGES_ES = JSON.parse(readFileSync(join(ROOT, 'seo/pages-es.json'), 'utf8'));
+const LANGS = [
+  { code: 'en', out: OUT, pages: PAGES, urlKey: 'url_en', locale: 'en_GB', home: '/en/', orgDesc: ORG_DESC, crumbs: CRUMBS, knows: KNOWS, faq: FAQ },
+  { code: 'es', out: join(ROOT, 'es-pages'), pages: PAGES_ES, urlKey: 'url_es', locale: 'es_ES', home: '/es/',
+    orgDesc: 'Mayorista de ropa de marca para hombre (Kaporal, Redskins, Ellesse, Maison Blaggio, Polo Team): sportswear, vaqueros y streetwear, vendidos por packs a profesionales.',
+    crumbs: { Accueil: 'Inicio', Marques: 'Marcas' },
+    knows: ['mayorista de ropa de hombre', 'sportswear al por mayor', 'vaqueros', 'streetwear', 'plumíferos de hombre'],
+    faq: {
+      'Qui peut acheter chez Marque en Gros ?': ['¿Quién puede comprar en Marque en Gros?', 'La venta está reservada a profesionales (revendedores, tiendas, comercios en línea, centrales de compras). Abra una cuenta profesional para ver los precios mayoristas.'],
+      'Comment fonctionne la vente par packs ?': ['¿Cómo funciona la venta por packs?', 'Los artículos se venden por packs completos, con un reparto fijo de tallas y colores. Usted compone su selección y un comercial le llama para cerrarla.'],
+      'Livrez-vous en Europe ?': ['¿Hacen envíos a Europa?', 'Sí, entregamos en Francia, Bélgica, Luxemburgo, Países Bajos y España, y exportamos.'],
+      'Quelles marques de vêtements homme proposez-vous ?': ['¿Qué marcas de ropa de hombre ofrecen?', 'Polo Team, Maison Blaggio, Redskins, Kaporal y Ellesse: plumíferos, chaquetas, chalecos, forros polares, camisetas y sportswear.'],
+    } },
+];
 let ok = 0, ko = 0;
-for (const page of Object.keys(PAGES)) {
-  const src = join(ROOT, page + '.dc.html'), dst = join(OUT, page + '.dc.html');
-  try {
-    writeFileSync(dst, toEnglish(readFileSync(src, 'utf8'), page));
-    ok++;
-  } catch (e) {
-    // Ne jamais bloquer une mise en ligne : la page anglaise retombe sur la page française telle quelle.
-    console.warn(`[build-en-pages] ${page} : ${e.message} -> copie de la page française`);
-    try { copyFileSync(src, dst); } catch (e2) { console.warn(`[build-en-pages] ${page} : copie impossible (${e2.message})`); }
-    ko++;
+for (const L of LANGS) {
+  mkdirSync(L.out, { recursive: true });
+  for (const page of Object.keys(L.pages)) {
+    const src = join(ROOT, page + '.dc.html'), dst = join(L.out, page + '.dc.html');
+    try {
+      writeFileSync(dst, toLang(readFileSync(src, 'utf8'), page, L));
+      ok++;
+    } catch (e) {
+      // Ne jamais bloquer une mise en ligne : la page retombe sur la page française telle quelle.
+      console.warn(`[build-en-pages] ${L.code} ${page} : ${e.message} -> copie de la page française`);
+      try { copyFileSync(src, dst); } catch (e2) { console.warn(`[build-en-pages] ${page} : copie impossible (${e2.message})`); }
+      ko++;
+    }
   }
 }
-console.log(`[build-en-pages] ${ok} page(s) anglaise(s) générée(s), ${ko} en repli`);
+console.log(`[build-en-pages] ${ok} page(s) générée(s) (anglais + espagnol), ${ko} en repli`);

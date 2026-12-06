@@ -19,7 +19,7 @@
   }
   function write(v) { try { localStorage.setItem(KEY, JSON.stringify({ v: v, t: Date.now() })); } catch (e) {} }
   function en() {
-    try { if (/^\/en(\/|$)/.test(location.pathname)) return true; return localStorage.getItem('meg-lang') === 'en'; } catch (e) { return false; }
+    try { if (/^\/en(\/|$)/.test(location.pathname)) return true; return /^(en|es)$/.test(localStorage.getItem('meg-lang')); } catch (e) { return false; }
   }
 
   var loaded = false;

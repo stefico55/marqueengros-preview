@@ -14,28 +14,31 @@
 (function () {
   'use strict';
   var PAGES = {
-    'Main': ['/', '/en/'],
-    'Collection': ['/collections', '/en/collections'],
-    'Contact': ['/contact', '/en/contact'],
-    'Livraison': ['/livraison', '/en/delivery'],
-    'CGV': ['/cgv', '/en/terms'],
-    'Confidentialite': ['/confidentialite', '/en/privacy'],
-    'Mentions-Legales': ['/mentions-legales', '/en/mentions-legales'],
-    'Marque-Kaporal': ['/marques/kaporal', '/en/brands/kaporal'],
-    'Marque-Redskins': ['/marques/redskins', '/en/brands/redskins'],
-    'Marque-Blaggio': ['/marques/maison-blaggio', '/en/brands/maison-blaggio'],
-    'Marque-PoloTeam': ['/marques/polo-team', '/en/brands/polo-team'],
-    'Marque-Ellesse': ['/marques/ellesse', '/en/brands/ellesse']
+    'Main': ['/', '/en/', '/es/'],
+    'Collection': ['/collections', '/en/collections', '/es/colecciones'],
+    'Contact': ['/contact', '/en/contact', '/es/contacto'],
+    'Livraison': ['/livraison', '/en/delivery', '/es/entrega'],
+    'CGV': ['/cgv', '/en/terms', '/es/condiciones-de-venta'],
+    'Confidentialite': ['/confidentialite', '/en/privacy', '/es/privacidad'],
+    'Mentions-Legales': ['/mentions-legales', '/en/mentions-legales', '/es/aviso-legal'],
+    'Marque-Kaporal': ['/marques/kaporal', '/en/brands/kaporal', '/es/marcas/kaporal'],
+    'Marque-Redskins': ['/marques/redskins', '/en/brands/redskins', '/es/marcas/redskins'],
+    'Marque-Blaggio': ['/marques/maison-blaggio', '/en/brands/maison-blaggio', '/es/marcas/maison-blaggio'],
+    'Marque-PoloTeam': ['/marques/polo-team', '/en/brands/polo-team', '/es/marcas/polo-team'],
+    'Marque-Ellesse': ['/marques/ellesse', '/en/brands/ellesse', '/es/marcas/ellesse']
   };
   var BY_PATH = {};
-  Object.keys(PAGES).forEach(function (k) { BY_PATH[PAGES[k][0]] = k; BY_PATH[PAGES[k][1]] = k; });
-  BY_PATH['/en'] = 'Main';
+  Object.keys(PAGES).forEach(function (k) { BY_PATH[PAGES[k][0]] = k; BY_PATH[PAGES[k][1]] = k; if (PAGES[k][2]) BY_PATH[PAGES[k][2]] = k; });
+  BY_PATH['/en'] = 'Main'; BY_PATH['/es'] = 'Main';
   var RE = /^(?:\.\/|\/)?([A-Za-z-]+)\.dc\.html([?#].*)?$/;
 
+  /* 0 = français, 1 = anglais, 2 = espagnol. Les pages statiques (blog, marques du marché) n'existent pas encore en espagnol :
+     en espagnol, leurs liens pointent vers la version anglaise. */
   function english() {
-    try { var l = localStorage.getItem('meg-lang'); if (l) return l === 'en'; } catch (e) {}
-    return /^\/en(\/|$)/.test(location.pathname);
+    try { var l = localStorage.getItem('meg-lang'); if (l) return l === 'es' ? 2 : l === 'en' ? 1 : 0; } catch (e) {}
+    return /^\/es(\/|$)/.test(location.pathname) ? 2 : /^\/en(\/|$)/.test(location.pathname) ? 1 : 0;
   }
+  function url(page, en) { var p = PAGES[page]; return p[en] || p[1]; }
 
   function fix(a, en) {
     var href = a.getAttribute('href');
@@ -43,7 +46,7 @@
     var orig = (href && RE.test(href)) ? href : a.getAttribute('data-dc');
     var m = orig && RE.exec(orig);
     if (!m || !PAGES[m[1]]) return;
-    var target = PAGES[m[1]][en ? 1 : 0] + (m[2] || '');
+    var target = url(m[1], en) + (m[2] || '');
     if (a.getAttribute('href') !== target) {
       a.setAttribute('data-dc', orig);
       a.setAttribute('href', target);
@@ -53,7 +56,7 @@
   function syncAddress(en) {
     var page = BY_PATH[location.pathname] || BY_PATH[location.pathname.replace(/\/$/, '')];
     if (!page) return;
-    var target = PAGES[page][en ? 1 : 0];
+    var target = url(page, en);
     if (target !== location.pathname && history.replaceState) {
       try { history.replaceState(history.state, '', target + location.search + location.hash); } catch (e) {}
     }

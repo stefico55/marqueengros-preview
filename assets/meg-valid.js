@@ -1,7 +1,9 @@
 /* Validation + saisie assistée partagées (panier et espace client) : SIRET, TVA, téléphones, adresses. */
 (function () {
-  var EN = function () { return document.documentElement.lang === 'en'; };
-  var T = function (fr, en) { return EN() ? en : fr; };
+  var ES = function () { return !!(window.MEGES && MEGES.active()); };
+  var EN = function () { return ES() || document.documentElement.lang === 'en'; };
+  var T = function (fr, en) { return ES() ? MEGES.t(en) : EN() ? en : fr; };
+  var X = function (s) { return ES() ? MEGES.t(s) : s; };
   var digits = function (v) { return String(v || '').replace(/\D/g, ''); };
   /* Pays du client (nom ou code ISO) : fixé par l'espace client et le panier ; vide = France. */
   var ctry = '';
@@ -19,8 +21,8 @@
   /* Retourne le message d'erreur de format ('' si valide ou vide) */
   function check(k, v) {
     v = String(v || '').trim(); if (!v) return '';
-    if (k === 'siret' && foreign() && !siretOk(v)) return I().labels(ctry, EN()).idErr;
-    if (k === 'tva' && foreign() && !tvaOk(v)) return I().labels(ctry, EN()).vatErr;
+    if (k === 'siret' && foreign() && !siretOk(v)) return X(I().labels(ctry, EN()).idErr);
+    if (k === 'tva' && foreign() && !tvaOk(v)) return X(I().labels(ctry, EN()).vatErr);
     if ((k === 'phone' || k === 'mobile') && foreign() && !phoneOk(v)) return T('Numéro invalide : indiquez-le avec l’indicatif du pays (ex. +34 612 34 56 78).', 'Invalid number: please include the country code (e.g. +34 612 34 56 78).');
     if (k === 'siret' && !siretOk(v)) return T('Votre SIRET doit comporter 14 chiffres (vous en avez saisi ' + digits(v).length + ').', 'Your SIRET must have 14 digits (you entered ' + digits(v).length + ').');
     if (k === 'tva' && !tvaOk(v)) return T('Votre n° de TVA doit être au format FR + 2 caractères + 9 chiffres (ex. FR12345678901).', 'Your VAT number must look like FR + 2 characters + 9 digits (e.g. FR12345678901).');
@@ -75,6 +77,6 @@
   }
   function setCountry(c) { ctry = String(c || ''); }
   function vatRequired() { return I() ? I().vatRequired(ctry) : true; }
-  function idLabel() { return I() ? I().labels(ctry, EN()).id : 'SIRET'; }
+  function idLabel() { return I() ? X(I().labels(ctry, EN()).id) : 'SIRET'; }
   window.MEGV = { setCountry: setCountry, vatRequired: vatRequired, idLabel: idLabel, siretOk: siretOk, tvaOk: tvaOk, phoneOk: phoneOk, emailOk: emailOk, check: check, show: show, hide: hide, attachAddress: attachAddress, live: live };
 })();

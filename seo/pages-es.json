@@ -1,0 +1,93 @@
+{
+ "Main": {
+  "url_fr": "/",
+  "url_en": "/en/",
+  "url_es": "/es/",
+  "title": "Mayorista de streetwear y sportswear para hombre | Marque en Gros",
+  "desc": "Mayorista B2B de streetwear, sportswear y urbanwear para hombre: plumíferos, parkas, chaquetas y zapatillas por packs. Kaporal, Redskins, Ellesse, Polo Team. Envíos a España y toda Europa."
+ },
+ "Collection": {
+  "url_fr": "/collections",
+  "url_en": "/en/collections",
+  "url_es": "/es/colecciones",
+  "title": "Colecciones de invierno y verano al por mayor, B2B | Marque en Gros",
+  "desc": "Colecciones de invierno y verano para tiendas: Polo Team, Maison Blaggio, Redskins, Kaporal, Ellesse. Ropa de hombre al por mayor por packs, precios tras iniciar sesión."
+ },
+ "Marque-Kaporal": {
+  "url_fr": "/marques/kaporal",
+  "url_en": "/en/brands/kaporal",
+  "url_es": "/es/marcas/kaporal",
+  "title": "Kaporal al por mayor: plumíferos y chaquetas | Marque en Gros",
+  "desc": "Kaporal al por mayor: plumíferos, chaquetas y chalecos de hombre, urbanwear por packs. Proveedor B2B para tiendas, envíos a toda Europa."
+ },
+ "Marque-Redskins": {
+  "url_fr": "/marques/redskins",
+  "url_en": "/en/brands/redskins",
+  "url_es": "/es/marcas/redskins",
+  "title": "Redskins al por mayor: chaquetas y parkas, B2B | Marque en Gros",
+  "desc": "Redskins al por mayor: chaquetas, parkas, plumíferos y streetwear de hombre por packs. Proveedor B2B para tiendas, envíos a Francia y Europa."
+ },
+ "Marque-Blaggio": {
+  "url_fr": "/marques/maison-blaggio",
+  "url_en": "/en/brands/maison-blaggio",
+  "url_es": "/es/marcas/maison-blaggio",
+  "title": "Maison Blaggio al por mayor: sportswear de hombre | Marque en Gros",
+  "desc": "Maison Blaggio al por mayor: sportswear, urbanwear, vaqueros, polos, conjuntos y chaquetas de hombre por packs. Proveedor B2B, envíos a Francia y Europa."
+ },
+ "Marque-PoloTeam": {
+  "url_fr": "/marques/polo-team",
+  "url_en": "/en/brands/polo-team",
+  "url_es": "/es/marcas/polo-team",
+  "title": "Polo Team al por mayor: streetwear de hombre, B2B | Marque en Gros",
+  "desc": "Polo Team al por mayor: streetwear, sportswear, sudaderas, polos, joggers y camisetas de hombre por packs. Proveedor B2B, envíos a Francia y Europa."
+ },
+ "Marque-Ellesse": {
+  "url_fr": "/marques/ellesse",
+  "url_en": "/en/brands/ellesse",
+  "url_es": "/es/marcas/ellesse",
+  "title": "Ellesse al por mayor: zapatillas, B2B | Marque en Gros",
+  "desc": "Ellesse al por mayor: zapatillas deportivas de hombre y mujer en packs de 12 pares. Proveedor B2B, envíos a Francia y Europa."
+ },
+ "Contact": {
+  "url_fr": "/contact",
+  "url_en": "/en/contact",
+  "url_es": "/es/contacto",
+  "title": "Contacto: mayorista de ropa de hombre en París | Marque en Gros",
+  "desc": "Contacte con Marque en Gros, mayorista B2B de ropa en París (13 rue Spontini). Un comercial dedicado atiende a tiendas, comercios en línea y distribuidores."
+ },
+ "Compte-Pro": {
+  "url_fr": "/compte-pro",
+  "url_en": "/en/trade-account",
+  "url_es": "/es/cuenta-profesional",
+  "title": "Cuenta profesional: precios de ropa al por mayor | Marque en Gros",
+  "desc": "Abra gratis su cuenta profesional: precios mayoristas, packs y catálogos de Kaporal, Redskins, Ellesse, Maison Blaggio y Polo Team. Solo para profesionales."
+ },
+ "Livraison": {
+  "url_fr": "/livraison",
+  "url_en": "/en/delivery",
+  "url_es": "/es/entrega",
+  "title": "Entrega de ropa al por mayor, Francia y Europa | Marque en Gros",
+  "desc": "Entrega y exportación de Marque en Gros: portes gratuitos a partir de 5.000 € sin IVA, envíos a Francia y Europa, transporte facturado por debajo de ese umbral."
+ },
+ "CGV": {
+  "url_fr": "/cgv",
+  "url_en": "/en/terms",
+  "url_es": "/es/condiciones-de-venta",
+  "title": "Condiciones generales de venta | Marque en Gros",
+  "desc": "Condiciones de venta de Marque en Gros (Maison des Marques): venta al por mayor reservada a profesionales, pedidos por packs, pago, entrega y devoluciones."
+ },
+ "Confidentialite": {
+  "url_fr": "/confidentialite",
+  "url_en": "/en/privacy",
+  "url_es": "/es/privacidad",
+  "title": "Política de privacidad | Marque en Gros",
+  "desc": "Política de privacidad de Marque en Gros: datos recogidos, finalidades, plazos de conservación, destinatarios y cómo ejercer sus derechos (RGPD)."
+ },
+ "Mentions-Legales": {
+  "url_fr": "/mentions-legales",
+  "url_en": "/en/mentions-legales",
+  "url_es": "/es/aviso-legal",
+  "title": "Aviso legal | Marque en Gros",
+  "desc": "Aviso legal de Marque en Gros, mayorista de ropa de marca para hombre en París."
+ }
+}

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800;900&amp;family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <script src="./assets/meg-auth.js"></script><script src="./assets/meg-account.js"></script>
-<script src="./assets/meg-intl.js"></script><script src="./assets/meg-valid.js"></script><script src="./assets/meg-forms.js"></script><script src="./assets/search.js" defer></script>
+<script src="./assets/meg-es.js"></script><script src="./assets/meg-intl.js"></script><script src="./assets/meg-valid.js"></script><script src="./assets/meg-forms.js"></script><script src="./assets/search.js" defer></script>
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -199,14 +199,15 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
   var step = 1, sending = false, sent = null, error = '';
   var client = null, orderNo = null, pay = 'virement', frozen = null, same = null;
 
-  var EN = (function () { try { return localStorage.getItem('meg-lang') === 'en' || /^\/en\//.test(location.pathname); } catch (e) { return false; } })();
-  function t(fr, en) { return EN ? en : fr; }
+  var ES = (function () { try { return localStorage.getItem('meg-lang') === 'es'; } catch (e) { return false; } })();
+  var EN = ES || (function () { try { return localStorage.getItem('meg-lang') === 'en' || /^\/en\//.test(location.pathname); } catch (e) { return false; } })();
+  function t(fr, en) { return ES && window.MEGES ? MEGES.t(en) : EN ? en : fr; }
   var T = t;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function eur(n) { return EN ? '€' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €'; }
+  function eur(n) { if (ES) return n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €'; return EN ? '€' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : n.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €'; }
   function load() { try { var o = JSON.parse(localStorage.getItem(KEY)); return o && o.rows ? o : { rows: {} }; } catch (e) { return { rows: {} }; } }
   function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
-  function today() { var d = new Date(); return d.toLocaleDateString(EN ? 'en-GB' : 'fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }); }
+  function today() { var d = new Date(); return d.toLocaleDateString(ES ? 'es-ES' : EN ? 'en-GB' : 'fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }); }
   function mkNo() {
     var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };
     return 'BC-TEST-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + Math.floor(1000 + Math.random() * 9000);
@@ -225,7 +226,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
   /* Articles de collections à venir : livraison à partir d'une date postérieure à la semaine en cours */
   function weekEnd() { var d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + ((7 - d.getDay()) % 7)); return d; }
   function isLate(l) { return !!l.ship && new Date(l.ship + 'T00:00:00') > weekEnd(); }
-  function fdate(iso) { return new Date(iso + 'T00:00:00').toLocaleDateString(EN ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function fdate(iso) { return new Date(iso + 'T00:00:00').toLocaleDateString(ES ? 'es-ES' : EN ? 'en-GB' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); }
   function lateInfo(ls) {
     var late = ls.filter(isLate), d = late.reduce(function (m, l) { return l.ship > m ? l.ship : m; }, '');
     return { any: late.length > 0, all: late.length === ls.length && ls.length > 0, date: d ? fdate(d) : '', n: late.length };
@@ -235,7 +236,7 @@ h1{font:800 clamp(26px,5vw,38px)/1.1 'Inter Tight',sans-serif;text-transform:upp
   }
   /* TVA selon le pays du client : contrôle VIES refait à chaque commande pour les clients de l'Union européenne hors France. */
   var VIES = '', viesAsked = '';
-  function vatRegime() { var c = client || ensureClient() || {}; return window.MEGI ? MEGI.regime(c.country, VIES, EN ? 'en' : 'fr') : { code: 'fr', rate: 0.2, label: t('TVA 20 %', 'VAT 20%'), note: '' }; }
+  function vatRegime() { var c = client || ensureClient() || {}; return window.MEGI ? MEGI.regime(c.country, VIES, ES ? 'es' : EN ? 'en' : 'fr') : { code: 'fr', rate: 0.2, label: t('TVA 20 %', 'VAT 20%'), note: '' }; }
   function abroad() { var c = client || ensureClient() || {}; return !!(window.MEGI && !MEGI.isFR(c.country) && MEGI.find(c.country).c !== 'MC'); }
   function checkVies() {
     var c = client || {}; if (!window.MEGI || !MEGI.isEU(c.country) || !c.tva) return;

@@ -27,6 +27,8 @@ DC = {'/collections': 'Collection', '/contact': 'Contact', '/compte-pro': 'Compt
 EN = {'/en': 'Main', '/en/': 'Main', '/en/collections': 'Collection', '/en/contact': 'Contact', '/en/trade-account': 'Compte-Pro', '/en/mentions-legales': 'Mentions-Legales', '/en/terms': 'CGV', '/en/privacy': 'Confidentialite', '/en/delivery': 'Livraison',
       '/en/brands/kaporal': 'Marque-Kaporal', '/en/brands/redskins': 'Marque-Redskins', '/en/brands/maison-blaggio': 'Marque-Blaggio',
       '/en/brands/polo-team': 'Marque-PoloTeam', '/en/brands/ellesse': 'Marque-Ellesse'}
+# Espagnol : copie de la page avec en-tête SEO espagnol (es-pages/), texte traduit par assets/meg-es.js
+ES = {"/es": "Main", "/es/": "Main", "/es/colecciones": "Collection", "/es/marcas/kaporal": "Marque-Kaporal", "/es/marcas/redskins": "Marque-Redskins", "/es/marcas/maison-blaggio": "Marque-Blaggio", "/es/marcas/polo-team": "Marque-PoloTeam", "/es/marcas/ellesse": "Marque-Ellesse", "/es/contacto": "Contact", "/es/cuenta-profesional": "Compte-Pro", "/es/entrega": "Livraison", "/es/condiciones-de-venta": "CGV", "/es/privacidad": "Confidentialite", "/es/aviso-legal": "Mentions-Legales"}
 # Pages privées : pas de redirection .dc.html -> URL propre (liens d'e-mails et de connexion à ne pas toucher)
 NO_DC_REDIRECT = ('Compte-Pro', 'Favoris')
 
@@ -53,7 +55,7 @@ REDIRECTS = [
     ('/Main.dc.html', '/'),
 ] + [(f'/{d}.dc.html', k) for k, d in DC.items() if d not in NO_DC_REDIRECT] + [
     # 4. Barre oblique finale -> même adresse sans barre (sinon 404). /en/ est exclu : c'est l'adresse canonique de l'accueil anglais.
-    ('/((?!en/?$).+)/', '/$1'),
+    ('/((?!(?:en|es)/?$).+)/', '/$1'),
 ]
 v = json.load(open('vercel.json'))
 KEEP = [r for r in v['rewrites'] if r['source'].startswith('/_blob/') or r['source'] == '/']
@@ -81,6 +83,7 @@ v['rewrites'] = v['rewrites'] + [{'source': k, 'destination': f'/{d}.dc.html'} f
 # Les URL /en/… servent la copie anglaise de la page (en-tête SEO en anglais), générée à chaque déploiement
 # par scripts/build-en-pages.mjs dans en-pages/ (dossier jamais enregistré dans le dépôt).
 v['rewrites'] += [{'source': k, 'destination': f'/en-pages/{d}.dc.html'} for k, d in EN.items()]
+v['rewrites'] += [{'source': k, 'destination': f'/es-pages/{d}.dc.html'} for k, d in ES.items()]
 v['buildCommand'] = 'node scripts/build-en-pages.mjs'
 # Avec une commande de build, Vercel cherche un dossier « public » : on lui indique que le site est à la racine.
 v['outputDirectory'] = '.'
