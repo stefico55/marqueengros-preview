@@ -12,7 +12,7 @@
 // En local : node scripts/build-en-pages.mjs
 //
 // Textes anglais : seo/pages-en.json (title, desc, url_fr, url_en par page).
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -146,3 +146,42 @@ for (const L of LANGS) {
   }
 }
 console.log(`[build-en-pages] ${ok} page(s) générée(s) (anglais + espagnol), ${ko} en repli`);
+
+// ───────────────────────── Scellage des pages servies ─────────────────────────
+// Une page .dc.html contient son gabarit ({{tx.k15}}, {{it.name}}…) en clair dans le <body>, et ses balises de
+// référencement (description, canonical, hreflang, données structurées) dans ce gabarit : un navigateur les met en
+// place, mais un robot qui n'exécute pas le JavaScript (ChatGPT, Perplexity, Bing…) lit les variables telles quelles
+// et ne trouve aucune balise dans le <head>. Le scellage corrige les deux, sans rien changer à l'affichage :
+//   1. le bloc seo du gabarit monte dans le vrai <head> ;
+//   2. le gabarit est rangé dans une balise <script> (ignorée par les robots), puis remis en place par une ligne
+//      de JavaScript avant le démarrage de la page.
+// Il modifie les fichiers servis (pages françaises à la racine comprises) : il ne tourne donc que sur Vercel, où la
+// copie de travail est jetée après le déploiement, ou à la demande avec --seal sur une copie du dépôt.
+const UNSEAL = '<script>(function(){var s=document.getElementById("meg-tpl"),x=document.createElement("x-dc");x.innerHTML=s.textContent.replace(/<\\\\\\/script/g,"</scr"+"ipt").replace(/<\\\\!--/g,"<!"+"--");s.parentNode.replaceChild(x,s)})()</script>';
+export function seal(html) {
+  if (html.includes('id="meg-tpl"')) return html;
+  const a = html.indexOf('<x-dc>'), b = html.lastIndexOf('</x-dc>');
+  if (a < 0 || b < a) throw new Error('gabarit <x-dc> introuvable');
+  let before = html.slice(0, a), inner = html.slice(a + 6, b), after = html.slice(b + 7);
+  const sa = inner.indexOf('<!-- seo:start -->'), sb = inner.indexOf('<!-- seo:end -->');
+  if (sa >= 0 && sb > sa) {
+    const seo = inner.slice(sa, sb + 16);
+    const h = before.indexOf('</head>');
+    if (h < 0) throw new Error('</head> introuvable');
+    before = before.slice(0, h) + seo + '\n' + before.slice(h);
+    inner = inner.slice(0, sa) + inner.slice(sb + 16);
+  }
+  if (/<\\\/script|<\\!--/.test(inner)) throw new Error('le gabarit contient déjà une séquence échappée');
+  const safe = inner.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
+  return before + '<script type="text/x-dc-template" id="meg-tpl">' + safe + '</script>' + UNSEAL + after;
+}
+if (process.env.VERCEL || process.argv.includes('--seal')) {
+  let sealed = 0, failed = 0;
+  for (const dir of [ROOT, OUT, join(ROOT, 'es-pages')]) {
+    for (const f of readdirSync(dir).filter((n) => n.endsWith('.dc.html'))) {
+      try { const p = join(dir, f); writeFileSync(p, seal(readFileSync(p, 'utf8'))); sealed++; }
+      catch (e) { console.warn(`[scellage] ${f} : ${e.message} -> page laissée telle quelle`); failed++; }
+    }
+  }
+  console.log(`[scellage] ${sealed} page(s) scellée(s), ${failed} laissée(s) telle(s) quelle(s)`);
+}

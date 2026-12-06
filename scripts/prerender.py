@@ -53,8 +53,45 @@ EXTRACT = r"""() => {
     return block ? inner + '\n' : inner + ' ';
   }
   let out = ''; for (const c of document.body.childNodes) out += walk(c);
-  return out.replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{2,}/g, '\n').replace(/<p>\s*[\/·|]?\s*<\/p>\n?/g, '').trim();
+  return out.replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{2,}/g, '\n').replace(/<p>[\s\/·|]*<\/p>\n?/g, '').trim();
 }"""
+
+
+FICHES = {'Fiche-Produit': 'kaporal', 'Fiche-Redskins': 'redskins', 'Fiche-PoloTeam': 'polo-team', 'Fiche-Blaggio': 'maison-blaggio', 'Fiche-Ellesse': 'ellesse'}
+SPECIAL = {'Compte-Pro': {'fr': '/compte-pro', 'en': '/en/trade-account', 'es': '/es/cuenta-profesional'}}
+
+
+def slugify(t):
+    import unicodedata
+    t = unicodedata.normalize('NFKD', t).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+
+
+def relink(html, lang, es):
+    """Aucun lien en .dc.html dans le contenu pré-rendu : adresses propres, et fiches produit vers leur page statique.
+
+    Les liens des cartes produit pointent, dans la page animée, vers une fiche générique (Fiche-X.dc.html) remplie par
+    le JavaScript. Pour un robot c'est une seule et même adresse : on la remplace par la page du produit
+    (/marques/<marque>/<produit>), trouvée à partir du nom affiché. Sans page correspondante, le texte reste, sans lien.
+    Pas de pages produit en espagnol pour l'instant : en espagnol le nom reste en texte simple."""
+    def sub(m):
+        name, tail, text = m.group(1), m.group(2) or '', m.group(3)
+        if name in PAGES:
+            url = {'fr': PAGES[name][0], 'en': PAGES[name][1], 'es': es[name]['url_es']}[lang]
+            return f'<a href="{url}{tail if tail.startswith("#") else ""}">{text}</a>'
+        if name in SPECIAL:
+            return f'<a href="{SPECIAL[name][lang]}">{text}</a>'
+        brand = next((b for k, b in FICHES.items() if name == k or name.startswith(k + '-')), None)
+        if brand and lang in ('fr', 'en'):
+            folder = os.path.join(ROOT, 'produits', lang, brand)
+            slugs = sorted((f[:-5] for f in os.listdir(folder) if f.endswith('.html')), key=len, reverse=True)
+            t = slugify(re.sub(r'<[^>]+>', '', text))
+            t = t[len(brand) + 1:] if t.startswith(brand + '-') else t
+            hit = next((x for x in slugs if t == x or t.startswith(x + '-')), None)
+            if hit:
+                return f'<a href="{"/marques/" if lang == "fr" else "/en/brands/"}{brand}/{hit}">{text}</a>'
+        return text
+    return re.sub(r'<a href="(?:\./|/)?([A-Za-z-]+)\.dc\.html([?#][^"]*)?">(.*?)</a>', sub, html, flags=re.S)
 
 
 def main():
@@ -81,6 +118,9 @@ def main():
                     pg.goto(base + url, wait_until='networkidle'); pg.wait_for_timeout(1500)
                     html = pg.evaluate(EXTRACT)
                     ctx.close()
+                    html = relink(html, lang, es)
+                    if '.dc.html' in html:
+                        sys.exit(f'Pré-rendu refusé pour {url} : il reste un lien en .dc.html')
                     if errs or '{{' in html or '<h1>' not in html or len(html) < 800:
                         sys.exit(f'Pré-rendu refusé pour {url} : erreurs={errs[:1]} variables={"{{" in html} h1={"<h1>" in html} taille={len(html)}')
                     open(os.path.join(ROOT, f'seo/prerender/{page}.{lang}.html'), 'w', encoding='utf-8').write(html + '\n')
