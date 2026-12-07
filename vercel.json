@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/(compte-pro|Compte-Pro|favoris|Favoris|commande|Commande)(.*)",
+      "source": "/(compte-pro|Compte-Pro|favoris|Favoris|commande|Commande|valider-compte|Valider-Compte)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -925,6 +925,9 @@
       "destination": "/Collection.dc.html"
     },
     {
+      "source": "/valider-compte",
+      "destination": "/Valider-Compte.html"
+    },{
       "source": "/contact",
       "destination": "/Contact.dc.html"
     },
