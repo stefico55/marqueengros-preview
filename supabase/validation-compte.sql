@@ -1,0 +1,7 @@
+-- Validation d'un compte pro par lien unique (bouton de l'alerte) + mail de bienvenue.
+-- Appliqué en base le 07/12/2026 (migration « validation_compte_par_lien »). Ce fichier est la copie de référence.
+-- Table account_approvals : un jeton par demande, sans aucune policy (un client ne peut jamais lire son jeton).
+-- approval_info(t)            : résumé de la demande pour la page /valider-compte.
+-- approval_decide(t, 'approve') : valide le compte et appelle le scénario Make 9030356 (modèle Brevo 13), une seule fois.
+-- approval_decide(t, 'reject')  : le compte reste fermé, rien n'est envoyé au client.
+-- Le texte complet des fonctions est dans la migration Supabase du même nom.
