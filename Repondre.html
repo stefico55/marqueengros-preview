@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Répondre au client · marqueengros.com</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#ECEDEF;color:#0E1116;font:400 16px/1.55 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
+.top{background:#0E1116;padding:22px 20px;text-align:center}
+.top img{display:block;margin:0 auto;width:220px;max-width:70%;height:auto}
+.wrap{max-width:680px;margin:0 auto;padding:22px 14px 48px}
+.card{background:#fff;padding:30px 26px 28px}
+.kicker{font:600 11px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A919B;margin:0 0 10px}
+h1{font:800 27px/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 6px;word-break:break-word}
+.sub{color:#5B626C;margin:0;font-size:15px;word-break:break-word}
+.bar{width:44px;height:4px;background:#E1251B;margin:18px 0 20px}
+.orig{background:#F6F7F8;border-left:4px solid #0E1116;padding:14px 16px;font-size:14.5px;color:#2A2F36;white-space:pre-wrap;word-break:break-word;max-height:260px;overflow:auto}
+.orig b{display:block;font-weight:600;color:#0E1116;margin-bottom:4px;white-space:normal}
+.prev{margin:14px 0 0;padding:10px 14px;background:#FFF6E5;color:#7A4B00;font-size:14px}
+.head{margin:24px 0 0;border-top:1px solid #ECEDEF}
+.hrow{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #ECEDEF;align-items:center}
+.hrow span{flex:0 0 64px;color:#8A919B;font-size:13px}
+.hrow strong{font-weight:600;font-size:15px;word-break:break-all}
+label{display:block;font:600 12px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#5B626C;margin:22px 0 8px}
+input,textarea{width:100%;border:1px solid #C9CDD2;border-radius:0;padding:13px 14px;font:400 16px/1.5 Inter,-apple-system,Arial,sans-serif;color:#0E1116;background:#fff;-webkit-appearance:none}
+input:focus,textarea:focus{outline:none;border-color:#0E1116;box-shadow:0 0 0 1px #0E1116}
+textarea{min-height:280px;resize:vertical}
+.hint{font-size:13px;color:#8A919B;margin:6px 0 0}
+.sig{margin-top:22px;border:1px dashed #C9CDD2;padding:16px;font-family:Arial,Helvetica,sans-serif}
+.sig .lbl{font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A919B;margin:0 0 12px}
+.sig img.logo{display:block;width:200px;height:auto;margin-bottom:12px}
+.sig .nm{border-top:2px solid #E1251B;padding-top:12px;font-size:17px;line-height:24px;font-weight:bold;color:#111}
+.sig .svc{font-size:15px;line-height:22px;font-weight:bold;color:#444}
+.sig .co{font-size:14px;line-height:21px;color:#444;margin-top:2px}
+.sig .co b{color:#111}
+.sig .red{color:#E1251B;font-weight:bold}
+.sig img.ban{display:block;width:320px;max-width:100%;height:auto;margin-top:14px}
+.btn{display:block;width:100%;border:0;cursor:pointer;margin-top:24px;padding:19px 18px;background:#E1251B;color:#fff;font:700 14px/1.2 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-align:center;-webkit-appearance:none;border-radius:0}
+.btn:disabled{opacity:.55;cursor:default}
+.link{display:block;width:100%;margin-top:14px;padding:12px;background:none;border:0;cursor:pointer;color:#5B626C;font:500 14px/1.3 Inter,sans-serif;text-decoration:underline;text-align:center}
+.state{text-align:center;padding:8px 0 4px}
+.state .ico{width:56px;height:56px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font:800 28px/1 Inter,sans-serif;color:#fff}
+.ico.g{background:#1E8E3E}.ico.w{background:#8A919B}
+.state h1{margin-bottom:10px}
+.state p{margin:0 0 6px;color:#2A2F36}
+.err{color:#A3140D;font-size:14px;margin:14px 0 0;text-align:center}
+.foot{text-align:center;color:#8A919B;font-size:12px;margin-top:18px}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="top"><img src="/assets/email/logo-meg-blanc.png" alt="MARQUE EN GROS" width="220"></div>
+<div class="wrap">
+  <div class="card">
+
+    <div id="s-load" class="state"><p>Chargement du message…</p></div>
+
+    <div id="s-bad" class="state" hidden>
+      <div class="ico w">!</div>
+      <h1>Lien non reconnu</h1>
+      <p>Ce lien de réponse est incomplet ou n'existe plus.</p>
+      <p>Ouvrez-le depuis le bouton « Répondre » de l'e-mail d'alerte.</p>
+    </div>
+
+    <div id="s-form" hidden>
+      <p class="kicker">Répondre au client</p>
+      <h1 id="f-who"></h1>
+      <p class="sub" id="f-sub"></p>
+      <div class="bar"></div>
+      <div class="orig" id="f-orig"></div>
+      <p class="prev" id="f-prev" hidden></p>
+
+      <div class="head">
+        <div class="hrow"><span>De</span><strong>info@marqueengros.com</strong></div>
+        <div class="hrow"><span>À</span><strong id="f-to"></strong></div>
+      </div>
+
+      <label for="i-subject">Objet</label>
+      <input id="i-subject" type="text" maxlength="200" autocomplete="off">
+
+      <label for="i-body">Message</label>
+      <textarea id="i-body" maxlength="8000"></textarea>
+      <p class="hint" id="f-langhint"></p>
+
+      <label for="i-signer">Votre prénom (signature)</label>
+      <input id="i-signer" type="text" maxlength="60" placeholder="Rudy" autocomplete="given-name">
+
+      <div class="sig" aria-label="Aperçu de la signature">
+        <p class="lbl">Signature ajoutée automatiquement</p>
+        <img class="logo" src="/assets/email/logo-meg-noir.png" alt="MARQUE EN GROS" width="200">
+        <div class="nm" id="p-name">Service commercial</div>
+        <div class="svc" id="p-svc" hidden>Service commercial</div>
+        <div class="co"><b>Showroom Paris</b><br>13 rue Spontini, 75116 Paris, France<br><b>Showroom Lyon</b><br>250 rue Francis de Pressensé<br>69100 Villeurbanne, France<br><b>+33 7 68 58 21 14</b><br>info@marqueengros.com<br><span class="red">marqueengros.com</span></div>
+        <img class="ban" src="/assets/email/banniere-signature-marqueengros-v2.png" alt="" width="320">
+      </div>
+
+      <button class="btn" id="b-send" type="button">Envoyer depuis info@</button>
+      <p class="err" id="f-err" hidden></p>
+    </div>
+
+    <div id="s-done" class="state" hidden>
+      <div class="ico g">✓</div>
+      <h1>Message envoyé</h1>
+      <p id="d-to"></p>
+      <p>Expéditeur : info@marqueengros.com. Une copie arrive dans la boîte info@.</p>
+      <button class="link" id="b-again" type="button">Écrire un autre message à ce client</button>
+    </div>
+
+  </div>
+  <p class="foot">Page interne marqueengros.com · réservée à l'équipe</p>
+</div>
+
+<script>
+(function () {
+  var URL = 'https://erbaynbwpbjptvlnyrgu.supabase.co';
+  var KEY = 'sb_publishable_qVFQnG6i1Kc-3XDyG7Sd1g_nRvM0pRA';
+  var LANGS = { fr: 'français', en: 'anglais', es: 'espagnol' };
+  var TXT = {
+    fr: { hi: 'Bonjour', bye: 'Bien cordialement,', subjPro: 'Votre compte pro marqueengros.com', subj: 'Votre demande sur marqueengros.com' },
+    en: { hi: 'Hello', bye: 'Kind regards,', subjPro: 'Your marqueengros.com trade account', subj: 'Your request on marqueengros.com' },
+    es: { hi: 'Hola', bye: 'Un cordial saludo,', subjPro: 'Su cuenta profesional marqueengros.com', subj: 'Su solicitud en marqueengros.com' }
+  };
+  var t = (new URLSearchParams(location.search).get('t') || '').trim();
+  var info = null;
+
+  function $(id) { return document.getElementById(id); }
+  function show(id) { ['s-load', 's-bad', 's-form', 's-done'].forEach(function (s) { $(s).hidden = s !== id; }); }
+  function rpc(fn, body) {
+    return fetch(URL + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { apikey: KEY, Authorization: 'Bearer ' + KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+  }
+  function day(s) {
+    try { return new Date(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; }
+  }
+  function hour(s) {
+    try { return new Date(s).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
+  }
+  function err(m) { var e = $('f-err'); e.textContent = m; e.hidden = !m; }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
+  function firstName(n) {
+    n = String(n || '').trim();
+    if (!n || n.indexOf('@') > -1) return '';
+    var p = n.split(/\s+/)[0];
+    return p.length > 1 ? p.charAt(0).toUpperCase() + p.slice(1).toLowerCase() : '';
+  }
+  function draft() {
+    var L = TXT[info.lang], fn = firstName(info.name);
+    return L.hi + (fn ? ' ' + fn : '') + ',\n\n\n\n' + L.bye;
+  }
+  function sigPreview() {
+    var s = $('i-signer').value.trim();
+    $('p-name').textContent = s || 'Service commercial';
+    $('p-svc').hidden = !s;
+  }
+  function form() {
+    var pro = info.page === 'Compte pro';
+    $('f-who').textContent = info.company || info.name || info.email;
+    $('f-sub').textContent = (info.company && info.name ? info.name + ' · ' : '') + (info.country ? info.country + ' · ' : '') + 'langue : ' + LANGS[info.lang];
+    if (pro) {
+      $('f-orig').innerHTML = '';
+      var b = document.createElement('b'); b.textContent = 'Demande d\'ouverture de compte pro';
+      $('f-orig').appendChild(b);
+      $('f-orig').appendChild(document.createTextNode('Reçue le ' + day(info.created_at) + '. Le texte de la demande n\'est pas recopié dans votre réponse.'));
+    } else {
+      $('f-orig').innerHTML = '';
+      var h = document.createElement('b'); h.textContent = (info.subject || 'Message') + ' · ' + day(info.created_at);
+      $('f-orig').appendChild(h);
+      $('f-orig').appendChild(document.createTextNode(info.message || ''));
+    }
+    var r = info.replies || [];
+    if (r.length) {
+      var last = r[r.length - 1];
+      $('f-prev').textContent = (r.length === 1 ? 'Déjà répondu' : 'Déjà ' + r.length + ' réponses envoyées, la dernière') + ' le ' + hour(last.at) + (last.signer ? ' par ' + last.signer : '') + '.';
+      $('f-prev').hidden = false;
+    } else { $('f-prev').hidden = true; }
+    $('f-to').textContent = (info.name ? info.name + ' <' + info.email + '>' : info.email);
+    $('i-subject').value = pro ? TXT[info.lang].subjPro : (info.subject && !/^re\s*:/i.test(info.subject) ? 'Re: ' + info.subject : (info.subject || TXT[info.lang].subj));
+    $('i-body').value = draft();
+    $('f-langhint').textContent = 'Le client utilisait le site en ' + LANGS[info.lang] + '. La formule d\'appel et la formule de politesse sont préremplies dans cette langue.';
+    $('i-signer').value = store('meg-signer');
+    sigPreview(); err('');
+    show('s-form');
+  }
+
+  $('i-signer').addEventListener('input', sigPreview);
+  /* premier appui dans le message : curseur placé sur la ligne vide entre la formule d'appel et la formule de politesse */
+  $('i-body').addEventListener('focus', function () {
+    var el = this, v = el.value, i = v.indexOf(',\n\n');
+    if (v !== draft() || i < 0 || !el.setSelectionRange) return;
+    setTimeout(function () { if (el.value === v) el.setSelectionRange(i + 3, i + 3); }, 0);
+  });
+  $('b-send').addEventListener('click', function () {
+    var subject = $('i-subject').value.trim(), body = $('i-body').value.trim(), signer = $('i-signer').value.trim();
+    var bare = body.replace(TXT[info.lang].hi, '').replace(TXT[info.lang].bye, '').replace(firstName(info.name), '').replace(/[\s,]/g, '');
+    if (subject.length < 2) { err('Ajoutez un objet.'); return; }
+    if (bare.length < 3) { err('Écrivez votre message avant d\'envoyer.'); return; }
+    if (signer) store('meg-signer', signer);
+    $('b-send').disabled = true; err('');
+    rpc('reply_send', { t: t, p_subject: subject, p_body: body, p_signer: signer }).then(function (r) {
+      $('b-send').disabled = false;
+      if (!r || !r.ok) { err('Envoi impossible' + (r && r.error ? ' : ' + r.error : '') + '.'); return; }
+      $('d-to').textContent = 'Votre réponse part à ' + info.email + '.';
+      info.replies = (info.replies || []).concat([{ at: new Date().toISOString(), signer: signer }]);
+      show('s-done');
+    }).catch(function () { $('b-send').disabled = false; err('Connexion impossible. Vérifiez votre réseau et réessayez.'); });
+  });
+  $('b-again').addEventListener('click', form);
+
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t)) { show('s-bad'); return; }
+  rpc('reply_info', { t: t }).then(function (r) {
+    if (!r) { show('s-bad'); return; }
+    info = r;
+    if (!TXT[info.lang]) info.lang = 'fr';
+    form();
+  }).catch(function () { show('s-bad'); });
+})();
+</script>
+</body>
+</html>
