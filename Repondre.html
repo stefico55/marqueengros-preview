@@ -37,7 +37,6 @@ textarea{min-height:280px;resize:vertical}
 .sig .lbl{font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A919B;margin:0 0 12px}
 .sig img.logo{display:block;width:200px;height:auto;margin-bottom:12px}
 .sig .nm{border-top:2px solid #E1251B;padding-top:12px;font-size:17px;line-height:24px;font-weight:bold;color:#111}
-.sig .svc{font-size:15px;line-height:22px;font-weight:bold;color:#444}
 .sig .co{font-size:14px;line-height:21px;color:#444;margin-top:2px}
 .sig .co b{color:#111}
 .sig .red{color:#E1251B;font-weight:bold}
@@ -89,14 +88,10 @@ textarea{min-height:280px;resize:vertical}
       <textarea id="i-body" maxlength="8000"></textarea>
       <p class="hint" id="f-langhint"></p>
 
-      <label for="i-signer">Votre prénom (signature)</label>
-      <input id="i-signer" type="text" maxlength="60" placeholder="Rudy" autocomplete="given-name">
-
       <div class="sig" aria-label="Aperçu de la signature">
-        <p class="lbl">Signature ajoutée automatiquement</p>
+        <p class="lbl">Signature ajoutée automatiquement (signez votre prénom sous la formule de politesse)</p>
         <img class="logo" src="/assets/email/logo-meg-noir.png" alt="MARQUE EN GROS" width="200">
-        <div class="nm" id="p-name">Service commercial</div>
-        <div class="svc" id="p-svc" hidden>Service commercial</div>
+        <div class="nm">Service commercial</div>
         <div class="co"><b>Showroom Paris</b><br>13 rue Spontini, 75116 Paris, France<br><b>Showroom Lyon</b><br>250 rue Francis de Pressensé<br>69100 Villeurbanne, France<br><b>+33 7 68 58 21 14</b><br>info@marqueengros.com<br><span class="red">marqueengros.com</span></div>
         <img class="ban" src="/assets/email/banniere-signature-marqueengros-v2.png" alt="" width="320">
       </div>
@@ -146,7 +141,6 @@ textarea{min-height:280px;resize:vertical}
     try { return new Date(s).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; }
   }
   function err(m) { var e = $('f-err'); e.textContent = m; e.hidden = !m; }
-  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
   function firstName(n) {
     n = String(n || '').trim();
     if (!n || n.indexOf('@') > -1) return '';
@@ -155,12 +149,7 @@ textarea{min-height:280px;resize:vertical}
   }
   function draft() {
     var L = TXT[info.lang], fn = firstName(info.name);
-    return L.hi + (fn ? ' ' + fn : '') + ',\n\n\n\n' + L.bye;
-  }
-  function sigPreview() {
-    var s = $('i-signer').value.trim();
-    $('p-name').textContent = s || 'Service commercial';
-    $('p-svc').hidden = !s;
+    return L.hi + (fn ? ' ' + fn : '') + ',\n\n\n\n' + L.bye + '\n';
   }
   function form() {
     var pro = info.page === 'Compte pro';
@@ -187,12 +176,10 @@ textarea{min-height:280px;resize:vertical}
     $('i-subject').value = pro ? TXT[info.lang].subjPro : (info.subject && !/^re\s*:/i.test(info.subject) ? 'Re: ' + info.subject : (info.subject || TXT[info.lang].subj));
     $('i-body').value = draft();
     $('f-langhint').textContent = 'Le client utilisait le site en ' + LANGS[info.lang] + '. La formule d\'appel et la formule de politesse sont préremplies dans cette langue.';
-    $('i-signer').value = store('meg-signer');
-    sigPreview(); err('');
+    err('');
     show('s-form');
   }
 
-  $('i-signer').addEventListener('input', sigPreview);
   /* premier appui dans le message : curseur placé sur la ligne vide entre la formule d'appel et la formule de politesse */
   $('i-body').addEventListener('focus', function () {
     var el = this, v = el.value, i = v.indexOf(',\n\n');
@@ -200,17 +187,16 @@ textarea{min-height:280px;resize:vertical}
     setTimeout(function () { if (el.value === v) el.setSelectionRange(i + 3, i + 3); }, 0);
   });
   $('b-send').addEventListener('click', function () {
-    var subject = $('i-subject').value.trim(), body = $('i-body').value.trim(), signer = $('i-signer').value.trim();
+    var subject = $('i-subject').value.trim(), body = $('i-body').value.trim();
     var bare = body.replace(TXT[info.lang].hi, '').replace(TXT[info.lang].bye, '').replace(firstName(info.name), '').replace(/[\s,]/g, '');
     if (subject.length < 2) { err('Ajoutez un objet.'); return; }
     if (bare.length < 3) { err('Écrivez votre message avant d\'envoyer.'); return; }
-    if (signer) store('meg-signer', signer);
     $('b-send').disabled = true; err('');
-    rpc('reply_send', { t: t, p_subject: subject, p_body: body, p_signer: signer }).then(function (r) {
+    rpc('reply_send', { t: t, p_subject: subject, p_body: body, p_signer: '' }).then(function (r) {
       $('b-send').disabled = false;
       if (!r || !r.ok) { err('Envoi impossible' + (r && r.error ? ' : ' + r.error : '') + '.'); return; }
       $('d-to').textContent = 'Votre réponse part à ' + info.email + '.';
-      info.replies = (info.replies || []).concat([{ at: new Date().toISOString(), signer: signer }]);
+      info.replies = (info.replies || []).concat([{ at: new Date().toISOString() }]);
       show('s-done');
     }).catch(function () { $('b-send').disabled = false; err('Connexion impossible. Vérifiez votre réseau et réessayez.'); });
   });

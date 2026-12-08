@@ -56,7 +56,7 @@ begin
 
   v_subject := left(btrim(coalesce(p_subject, '')), 200);
   v_body := left(btrim(coalesce(p_body, '')), 8000);
-  v_signer := left(btrim(regexp_replace(coalesce(p_signer, ''), '[\r\n]+', ' ', 'g')), 60);
+  v_signer := '';  -- signature fixe « Service commercial » : le commercial signe lui-même dans le texte (p_signer ignoré)
   if length(v_subject) < 2 then return jsonb_build_object('ok', false, 'error', 'objet vide'); end if;
   if length(v_body) < 5 then return jsonb_build_object('ok', false, 'error', 'message vide'); end if;
 
