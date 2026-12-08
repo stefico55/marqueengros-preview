@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/(compte-pro|Compte-Pro|favoris|Favoris|commande|Commande|valider-compte|Valider-Compte)(.*)",
+      "source": "/(compte-pro|Compte-Pro|favoris|Favoris|commande|Commande|valider-compte|Valider-Compte|repondre|Repondre)(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
@@ -927,6 +927,10 @@
     {
       "source": "/valider-compte",
       "destination": "/Valider-Compte.html"
+    },
+    {
+      "source": "/repondre",
+      "destination": "/Repondre.html"
     },{
       "source": "/contact",
       "destination": "/Contact.dc.html"
