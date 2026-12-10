@@ -72,10 +72,10 @@
       if (loading) return loading;
       loading = token().then(function (t) {
         if (!t) { prices = null; return; }
-        return call('/rest/v1/prices?select=model,wholesale,retail', { headers: head(t) }).then(function (r) {
+        return call('/rest/v1/prices?select=model,wholesale,retail,list_wholesale', { headers: head(t) }).then(function (r) {
           if (r.status === 401) { write(null); prices = null; return; }
           var m = {};
-          (Array.isArray(r.body) ? r.body : []).forEach(function (p) { m[String(p.model).toUpperCase()] = [Number(p.wholesale), Number(p.retail)]; });
+          (Array.isArray(r.body) ? r.body : []).forEach(function (p) { m[String(p.model).toUpperCase()] = [Number(p.wholesale), p.retail == null ? null : Number(p.retail), p.list_wholesale == null ? null : Number(p.list_wholesale)]; });
           prices = m;
         });
       }).catch(function () { prices = null; }).then(function () { loading = null; });

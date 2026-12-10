@@ -20,6 +20,7 @@
     "100% cotton": "100 % algodón",
     "100% polyamide": "100 % poliamida",
     "100% polyester": "100 % poliéster",
+    "60% cotton 40% polyester": "60 % algodón 40 % poliéster",
     "12 pieces per colour": "12 piezas por color",
     "14 digits": "14 dígitos",
     "250 or more": "250 o más",
