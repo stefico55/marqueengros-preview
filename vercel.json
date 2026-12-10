@@ -41,6 +41,14 @@
   ],
   "rewrites": [
     {
+      "source": "/(feed|wp-json|wp-admin|wp-includes|xmlrpc\\.php)(/.*)?",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/_blob/?",
+      "destination": "/api/gone"
+    },
+    {
       "source": "/_blob/03d746aa8bb61df05dd3d925f03b70c4",
       "destination": "/assets/03d746aa8bb61df05dd3d925f03b70c4.webp"
     },
@@ -931,7 +939,8 @@
     {
       "source": "/repondre",
       "destination": "/Repondre.html"
-    },{
+    },
+    {
       "source": "/contact",
       "destination": "/Contact.dc.html"
     },
@@ -1312,7 +1321,52 @@
       "permanent": true
     },
     {
-      "source": "/((?!(?:en|es)/?$).+)/",
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/shop(/.*)?",
+      "destination": "/collections",
+      "permanent": true
+    },
+    {
+      "source": "/(.*(?:tee-shirt|t-shirt).*-\\d+\\.html)",
+      "destination": "/vetements/t-shirts",
+      "permanent": true
+    },
+    {
+      "source": "/(.*(?:jean).*-\\d+\\.html)",
+      "destination": "/vetements/jeans",
+      "permanent": true
+    },
+    {
+      "source": "/(.*(?:polo).*-\\d+\\.html)",
+      "destination": "/vetements/polos",
+      "permanent": true
+    },
+    {
+      "source": "/(.*(?:sweat|hoodie).*-\\d+\\.html)",
+      "destination": "/vetements/sweats",
+      "permanent": true
+    },
+    {
+      "source": "/(.*(?:doudoune|blouson|parka|veste).*-\\d+\\.html)",
+      "destination": "/vetements/blousons",
+      "permanent": true
+    },
+    {
+      "source": "/([^/]+-\\d+\\.html)",
+      "destination": "/collections",
+      "permanent": true
+    },
+    {
+      "source": "/((?!(?:en|es)/?$)(?!(?:feed|wp-json|wp-admin|wp-includes|_blob)(?:/|$)).+)/",
       "destination": "/$1",
       "permanent": true
     }
