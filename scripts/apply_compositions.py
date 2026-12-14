@@ -7,7 +7,7 @@ FR = {k: v[0] for k, v in M.items()}
 EN = {v[0]: v[1] for v in M.values()}
 ES = {v[1]: v[2] for v in M.values()}
 
-ROW = re.compile(r'(\s*)(<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ECEDEF; font-size: 14px"><dt style="color: #6B727C">\{\{tx\.k18\}\}</dt><dd style="margin: 0; font-weight: 600">\{\{comp\}\}</dd></div>)')
+ROW = re.compile(r'(\s*)(<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ECEDEF; font-size: 14px"><dt style="color: #6B727C">\{\{tx\.k18\}\}</dt><dd style="margin: 0; font-weight: 600[^"]*">\{\{comp\}\}</dd></div>)')
 
 for f, keys in [('Fiche-Blaggio.dc.html', None), ('Fiche-PoloTeam.dc.html', None)]:
     s = open(f).read()
