@@ -1,0 +1,437 @@
+{
+ "marpo-a": [
+  "70% coton, 30% polyester",
+  "70% cotton, 30% polyester",
+  "70 % algodón, 30 % poliéster"
+ ],
+ "marpo-b": [
+  "70% coton, 30% polyester",
+  "70% cotton, 30% polyester",
+  "70 % algodón, 30 % poliéster"
+ ],
+ "meltipro-a": [
+  "70% coton, 30% polyester",
+  "70% cotton, 30% polyester",
+  "70 % algodón, 30 % poliéster"
+ ],
+ "meltipro-b": [
+  "70% coton, 30% polyester",
+  "70% cotton, 30% polyester",
+  "70 % algodón, 30 % poliéster"
+ ],
+ "meldro-a": [
+  "70% coton, 30% polyester",
+  "70% cotton, 30% polyester",
+  "70 % algodón, 30 % poliéster"
+ ],
+ "meldro-b": [
+  "70% coton, 30% polyester",
+  "70% cotton, 30% polyester",
+  "70 % algodón, 30 % poliéster"
+ ],
+ "mepro-a": [
+  "95% coton, 5% élasthanne",
+  "95% cotton, 5% elastane",
+  "95 % algodón, 5 % elastano"
+ ],
+ "mepro-b": [
+  "95% coton, 5% élasthanne",
+  "95% cotton, 5% elastane",
+  "95 % algodón, 5 % elastano"
+ ],
+ "mikro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "maro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "melro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "milpro": [
+  "70% coton, 30% polyester",
+  "70% cotton, 30% polyester",
+  "70 % algodón, 30 % poliéster"
+ ],
+ "malitro": [
+  "95% coton, 5% polyester",
+  "95% cotton, 5% polyester",
+  "95 % algodón, 5 % poliéster"
+ ],
+ "mijiro": [
+  "95% coton, 5% polyester",
+  "95% cotton, 5% polyester",
+  "95 % algodón, 5 % poliéster"
+ ],
+ "moro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "matro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "mutro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "mulro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "mebro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "mujo": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "moldro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "mertro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "pakro": [
+  "70% coton, 30% polyester ou 100% coton selon coloris",
+  "70% cotton, 30% polyester or 100% cotton depending on colour",
+  "70 % algodón, 30 % poliéster o 100 % algodón según el color"
+ ],
+ "pylro": [
+  "65% polyester, 35% coton ou 100% coton selon coloris",
+  "65% polyester, 35% cotton or 100% cotton depending on colour",
+  "65 % poliéster, 35 % algodón o 100 % algodón según el color"
+ ],
+ "pouro": [
+  "95% coton, 5% élasthanne",
+  "95% cotton, 5% elastane",
+  "95 % algodón, 5 % elastano"
+ ],
+ "pietro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "prero": [
+  "60% coton, 40% polyester",
+  "60% cotton, 40% polyester",
+  "60 % algodón, 40 % poliéster"
+ ],
+ "pelro": [
+  "95% coton, 5% élasthanne",
+  "95% cotton, 5% elastane",
+  "95 % algodón, 5 % elastano"
+ ],
+ "paro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "poliro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "pamero": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "paltero": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "piniro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "velkiro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "viliro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "velkino": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "volro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "vokro": [
+  "63% coton, 36% polyester, 1% élasthanne",
+  "63% cotton, 36% polyester, 1% elastane",
+  "63 % algodón, 36 % poliéster, 1 % elastano"
+ ],
+ "vikro": [
+  "63% coton, 36% polyester, 1% élasthanne",
+  "63% cotton, 36% polyester, 1% elastane",
+  "63 % algodón, 36 % poliéster, 1 % elastano"
+ ],
+ "vokiro": [
+  "63% coton, 36% polyester",
+  "63% cotton, 36% polyester",
+  "63 % algodón, 36 % poliéster"
+ ],
+ "vuliro": [
+  "63% coton, 36% polyester, 1% élasthanne",
+  "63% cotton, 36% polyester, 1% elastane",
+  "63 % algodón, 36 % poliéster, 1 % elastano"
+ ],
+ "valbo": [
+  "98% coton, 2% élasthanne",
+  "98% cotton, 2% elastane",
+  "98 % algodón, 2 % elastano"
+ ],
+ "valiro": [
+  "98% coton, 2% élasthanne",
+  "98% cotton, 2% elastane",
+  "98 % algodón, 2 % elastano"
+ ],
+ "varen": [
+  "98% coton, 2% élasthanne",
+  "98% cotton, 2% elastane",
+  "98 % algodón, 2 % elastano"
+ ],
+ "vero": [
+  "98% coton, 2% élasthanne",
+  "98% cotton, 2% elastane",
+  "98 % algodón, 2 % elastano"
+ ],
+ "volino": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "vinero": [
+  "98% coton, 2% élasthanne",
+  "98% cotton, 2% elastane",
+  "98 % algodón, 2 % elastano"
+ ],
+ "valitero": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "telkro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "tiniro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "tolbro": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "tero": [
+  "80,3% coton, 18,7% polyester, 1% élasthanne",
+  "80.3% cotton, 18.7% polyester, 1% elastane",
+  "80,3 % algodón, 18,7 % poliéster, 1 % elastano"
+ ],
+ "tiro": [
+  "80,3% coton, 18,7% polyester, 1% élasthanne",
+  "80.3% cotton, 18.7% polyester, 1% elastane",
+  "80,3 % algodón, 18,7 % poliéster, 1 % elastano"
+ ],
+ "toro": [
+  "80,3% coton, 18,7% polyester, 1% élasthanne",
+  "80.3% cotton, 18.7% polyester, 1% elastane",
+  "80,3 % algodón, 18,7 % poliéster, 1 % elastano"
+ ],
+ "toliro": [
+  "80,3% coton, 18,7% polyester, 1% élasthanne",
+  "80.3% cotton, 18.7% polyester, 1% elastane",
+  "80,3 % algodón, 18,7 % poliéster, 1 % elastano"
+ ],
+ "talbo": [
+  "98% coton, 2% élasthanne",
+  "98% cotton, 2% elastane",
+  "98 % algodón, 2 % elastano"
+ ],
+ "jonero": [
+  "100% polyester",
+  "100% polyester",
+  "100 % poliéster"
+ ],
+ "jycro": [
+  "97% polyester, 3% élasthanne",
+  "97% polyester, 3% elastane",
+  "97 % poliéster, 3 % elastano"
+ ],
+ "jolkro": [
+  "100% polyester",
+  "100% polyester",
+  "100 % poliéster"
+ ],
+ "jevero": [
+  "99% polyester, 1% élasthanne",
+  "99% polyester, 1% elastane",
+  "99 % poliéster, 1 % elastano"
+ ],
+ "malo-a": [
+  "60% coton, 40% polyester",
+  "60% cotton, 40% polyester",
+  "60 % algodón, 40 % poliéster"
+ ],
+ "malo-b": [
+  "60% coton, 40% polyester",
+  "60% cotton, 40% polyester",
+  "60 % algodón, 40 % poliéster"
+ ],
+ "pedro-a": [
+  "60% coton, 40% polyester",
+  "60% cotton, 40% polyester",
+  "60 % algodón, 40 % poliéster"
+ ],
+ "pedro-b": [
+  "60% coton, 40% polyester",
+  "60% cotton, 40% polyester",
+  "60 % algodón, 40 % poliéster"
+ ],
+ "jelno": [
+  "60% coton, 40% polyester",
+  "60% cotton, 40% polyester",
+  "60 % algodón, 40 % poliéster"
+ ],
+ "janero": [
+  "60% coton, 40% polyester",
+  "60% cotton, 40% polyester",
+  "60 % algodón, 40 % poliéster"
+ ],
+ "pezor-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "pylor-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "ponor-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "pletor-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "piljor-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "tebor-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "tynor-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "tegor-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "tylenor-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "takyor-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "tilnor-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "tolpor-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "tilor-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "tyldor-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "talkor-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "taror-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "celyan-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "corto-pt": [
+  "100% coton",
+  "100% cotton",
+  "100 % algodón"
+ ],
+ "jolkor-pt": [
+  "100% polyester",
+  "100% polyester",
+  "100 % poliéster"
+ ],
+ "teklor-pt": [
+  "100% polyester",
+  "100% polyester",
+  "100 % poliéster"
+ ],
+ "jutor-pt": [
+  "100% polyester",
+  "100% polyester",
+  "100 % poliéster"
+ ]
+}
