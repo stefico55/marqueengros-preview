@@ -622,7 +622,7 @@ body:has(.m-selwrap) .m-buy,body:has(.m-selwrap) .m-tabs{display:none!important}
         <dl style="margin: 0; border-top: 1px solid #ECEDEF">
           <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ECEDEF; font-size: 14px"><dt style="color: #6B727C">{{tx.k18}}</dt><dd style="margin: 0; font-weight: 600">{{comp}}</dd></div>
           <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ECEDEF; font-size: 14px"><dt style="color: #6B727C">{{tx.k19}}</dt><dd style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500">{{code}}</dd></div>
-          <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ECEDEF; font-size: 14px"><dt style="color: #6B727C">{{tx.kean}}</dt><dd style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500">{{ean}}</dd></div>
+          <sc-if value="{{hasEan}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ECEDEF; font-size: 14px"><dt style="color: #6B727C">{{tx.kean}}</dt><dd style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500">{{ean}}</dd></div></sc-if>
         </dl>
         <sc-if value="{{hasDesc}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; line-height: 1.65; color: #545B66">{{desc}}</p></sc-if>
       </div>
@@ -924,7 +924,7 @@ class Component extends DCLogic {
       packKind: /(1 coloris|par coloris)/.test(c.box || '') ? (en ? 'Single-colour pack · one colour per pack' : 'Pack à la couleur · un seul coloris par pack') : (en ? 'Assorted-colour pack · colours mixed in the pack' : 'Pack assorti en couleurs · coloris mélangés dans le pack'),
       packKindStyle: "display: inline-block; align-self: flex-start; width: fit-content; padding: 5px 10px; border-radius: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; background: " + (/(1 coloris|par coloris)/.test(c.box || '') ? '#0E1116' : '#B4531C'),
       packTitle: (en ? 'Pack of ' + c.pcs + ' pieces' : 'Pack de ' + c.pcs + ' pièces'), boxText: c.box + (c.refk && c.ppc ? ' · ' + (en ? 'split: ' : 'répartition : ') + m.cols.filter((x) => x.refk === c.refk).map((x) => x.n + ' ' + x.ppc).join(' · ') : '') + (en ? ' · sizes S to XXL' : ' · tailles S à XXL'),
-      colName: cv.n, code: lines.length ? lines.map((l) => l.code).join(' / ') : c.code, ean: T('À renseigner'),
+      colName: cv.n, code: lines.length ? lines.map((l) => l.code).join(' / ') : c.code, ean: '', hasEan: false,
       swatches, side, sizes, others,
       hoverMove: (e) => { try { if (!window.matchMedia('(hover: hover)').matches) return; const el = e.currentTarget, r = el.getBoundingClientRect(), im = el.querySelector('.fp-main'); im.style.transition = 'transform 0.12s ease-out'; im.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%'; im.style.transform = 'scale(2.4)'; } catch (x) {} },
       hoverOut: (e) => { try { const im = e.currentTarget.querySelector('.fp-main'); im.style.transform = 'none'; } catch (x) {} },

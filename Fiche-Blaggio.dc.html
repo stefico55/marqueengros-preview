@@ -601,7 +601,7 @@ body:has(.m-selwrap) .m-buy,body:has(.m-selwrap) .m-tabs{display:none!important}
         <dl style="margin: 0; border-top: 1px solid #ECEDEF">
           <sc-if value="{{hasComp}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ECEDEF; font-size: 14px"><dt style="color: #6B727C">{{tx.k18}}</dt><dd style="margin: 0; font-weight: 600; text-align: right">{{comp}}</dd></div></sc-if>
           <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ECEDEF; font-size: 14px"><dt style="color: #6B727C">{{tx.k19}}</dt><dd style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500">{{code}}</dd></div>
-          <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ECEDEF; font-size: 14px"><dt style="color: #6B727C">{{tx.kean}}</dt><dd style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500">{{ean}}</dd></div>
+          <sc-if value="{{hasEan}}" hint-placeholder-val="{{ false }}"><div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ECEDEF; font-size: 14px"><dt style="color: #6B727C">{{tx.kean}}</dt><dd style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500">{{ean}}</dd></div></sc-if>
         </dl>
         <sc-if value="{{hasDesc}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; line-height: 1.65; color: #545B66">{{desc}}</p></sc-if>
       </div>
@@ -885,7 +885,7 @@ class Component extends DCLogic {
       packBoxStyle: c.pk !== undefined ? 'display: flex; flex-direction: column; gap: 4px; padding-top: 10px; border-top: 1px solid #ECEDEF' : 'display: none',
       packHead: en ? 'Pack contents · ' + packCols.length + ' assorted colours' : 'Composition du pack · ' + packCols.length + ' coloris assortis',
       packRows: packCols.map((x) => ({ sw: 'width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; border: 1px solid rgba(14,17,22,0.25); background: ' + x.hex, name: x.n, pcs: x.ppc + ' pcs', sizes: !x.sz ? (en ? 'Size split to be confirmed' : 'Répartition des tailles à confirmer') : ['S', 'M', 'L', 'XL', 'XXL'].map((z, n) => z + ' ' + x.sz[n]).join('  ·  ') })),
-      colName: cv.n, code: c.code, ean: T('À renseigner'),
+      colName: cv.n, code: c.code, ean: '', hasEan: false,
       swatches, side, sizes, others,
       hoverMove: (e) => { try { if (!window.matchMedia('(hover: hover)').matches) return; const el = e.currentTarget, r = el.getBoundingClientRect(), im = el.querySelector('.fp-main'); im.style.transition = 'transform 0.12s ease-out'; im.style.transformOrigin = ((e.clientX - r.left) / r.width * 100) + '% ' + ((e.clientY - r.top) / r.height * 100) + '%'; im.style.transform = 'scale(2.4)'; } catch (x) {} },
       hoverOut: (e) => { try { const im = e.currentTarget.querySelector('.fp-main'); im.style.transform = 'none'; } catch (x) {} },
