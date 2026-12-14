@@ -591,7 +591,7 @@ body:has(.m-selwrap) .m-buy,body:has(.m-selwrap) .m-tabs{display:none!important}
           <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ECEDEF; font-size: 14px"><dt style="color: #6B727C">{{tx.k19}}</dt><dd style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500">{{code}}</dd></div>
           <div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ECEDEF; font-size: 14px"><dt style="color: #6B727C">{{tx.kean}}</dt><dd style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 500">{{ean}}</dd></div>
         </dl>
-        <p style="margin: 0; font-size: 14px; line-height: 1.65; color: #545B66">{{desc}}</p>
+        <sc-if value="{{hasDesc}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-size: 14px; line-height: 1.65; color: #545B66">{{desc}}</p></sc-if>
       </div>
     </div>
   </section>
@@ -853,7 +853,7 @@ class Component extends DCLogic {
       famGo: () => { try { localStorage.setItem('meg-go-type', JSON.stringify({ t: m.type, s: m.season || '', ts: Date.now() })); } catch (e) {} },
       avail: m.season === 'ete' ? T('Collection Été 27') : '', availStyle: m.season === 'ete' ? "font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.04em; font-weight: 600; color: #B45309" : 'display: none',
       vnote: (m.pk && c.k !== m.pk && cv.k !== m.pk) ? (en ? 'Photo: ' + m.cols.find((z) => z.k === m.pk).n + ' colourway' : 'Visuel : coloris ' + m.cols.find((z) => z.k === m.pk).n) : '',
-      name: m.name, fam: T(({'Polo':'Polos','T-shirt':'T-shirts','Jean':'Jeans','Pantalon':'Pantalons','Bermuda':'Bermudas','Ensemble':'Ensembles','Pull':'Pulls','Gilet':'Gilets','Veste':'Vestes','Blouson':'Blousons','Sweat':'Sweats','Jogging':'Joggings','Polaire':'Polaires','Doudoune':'Doudounes'})[m.type] || m.type), type: T(m.type), sub: m.sub, desc: T('Description détaillée à compléter avec la fiche Polo Team.'), comp: COMPO[m.key] ? T(COMPO[m.key]) : '', hasComp: !!COMPO[m.key],
+      name: m.name, fam: T(({'Polo':'Polos','T-shirt':'T-shirts','Jean':'Jeans','Pantalon':'Pantalons','Bermuda':'Bermudas','Ensemble':'Ensembles','Pull':'Pulls','Gilet':'Gilets','Veste':'Vestes','Blouson':'Blousons','Sweat':'Sweats','Jogging':'Joggings','Polaire':'Polaires','Doudoune':'Doudounes'})[m.type] || m.type), type: T(m.type), sub: m.sub, desc: '', hasDesc: false, comp: COMPO[m.key] ? T(COMPO[m.key]) : '', hasComp: !!COMPO[m.key],
       packKind: /(1 coloris|par coloris)/.test(c.box || '') ? (en ? 'Single-colour pack · one colour per pack' : 'Pack à la couleur · un seul coloris par pack') : (en ? 'Assorted-colour pack · colours mixed in the pack' : 'Pack assorti en couleurs · coloris mélangés dans le pack'),
       packKindStyle: "display: inline-block; align-self: flex-start; width: fit-content; padding: 5px 10px; border-radius: 2px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF; background: " + (/(1 coloris|par coloris)/.test(c.box || '') ? '#0E1116' : '#B4531C'),
       packTitle: (en ? 'Pack of ' + c.pcs + ' pieces' : 'Pack de ' + c.pcs + ' pièces'), boxText: c.box + (c.refk && c.ppc ? ' · ' + (en ? 'split: ' : 'répartition : ') + m.cols.filter((x) => x.refk === c.refk).map((x) => x.n + ' ' + x.ppc).join(' · ') : '') + (en ? ' · sizes S to XXL' : ' · tailles S à XXL'),
