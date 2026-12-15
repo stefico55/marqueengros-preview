@@ -2,6 +2,8 @@
 (function () {
   var raw; try { raw = sessionStorage.getItem('meg-order-done'); sessionStorage.removeItem('meg-order-done'); } catch (e) {}
   if (!raw) return;
+  /* Conversion « commande envoyée » pour GTM (valeur HT, sans donnée personnelle ; les commandes TEST ne sont pas comptées). */
+  try { var od = JSON.parse(raw); if (!od.test) (window.dataLayer = window.dataLayer || []).push({ event: 'meg_order', meg_order_no: String(od.no || ''), value: typeof od.ht === 'number' ? Math.round(od.ht * 100) / 100 : undefined, currency: 'EUR', meg_packs: od.packs, meg_pieces: od.pieces }); } catch (e) {}
   var en = false; try { en = /^(en|es)$/.test(localStorage.getItem('meg-lang')) || /^\/en\//.test(location.pathname); } catch (e) {}
   var T = en
     ? { h: 'Thank you for your order', p: 'Your order will be processed <b>within 48 hours</b>.', b: 'Continue browsing' }

@@ -93,6 +93,7 @@
           var c = r.body && r.body.error_code;
           return { ok: false, error: c === 'user_already_exists' ? 'exists' : c === 'weak_password' ? 'weak' : c === 'over_email_send_rate_limit' ? 'rate' : 'other', detail: msg(r.body) };
         }
+        try { window.megTrack && window.megTrack('meg_signup_pro', { meg_method: 'email' }); } catch (e) {}
         if (r.body && r.body.access_token) { write(toSession(r.body)); prices = null; return { ok: true, confirmed: true }; }
         return { ok: true, confirmed: false };
       });

@@ -846,7 +846,7 @@ class Component extends DCLogic {
         const free = () => { this._busy = false; };
         I.vies(ctry, meta.tva).then((v) => { meta.vies = v.status; if (v.name) meta.vies_name = v.name; }).catch(() => { meta.vies = 'indisponible'; }).then(() => {
         if (needProfile) {
-          M.updateProfile(meta).then((r) => { free(); if (r.ok) { this._meta = meta; this.setState({ sent: true, signErr: '', px: Date.now(), mailNote: '' }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} } else this.setState({ signErr: en ? 'Could not save. Please retry or email info@marqueengros.com.' : 'Enregistrement impossible. Réessayez ou écrivez à info@marqueengros.com.' }); });
+          M.updateProfile(meta).then((r) => { free(); if (r.ok) { try { window.megTrack && window.megTrack('meg_signup_pro', { meg_method: 'google' }); } catch (x) {} this._meta = meta; this.setState({ sent: true, signErr: '', px: Date.now(), mailNote: '' }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} } else this.setState({ signErr: en ? 'Could not save. Please retry or email info@marqueengros.com.' : 'Enregistrement impossible. Réessayez ou écrivez à info@marqueengros.com.' }); });
           return;
         }
         M.signUp(email, pwd, meta).then((r) => {
