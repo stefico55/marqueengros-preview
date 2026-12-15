@@ -787,6 +787,7 @@
     "Zip-up hooded gilet · lot of 20": "Chaleco con capucha y cremallera · lote de 20",
     "Zip-up hoodie": "Sudadera con capucha y cremallera",
     "Zip-up hoodie and joggers sold separately · packs of 36 pieces": "Sudadera con cremallera y jogger se venden por separado · packs de 36 piezas",
+    "Sweatshirt and joggers sold separately · packs of 36 pieces": "Sudadera y jogger se venden por separado · packs de 36 piezas",
     "Zip-up sherpa jacket": "Chaqueta de borreguito con cremallera",
     "Zip-up sherpa jacket · pack of 12": "Chaqueta de borreguito con cremallera · pack de 12",
     "[Model]": "[Modelo]",
