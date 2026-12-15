@@ -14,7 +14,7 @@
  */
 (function () {
   'use strict';
-  var GA_ID = 'G-DBZ9T62S2S', GTM_ID = 'GTM-XXXXXXX', KEY = 'meg-consent', TTL = 182 * 864e5, VER = 2;
+  var GA_ID = 'G-DBZ9T62S2S', GTM_ID = 'GTM-TGM5K7K9', KEY = 'meg-consent', TTL = 182 * 864e5, VER = 2;
   /* GTM_ID : identifiant du conteneur Google Tag Manager « marqueengros.com ». Tant qu'il vaut GTM-XXXXXXX, GTM n'est pas chargé. */
   var host = location.hostname;
   if (host === 'localhost' || host === '127.0.0.1') return;
