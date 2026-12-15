@@ -106,7 +106,7 @@ DOCS = {
   'crumb': 'Politique de confidentialité', 'eyebrow': 'Données personnelles', 'h1': 'Politique de confidentialité',
   'title': 'Politique de confidentialité | Marque en Gros',
   'desc': 'Politique de confidentialité de Marque en Gros : données collectées, finalités, durées de conservation, destinataires et exercice de vos droits (RGPD).',
-  'intro': 'Cette page explique quelles données personnelles nous collectons sur marqueengros.com, pourquoi, combien de temps nous les conservons et comment exercer vos droits. Dernière mise à jour : 30 novembre 2026.',
+  'intro': 'Cette page explique quelles données personnelles nous collectons sur marqueengros.com, pourquoi, combien de temps nous les conservons et comment exercer vos droits. Dernière mise à jour : 15 décembre 2026.',
   'sections': [
    ('Responsable du traitement', [ID + '. Contact : info@marqueengros.com.']),
    ('Données collectées', [
@@ -128,7 +128,7 @@ DOCS = {
      'Comptes et données clients : pendant la durée de la relation commerciale, puis archivage pour la durée des obligations légales (notamment 10 ans pour les pièces comptables).',
      'Newsletter : jusqu’à votre désinscription, ou 3 ans après votre dernière interaction.']),
    ('Cookies et stockage local', [
-     'Le site n’utilise aucun cookie publicitaire ni de mesure d’audience nécessitant votre consentement. Seuls des éléments strictement nécessaires au fonctionnement sont utilisés (langue, sélection, favoris, session de connexion). Si d’autres traceurs devaient être ajoutés, votre consentement serait recueilli au préalable.']),
+     'Les éléments strictement nécessaires au fonctionnement (langue, sélection, favoris, session de connexion) ne demandent pas de consentement. Avec votre accord uniquement, recueilli par le bandeau affiché à la première visite et conservé 6 mois, le site active via Google Tag Manager : la mesure d’audience (Google Analytics 4, adresse IP anonymisée) ; le pixel Meta (Meta Platforms Ireland Ltd, pour Facebook et Instagram) et la balise LinkedIn Insight (LinkedIn Ireland Unlimited Company), qui mesurent l’efficacité de nos campagnes publicitaires et permettent de présenter nos offres à des professionnels susceptibles d’être intéressés. Le site ne leur transmet ni votre nom ni votre adresse e-mail. Ces partenaires peuvent transférer des données hors de l’Union européenne, avec les garanties prévues par le RGPD (Data Privacy Framework, clauses contractuelles types). Vous pouvez modifier votre choix à tout moment via le lien « Cookies » en bas de page ; le refus est aussi simple que l’acceptation et efface les cookies de mesure et de publicité.']),
    ('Sécurité', [
      'Nous mettons en œuvre des mesures techniques et organisationnelles adaptées : connexion chiffrée (HTTPS), accès aux données restreint par des règles de sécurité, mots de passe chiffrés, accès aux tarifs réservé aux comptes validés.']),
    ('Vos droits', [
@@ -141,7 +141,7 @@ DOCS = {
   'crumb': 'Privacy policy', 'eyebrow': 'Personal data', 'h1': 'Privacy policy',
   'title': 'Privacy policy | Marque en Gros',
   'desc': 'Marque en Gros privacy policy: data collected, purposes, retention periods, recipients and how to exercise your rights (GDPR).',
-  'intro': 'This page explains which personal data we collect on marqueengros.com, why, how long we keep it and how to exercise your rights. Last updated: 30 November 2026.',
+  'intro': 'This page explains which personal data we collect on marqueengros.com, why, how long we keep it and how to exercise your rights. Last updated: 15 December 2026.',
   'sections': [
    ('Data controller', [ID_EN + '. Contact: info@marqueengros.com.']),
    ('Data we collect', [
@@ -163,7 +163,7 @@ DOCS = {
      'Customer accounts and data: for the duration of the business relationship, then archived for the length of legal obligations (notably 10 years for accounting records).',
      'Newsletter: until you unsubscribe, or 3 years after your last interaction.']),
    ('Cookies and local storage', [
-     'The site uses no advertising cookies and no audience measurement requiring consent. Only strictly necessary items are used (language, selection, favourites, login session). If other trackers were added, your consent would be collected beforehand.']),
+     'Items strictly necessary for operation (language, selection, favourites, login session) do not require consent. Only with your consent, collected through the banner shown on your first visit and kept for 6 months, the site enables through Google Tag Manager: audience measurement (Google Analytics 4, anonymised IP address); the Meta pixel (Meta Platforms Ireland Ltd, for Facebook and Instagram) and the LinkedIn Insight Tag (LinkedIn Ireland Unlimited Company), which measure the effectiveness of our advertising campaigns and help us show our offers to professionals likely to be interested. The site does not send them your name or email address. These partners may transfer data outside the European Union, under the safeguards provided by the GDPR (Data Privacy Framework, standard contractual clauses). You can change your choice at any time via the “Cookies” link in the footer; declining is as easy as accepting and deletes the measurement and advertising cookies.']),
    ('Security', [
      'We apply appropriate technical and organisational measures: encrypted connection (HTTPS), data access restricted by security rules, encrypted passwords, pricing reserved for validated accounts.']),
    ('Your rights', [
