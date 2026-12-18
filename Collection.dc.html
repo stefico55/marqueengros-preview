@@ -639,12 +639,15 @@ body:has(.m-selwrap) .m-buy,body:has(.m-selwrap) .m-tabs{display:none!important}
     <a class="meg-link" href="Main.dc.html" style="color: #8A9099; text-decoration: none">{{tx.k15}}</a><span>/</span><a class="meg-link" href="#catalogue" style="color: #8A9099; text-decoration: none">{{bcMid}}</a><span>/</span><span style="color: #545B66">{{heroTitle}}</span>
   </div>
 
+  <sc-if value="{{showHero}}" hint-placeholder-val="{{ true }}">
   <section aria-label="{{heroTitle}}" style="position: relative; overflow: hidden; background: #0E1116; color: #FFFFFF">
     <div class="meg-wrap" style="position: relative; padding-top: 56px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 18px; max-width: 1320px">
       <h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 900; font-size: clamp(36px, 5vw, 64px); line-height: 0.95; letter-spacing: -0.035em; text-transform: uppercase">{{heroTitle}}</h1>
       <p style="margin: 0; font-size: 20px; line-height: 1.5; color: #D6DAE0; max-width: 640px">{{heroSub}}</p>
     </div>
   </section>
+  </sc-if>
+  <sc-if value="{{noHero}}" hint-placeholder-val="{{ false }}"><h1 style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0">{{heroTitle}}</h1></sc-if>
 
   <section id="catalogue" aria-labelledby="t-cat" style="padding: 32px 0 88px">
     <div class="meg-wrap">
@@ -1048,7 +1051,7 @@ class Component extends DCLogic {
       shownLabel: visible.length + (en ? ' of ' : ' sur ') + shown.length + (en ? ' styles' : ' modèles'),
       moreLabel: en ? 'Show more styles' : 'Afficher plus de modèles',
       showMore: () => this.setState({ limSig: sig, lim: limit + 24 }),
-      heroTitle: season === 'outlet' ? 'Outlet' : season === 'ete' ? T('Collection Été 27') : (season === 'hiver' ? T('Collection Hiver') : T('Catalogue')), heroSub: season === 'tous' ? T('Toutes les marques, Polo Team, Maison Blaggio, Kaporal et Ellesse : tous les produits, vendus par packs aux professionnels.') : season === 'ete' ? T('Toutes les marques, Polo Team, Maison Blaggio, Kaporal et Ellesse : la collection Printemps-Été 27, vendue par packs aux professionnels.') : T('Toutes les marques, Polo Team, Maison Blaggio, Kaporal et Ellesse : la collection Automne-Hiver, vendue par packs aux professionnels.'), bcMid: T('Collections'),
+      showHero: season !== 'outlet', noHero: season === 'outlet', heroTitle: season === 'outlet' ? 'Outlet' : season === 'ete' ? T('Collection Été 27') : (season === 'hiver' ? T('Collection Hiver') : T('Catalogue')), heroSub: season === 'tous' ? T('Toutes les marques, Polo Team, Maison Blaggio, Kaporal et Ellesse : tous les produits, vendus par packs aux professionnels.') : season === 'ete' ? T('Toutes les marques, Polo Team, Maison Blaggio, Kaporal et Ellesse : la collection Printemps-Été 27, vendue par packs aux professionnels.') : T('Toutes les marques, Polo Team, Maison Blaggio, Kaporal et Ellesse : la collection Automne-Hiver, vendue par packs aux professionnels.'), bcMid: T('Collections'),
       hasColourFilter: !!fcol,
       resetColour: () => this.setState({ fcol: null }),
       countLabel: shown.length + (en ? (shown.length > 1 ? ' styles' : ' style') : (shown.length > 1 ? ' modèles' : ' modèle')),
