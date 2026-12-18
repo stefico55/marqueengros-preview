@@ -374,7 +374,7 @@ body:has(.m-selwrap) .m-buy,body:has(.m-selwrap) .m-tabs{display:none!important}
     <sc-if value="{{menuMarques}}" hint-placeholder-val="{{ false }}">
       <div class="m-dd" style="position: absolute; left: 0; right: 0; top: 100%; background: #0E1116; border-bottom: 1px solid #2A2F36; padding: 16px 0 18px; box-shadow: 0 24px 36px rgba(0, 0, 0, 0.5)">
         <div style="{{marquesPos}}">
-          <div style="display: grid; grid-template-columns: repeat(2, auto); grid-template-rows: repeat(3, auto); grid-auto-flow: column; gap: 9px 56px; justify-content: start">
+          <div style="display: grid; grid-template-columns: auto; gap: 9px 56px; justify-content: start">
             <sc-for list="{{brands}}" as="b" hint-placeholder-count="6">
               <a href="{{b.href}}" style="color: #FFFFFF; text-decoration: none; font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase">{{b.name}}</a>
             </sc-for>
